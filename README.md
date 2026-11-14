@@ -15,7 +15,7 @@ cargo run --locked -- benchmark --out runs/first-baseline
 
 The output directory must be new and its parent must exist. The CLI writes `inputs.json`, `results.json`, `summary.md`, and finally `COMPLETE`. An absent marker means the output set is incomplete. The marker means publication completed; it does not mean every simulated task succeeded.
 
-The pinned toolchain is Rust 1.85.1. With that toolchain installed, the Cargo commands also work outside the Nix shell. CI checks formatting, Clippy, tests, and a repeated benchmark. Nix package/check execution is qualified separately from an ordinary local Cargo run.
+The pinned toolchain is Rust 1.85.1. With that toolchain installed, the Cargo commands also work outside the Nix shell. The seed passed 11 tests, formatting, Clippy and byte-identical repeated runs. GitHub CI also passed the pinned Nix checks, build and benchmark on its Linux runner; [retained evidence](evidence/bootstrap/README.md) records the exact scope and result.
 
 ## What is implemented
 

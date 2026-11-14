@@ -13,6 +13,7 @@ Executed on 2026-11-14 with Rust 1.85.1. This directory retains one actual autho
 | Two CLI benchmark runs | Both completed; all four emitted artifacts were byte-identical |
 | JSON report parsing | Inputs and results parsed successfully |
 | Local Nix execution | Not executed: Nix is not installed in the local workspace |
+| GitHub Actions Nix checks/build | Passed on the configured `ubuntu-24.04` runner; see the remote qualification below |
 
 The tests reconstruct worker/service/queue occupancy from task intervals, check task/attempt conservation, preserve each unfinished phase at the horizon, and cover retry exhaustion/delay, delayed arrivals, heterogeneous service demand, independent worker/queue limits, invalid inputs, and publication without overwriting earlier results. The empty `COMPLETE` marker was present only after the three report files were written.
 
@@ -36,4 +37,8 @@ The runner executed a deterministic, model-free simulation. No Kiln, Lattice, Mo
 
 Evidence was generated before the seed commit. The raw report truthfully leaves source revision unrecorded. The bootstrap manifest binds the exact source, tests, toolchain, Nix/CI inputs, artifacts and logs by SHA-256; it is a local validation record, not the external evidence contract proposed in [issue #7](https://github.com/OnixResearch/systems-lab/issues/7).
 
-Remote Nix/CI qualification will be recorded after its observed result. Configured aarch64 Linux and Darwin outputs are not qualified by an x86_64 Linux run.
+## Remote qualification
+
+[GitHub Actions run 43561848446](https://github.com/OnixResearch/systems-lab/actions/runs/43561848446) completed successfully for seed commit `6716dbd6aaa958344412f850288a51400c939f49`. The observed job passed `nix flake check --no-update-lock-file`, `nix build --no-update-lock-file`, the CLI benchmark and artifact retention. The package checks execute the tests, formatting, Clippy and doctest command under the pinned Nix toolchain.
+
+[ci-receipt.json](ci-receipt.json) retains the observed run/job/step results and artifact metadata. GitHub retained the benchmark artifact with its source revision and input hashes for 14 days; the artifact archive was not downloaded for this bootstrap record. The local run above remains committed independently of that retention period. The configured aarch64 Linux and Darwin outputs require separate qualification.
