@@ -1,0 +1,12 @@
+{"schema":"systems-lab.inputs.v1","scenario_id":"shared-serving-v1","worker_slots":4,"service_slots":1,"queue_capacity":1,"retry_delay_ticks":1,"max_attempts":64,"horizon_ticks":64,"tasks":[{"id":"campaign-a-0","campaign":"campaign-a","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-a-1","campaign":"campaign-a","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-a-2","campaign":"campaign-a","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-a-3","campaign":"campaign-a","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-a-4","campaign":"campaign-a","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-a-5","campaign":"campaign-a","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-b-0","campaign":"campaign-b","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-b-1","campaign":"campaign-b","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-b-2","campaign":"campaign-b","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-b-3","campaign":"campaign-b","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-b-4","campaign":"campaign-b","arrival_tick":0,"service_ticks":3},
+{"id":"campaign-b-5","campaign":"campaign-b","arrival_tick":0,"service_ticks":3}]}

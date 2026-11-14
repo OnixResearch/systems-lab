@@ -1,0 +1,36 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/systems_lab-186b4705cbcc2be7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/systems_lab-896f692bba8ed673)
+
+running 2 tests
+test tests::serialization_handles_control_characters_and_unicode ... ok
+test tests::invalid_arguments_are_rejected ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/benchmark.rs (target/debug/deps/benchmark-279c939c37eedaed)
+
+running 7 tests
+test malformed_or_unbounded_scenarios_are_rejected ... ok
+test horizon_retains_each_unfinished_phase_and_counts_exact_boundary_completion ... ok
+test retry_exhaustion_is_failure_and_never_completion ... ok
+test baseline_preserves_work_and_exposes_attempt_and_campaign_wait_controls ... ok
+test future_arrivals_and_variable_durations_remain_deterministic_and_bounded ... ok
+test retry_delay_prevents_busy_retry_and_exhausts_at_a_finite_bound ... ok
+test worker_and_zero_queue_limits_are_independent_of_serving_capacity ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-5855ba1270b31c1f)
+
+running 2 tests
+test invalid_arguments_and_missing_parent_do_not_create_outputs ... ok
+test successful_artifacts_are_deterministic_and_never_overwritten ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

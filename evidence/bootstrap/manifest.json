@@ -1,0 +1,123 @@
+{
+  "schema": "systems-lab.bootstrap-evidence.v1",
+  "created_at": "2026-11-14T05:28:44.897234+00:00",
+  "scope": "Deterministic model-free simulation in logical ticks; no live runtime, model, GPU, task-output-quality, fault-replay or physical-performance measurement.",
+  "source_revision": null,
+  "source_revision_status": "Generated before the seed commit; exact source and build inputs are bound by source_sha256.",
+  "source_sha256": {
+    "Cargo.toml": "62745760900571860c36c5b0017eaa5ad0531fb3702d5f539d764bdeed7887df",
+    "Cargo.lock": "5e27dc8f464149d3ce51bd518ac7a2c493e0637980679efcbadbed837b16b49d",
+    "rust-toolchain.toml": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f",
+    "flake.nix": "41ea534745b1ea29f107b065a29bf0519e06052252a86d0554c5679e90fc7264",
+    "flake.lock": "c545c139b85b410770113109201ea6cba0481d0b931feaeaca485d9cd6515907",
+    ".github/workflows/ci.yml": "7996f1f520a07d40f466f76305a38aac72c43f415571bcd2ffbefe0e96c45902",
+    "src/fixture.rs": "5f9d69904cd925ffcf8164a5568083c34fef437d22f67fc4825921505a4e1b31",
+    "src/lib.rs": "5cf00577d4426be9300abbc50907ab5a9bead72660d4d54b50cf34d0df3aacb1",
+    "src/main.rs": "c509fb1450558f3c26f51561cb84e468f4e4bf012d58e07e615deacd22e563ce",
+    "tests/benchmark.rs": "740f30dc93865c39360f99379ab626fb98128ad312a1be370bd82f3f7c8a68b5",
+    "tests/cli.rs": "0d39caa822fb16dfaa30f41bf148f9b79bc1ed6adcebfc2727884df9338e7d00"
+  },
+  "tool_versions": {
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)"
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "format.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "log": "clippy.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "log": "tests.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit_code": 0,
+      "log": "doctests.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--",
+        "benchmark",
+        "--out",
+        "/workspace/scratch/678ac8be9b9f/systems-lab-validation-runs/first"
+      ],
+      "exit_code": 0,
+      "log": "benchmark.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--",
+        "benchmark",
+        "--out",
+        "/workspace/scratch/678ac8be9b9f/systems-lab-validation-runs/second"
+      ],
+      "exit_code": 0,
+      "log": "benchmark-repeat.log"
+    }
+  ],
+  "repeatability": {
+    "runs": 2,
+    "identical_artifacts": [
+      "inputs.json",
+      "results.json",
+      "summary.md",
+      "COMPLETE"
+    ]
+  },
+  "artifact_sha256": {
+    "inputs.json": "57e265060146248995f9e5b8dfb8d9a31ee83f894f774ebc436c63d8cf4f0b74",
+    "results.json": "e5eecdeca0822ca137c1ab585342fc480cd8ec9198f10de324a2f40cb9f75ae7",
+    "summary.md": "f5b5d3db786f50170e74cfe0e51b18551ff740afef3adce87e1afc30c5c6418d",
+    "COMPLETE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "log_sha256": {
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clippy.log": "23b9a21bbaf189889e08dc27ed8eba521021280c5852db22205f721db08b2c7c",
+    "tests.log": "09d512310c688d9d50ddff3aca87a0eea9d1cfb9b2111a56ccadb50b1bb2b060",
+    "doctests.log": "2556525a9bd080fe2d7fda24531c4643356824183e83b1bc79e788ba31292922",
+    "benchmark.log": "4cb6cd62c051126f693d530c8faa8f9ac8def27ca5bf45496086eb5e141b30f9",
+    "benchmark-repeat.log": "dcc5fb70ea875aa9197f2ec9be68c441f30c1b9640d990bf2ebf4416b840ab4a"
+  },
+  "nix_local": {
+    "status": "not_executed",
+    "reason": "Nix is not installed in the local workspace. Remote CI qualification is recorded separately."
+  }
+}
