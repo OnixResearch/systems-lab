@@ -1,5 +1,6 @@
 //! Imperative shell: CLI parsing, report serialization, filesystem effects.
 
+use std::collections::BTreeMap;
 use std::env;
 use std::fmt::Write as FmtWrite;
 use std::fs::{self, OpenOptions};
@@ -7,27 +8,56 @@ use std::io::Write as IoWrite;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use systems_lab::composition::run_composition_pilot;
+use systems_lab::evidence::{run_manifest_validation_suite, scan_for_forbidden_content};
+use systems_lab::fairness::run_fairness_suite;
+use systems_lab::json::JsonValue;
+use systems_lab::recovery::run_recovery_suite;
+use systems_lab::serving_fixture::run_serving_fixture_suite;
+use systems_lab::sha256::sha256_hex;
+use systems_lab::storage::run_storage_suite;
+use systems_lab::throughput::run_throughput_suite;
 use systems_lab::{compare, fixture, ArmResult, Population, Scenario};
 
-const HELP: &str = "Systems Lab: synthetic shared-serving comparison\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\nWrites inputs.json, results.json, summary.md, then COMPLETE.\nAll timing is simulated logical ticks, not physical latency.\nNo real runtime, GPU, model, or independent task-result checker is used.\n";
+const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
 
 enum Command {
     Help,
     Benchmark(PathBuf),
+    ServingFixture(PathBuf),
+    Composition(PathBuf),
+    Throughput(PathBuf),
+    Fairness(PathBuf),
+    Recovery(PathBuf),
+    Storage(PathBuf),
+    ManifestCheck(PathBuf),
+    Batch1Suite(PathBuf),
 }
 
 fn parse(args: &[String]) -> Result<Command, String> {
     match args {
         [arg] if arg == "--help" || arg == "-h" => Ok(Command::Help),
         [command, flag, path]
-            if command == "benchmark"
-                && flag == "--out"
-                && !path.is_empty()
-                && !path.starts_with('-') =>
+            if flag == "--out" && !path.is_empty() && !path.starts_with('-') =>
         {
-            Ok(Command::Benchmark(PathBuf::from(path)))
+            let out = PathBuf::from(path);
+            match command.as_str() {
+                "benchmark" => Ok(Command::Benchmark(out)),
+                "serving-fixture" => Ok(Command::ServingFixture(out)),
+                "composition" => Ok(Command::Composition(out)),
+                "throughput" => Ok(Command::Throughput(out)),
+                "fairness" => Ok(Command::Fairness(out)),
+                "recovery" => Ok(Command::Recovery(out)),
+                "storage" => Ok(Command::Storage(out)),
+                "manifest-check" => Ok(Command::ManifestCheck(out)),
+                "batch1-suite" => Ok(Command::Batch1Suite(out)),
+                _ => Err(format!("unknown command `{command}`")),
+            }
         }
-        _ => Err("expected `benchmark --out NEW_DIRECTORY` or `--help`".into()),
+        _ => Err(
+            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite)"
+                .into(),
+        ),
     }
 }
 
@@ -40,21 +70,57 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    match command {
+    let result = match command {
         Command::Help => {
             print!("{HELP}");
+            return ExitCode::SUCCESS;
+        }
+        Command::Benchmark(path) => benchmark(&path),
+        Command::ServingFixture(path) => {
+            publish_single_experiment(&path, "issue1-serving-fixture", || {
+                let r = run_serving_fixture_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::Composition(path) => {
+            publish_single_experiment(&path, "issue2-composition", || {
+                let r = run_composition_pilot()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::Throughput(path) => publish_single_experiment(&path, "issue3-throughput", || {
+            let r = run_throughput_suite()?;
+            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+        }),
+        Command::Fairness(path) => publish_single_experiment(&path, "issue4-fairness", || {
+            let r = run_fairness_suite()?;
+            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+        }),
+        Command::Recovery(path) => publish_single_experiment(&path, "issue5-recovery", || {
+            let r = run_recovery_suite()?;
+            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+        }),
+        Command::Storage(path) => publish_single_experiment(&path, "issue6-storage", || {
+            let r = run_storage_suite()?;
+            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+        }),
+        Command::ManifestCheck(path) => {
+            publish_single_experiment(&path, "issue7-manifest-check", || {
+                let r = run_manifest_validation_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::Batch1Suite(path) => publish_batch1_suite(&path),
+    };
+    match result {
+        Ok(summary) => {
+            print!("{summary}");
             ExitCode::SUCCESS
         }
-        Command::Benchmark(path) => match benchmark(&path) {
-            Ok(summary) => {
-                print!("{summary}");
-                ExitCode::SUCCESS
-            }
-            Err(error) => {
-                eprintln!("systems-lab: {error}");
-                ExitCode::FAILURE
-            }
-        },
+        Err(error) => {
+            eprintln!("systems-lab: {error}");
+            ExitCode::FAILURE
+        }
     }
 }
 
@@ -75,20 +141,197 @@ fn benchmark(path: &Path) -> Result<String, String> {
         ("results.json", report.as_str()),
         ("summary.md", summary.as_str()),
     ] {
-        let mut file = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(path.join(name))
-            .map_err(|error| format!("incomplete output at {}: {error}", path.display()))?;
-        file.write_all(content.as_bytes())
-            .map_err(|error| format!("incomplete output at {}: {error}", path.display()))?;
+        write_new_file(&path.join(name), content.as_bytes(), path)?;
     }
-    OpenOptions::new()
+    write_new_file(&path.join("COMPLETE"), b"", path)?;
+    Ok(summary)
+}
+
+fn write_new_file(target: &Path, bytes: &[u8], dir: &Path) -> Result<(), String> {
+    let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
-        .open(path.join("COMPLETE"))
-        .map_err(|error| format!("incomplete output at {}: {error}", path.display()))?;
-    Ok(summary)
+        .open(target)
+        .map_err(|error| format!("incomplete output at {}: {error}", dir.display()))?;
+    file.write_all(bytes)
+        .map_err(|error| format!("incomplete output at {}: {error}", dir.display()))?;
+    Ok(())
+}
+
+fn publish_single_experiment<F>(
+    path: &Path,
+    experiment_id: &str,
+    build: F,
+) -> Result<String, String>
+where
+    F: FnOnce() -> Result<(String, String), String>,
+{
+    let (results_json, summary_md) = build()?;
+    scan_for_forbidden_content("results.json", &results_json)?;
+    scan_for_forbidden_content("summary.md", &summary_md)?;
+
+    let mut digests = BTreeMap::new();
+    digests.insert(
+        "results.json".to_string(),
+        JsonValue::str(sha256_hex(results_json.as_bytes())),
+    );
+    digests.insert(
+        "summary.md".to_string(),
+        JsonValue::str(sha256_hex(summary_md.as_bytes())),
+    );
+    let manifest_json = JsonValue::object([
+        ("schema", JsonValue::str("systems-lab.evidence-bundle.v1")),
+        ("experiment_id", JsonValue::str(experiment_id)),
+        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
+        (
+            "evidence_class",
+            JsonValue::str("bounded_contract_harness"),
+        ),
+        (
+            "external_physical_runtime",
+            JsonValue::str("unavailable_external_runtime"),
+        ),
+        (
+            "authority_disclaimer",
+            JsonValue::str(
+                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+            ),
+        ),
+        ("artifact_sha256", JsonValue::Object(digests)),
+        (
+            "complete_marker_sha256",
+            JsonValue::str(sha256_hex(b"")),
+        ),
+    ])
+    .to_pretty_string();
+    scan_for_forbidden_content("manifest.json", &manifest_json)?;
+
+    fs::create_dir(path).map_err(|error| {
+        format!(
+            "cannot create new output directory {}: {error}",
+            path.display()
+        )
+    })?;
+    write_new_file(&path.join("results.json"), results_json.as_bytes(), path)?;
+    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
+    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
+    write_new_file(&path.join("COMPLETE"), b"", path)?;
+    Ok(summary_md)
+}
+
+fn publish_batch1_suite(path: &Path) -> Result<String, String> {
+    let r1 = run_serving_fixture_suite()?;
+    let r2 = run_composition_pilot()?;
+    let r3 = run_throughput_suite()?;
+    let r4 = run_fairness_suite()?;
+    let r5 = run_recovery_suite()?;
+    let r6 = run_storage_suite()?;
+    let r7 = run_manifest_validation_suite()?;
+
+    let artifacts: Vec<(&str, String)> = vec![
+        (
+            "issue1-serving-fixture.json",
+            r1.to_json().to_pretty_string(),
+        ),
+        ("issue1-serving-fixture.md", r1.to_markdown()),
+        ("issue2-composition.json", r2.to_json().to_pretty_string()),
+        ("issue2-composition.md", r2.to_markdown()),
+        ("issue3-throughput.json", r3.to_json().to_pretty_string()),
+        ("issue3-throughput.md", r3.to_markdown()),
+        ("issue4-fairness.json", r4.to_json().to_pretty_string()),
+        ("issue4-fairness.md", r4.to_markdown()),
+        ("issue5-recovery.json", r5.to_json().to_pretty_string()),
+        ("issue5-recovery.md", r5.to_markdown()),
+        ("issue6-storage.json", r6.to_json().to_pretty_string()),
+        ("issue6-storage.md", r6.to_markdown()),
+        (
+            "issue7-manifest-check.json",
+            r7.to_json().to_pretty_string(),
+        ),
+        ("issue7-manifest-check.md", r7.to_markdown()),
+    ];
+
+    let summary_md = String::from(
+        "# Systems Lab Batch 1 (`#1`–`#7`) Bounded Contract Evidence\n\n\
+         All artifacts in this directory were generated deterministically in pure dependency-free Rust (`unsafe_code = \"forbid\"`).\n\n\
+         - **Local execution class**: `bounded_contract_harness` / `synthetic_ticks`\n\
+         - **External live runtimes**: `unavailable_external_runtime` (Spark NixOS, live Kiln/Lattice/Molten daemons, ChaosControl KVM host, Molten physical storage host, and Linux EDAC host hardware are not attached in this workspace and are kept strictly separate from contract evidence)\n\
+         - **Wall-clock throughput**: `unsupported` (logical ticks never convert to `tasks/second`)\n\
+         - **Authority**: A valid record grants no execution, reservation, deletion, promotion, or release authority.\n\n\
+         ## Retained artifacts\n\n\
+         | Issue | JSON artifact | Markdown summary | Scope |\n\
+         | --- | --- | --- | --- |\n\
+         | `#1` | `issue1-serving-fixture.json` | `issue1-serving-fixture.md` | Controlled two-client serving adapter, paired cold/warm trials, delayed readiness, full queue, stale generation, cleanup failure, transfer-free load escape |\n\
+         | `#2` | `issue2-composition.json` | `issue2-composition.md` | Kiln/Lattice/Molten identity joins, single-counted residency, no-model/hosted controls, projection vs authoritative races, multi-harness contract, Lockstep drift preflight |\n\
+         | `#3` | `issue3-throughput.json` | `issue3-throughput.md` | Independent whole-task acceptance, deduplication, `Unknown` cost coverage, zero-accepted handling, multi-request agent trace replay complete-job metrics |\n\
+         | `#4` | `issue4-fairness.json` | `issue4-fairness.md` | Matched-budget fairness families, reservation debit ledger, equal-capacity control, heterogeneous PR #30 / length-aware / PAIR / conditional Dynamo reference arms |\n\
+         | `#5` | `issue5-recovery.json` | `issue5-recovery.md` | ChaosControl single-step profile gate, intended vs observed fault reconciliation, Propolis cold-restart/restore/blocked-handoff, Secure Exclaves & revocation/checkpoint cohorts |\n\
+         | `#6` | `issue6-storage.json` | `issue6-storage.md` | Molten benchmark rail receipts across logical & opaque cohorts, `Unknown` host instrumentation, protected-object deletion rejection, `retain-current` threshold decision |\n\
+         | `#7` | `issue7-manifest-check.json` | `issue7-manifest-check.md` | `systems-lab.manifest.v2`, synthetic re-evaluation, SHA-256 tamper/incomplete/leak checks, cohort compatibility, domain-separated ECC fixtures |\n",
+    );
+
+    let mut digests = BTreeMap::new();
+    for (name, content) in &artifacts {
+        scan_for_forbidden_content(name, content)?;
+        digests.insert(
+            (*name).to_string(),
+            JsonValue::str(sha256_hex(content.as_bytes())),
+        );
+    }
+    scan_for_forbidden_content("summary.md", &summary_md)?;
+    digests.insert(
+        "summary.md".to_string(),
+        JsonValue::str(sha256_hex(summary_md.as_bytes())),
+    );
+
+    let manifest_json = JsonValue::object([
+        ("schema", JsonValue::str("systems-lab.batch1-evidence.v1")),
+        ("experiment_id", JsonValue::str("batch1-issues-1-through-7")),
+        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
+        (
+            "evidence_class",
+            JsonValue::str("bounded_contract_harness"),
+        ),
+        (
+            "external_physical_runtime",
+            JsonValue::str("unavailable_external_runtime"),
+        ),
+        (
+            "replay_qualification",
+            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
+        ),
+        (
+            "statistical_replication",
+            JsonValue::str("none_deterministic_fixture"),
+        ),
+        (
+            "authority_disclaimer",
+            JsonValue::str(
+                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+            ),
+        ),
+        ("artifact_sha256", JsonValue::Object(digests)),
+        (
+            "complete_marker_sha256",
+            JsonValue::str(sha256_hex(b"")),
+        ),
+    ])
+    .to_pretty_string();
+    scan_for_forbidden_content("manifest.json", &manifest_json)?;
+
+    fs::create_dir(path).map_err(|error| {
+        format!(
+            "cannot create new output directory {}: {error}",
+            path.display()
+        )
+    })?;
+    for (name, content) in &artifacts {
+        write_new_file(&path.join(name), content.as_bytes(), path)?;
+    }
+    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
+    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
+    write_new_file(&path.join("COMPLETE"), b"", path)?;
+    Ok(summary_md)
 }
 
 fn quoted(value: &str) -> String {
@@ -226,6 +469,7 @@ mod tests {
         for arguments in [
             vec!["benchmark", "--out", "x", "extra"],
             vec!["benchmark", "--out", "--bad"],
+            vec!["unknown-cmd", "--out", "x"],
         ] {
             assert!(parse(&arguments.into_iter().map(String::from).collect::<Vec<_>>()).is_err());
         }

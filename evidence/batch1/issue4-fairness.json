@@ -1,0 +1,623 @@
+{
+  "dispatch_comparisons": [
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 12,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-eq-1": 3,
+        "ep-eq-2": 3
+      },
+      "planned_requests": 6,
+      "policy": "round-robin",
+      "pool_name": "equal-capacity-positive-control",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 12,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-eq-1": 3,
+        "ep-eq-2": 3
+      },
+      "planned_requests": 6,
+      "policy": "least-requests",
+      "pool_name": "equal-capacity-positive-control",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 12,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-eq-1": 3,
+        "ep-eq-2": 3
+      },
+      "planned_requests": 6,
+      "policy": "capacity-normalized-pr30-ref",
+      "pool_name": "equal-capacity-positive-control",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 38,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-large-fast": 3,
+        "ep-small-slow-cold": 3,
+        "ep-wrong-policy-ineligible": 0
+      },
+      "planned_requests": 6,
+      "policy": "round-robin",
+      "pool_name": "heterogeneous-rollout-pool",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 38,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-large-fast": 3,
+        "ep-small-slow-cold": 3,
+        "ep-wrong-policy-ineligible": 0
+      },
+      "planned_requests": 6,
+      "policy": "least-requests",
+      "pool_name": "heterogeneous-rollout-pool",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 11,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-large-fast": 5,
+        "ep-small-slow-cold": 1,
+        "ep-wrong-policy-ineligible": 0
+      },
+      "planned_requests": 6,
+      "policy": "capacity-normalized-pr30-ref",
+      "pool_name": "heterogeneous-rollout-pool",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 18,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-large-fast": 4,
+        "ep-small-slow-cold": 2,
+        "ep-wrong-policy-ineligible": 0
+      },
+      "planned_requests": 6,
+      "policy": "length-aware-capacity-normalized",
+      "pool_name": "heterogeneous-rollout-pool",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 38,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-large-fast": 3,
+        "ep-small-slow-cold": 3,
+        "ep-wrong-policy-ineligible": 0
+      },
+      "planned_requests": 6,
+      "policy": "pair-reference-policy-fixture",
+      "pool_name": "heterogeneous-rollout-pool",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "reference-policy-fixture (not PAIR execution; load score is not a memory reservation)",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 38,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 3,
+      "missing_capacity_fallbacks": 0,
+      "per_endpoint_placements": {
+        "ep-large-fast": 3,
+        "ep-small-slow-cold": 3,
+        "ep-wrong-policy-ineligible": 0
+      },
+      "planned_requests": 6,
+      "policy": "dynamo-kv-affinity-reference",
+      "pool_name": "heterogeneous-rollout-pool",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "reference-policy-fixture (not Dynamo execution; event-backed cache vs predicted reuse separated)",
+      "valid_low_reward_retained": 1
+    },
+    {
+      "accepted_version_correct": 6,
+      "batch_makespan_ticks": 38,
+      "disaggregation_status": "unsupported_deferred_no_rdma_prerequisite",
+      "gross_tokens": 12000,
+      "ineligible_or_rejected": 0,
+      "load_escape_events": 0,
+      "missing_capacity_fallbacks": 6,
+      "per_endpoint_placements": {
+        "ep-large-fast": 3,
+        "ep-small-slow-cold": 3,
+        "ep-wrong-policy-ineligible": 0
+      },
+      "planned_requests": 6,
+      "policy": "capacity-normalized-pr30-ref",
+      "pool_name": "missing-capacity-fallback-control",
+      "protocol_valid_tokens": 12000,
+      "reference_label": "local-experiment-reference-arm",
+      "valid_low_reward_retained": 1
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "fairness_matrix": [
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "task-count-round-robin",
+      "campaigns": [
+        {
+          "accepted_completed": 8,
+          "campaign": "campaign-heavy",
+          "expired_or_starved": 0,
+          "planned": 8,
+          "service_ticks_consumed": 24,
+          "wait_max_ticks": 27,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 27,
+          "wait_sum_ticks": 99
+        },
+        {
+          "accepted_completed": 2,
+          "campaign": "campaign-light",
+          "expired_or_starved": 0,
+          "planned": 2,
+          "service_ticks_consumed": 6,
+          "wait_max_ticks": 21,
+          "wait_min_ticks": 15,
+          "wait_p95_ticks": 21,
+          "wait_sum_ticks": 36
+        }
+      ],
+      "completed": 10,
+      "expired_or_starved": 0,
+      "fairness_unit": "admitted_task_count",
+      "family": "unequal-campaign-demand",
+      "planned": 10
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "service-time-fairness",
+      "campaigns": [
+        {
+          "accepted_completed": 8,
+          "campaign": "campaign-heavy",
+          "expired_or_starved": 0,
+          "planned": 8,
+          "service_ticks_consumed": 24,
+          "wait_max_ticks": 27,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 27,
+          "wait_sum_ticks": 102
+        },
+        {
+          "accepted_completed": 2,
+          "campaign": "campaign-light",
+          "expired_or_starved": 0,
+          "planned": 2,
+          "service_ticks_consumed": 6,
+          "wait_max_ticks": 18,
+          "wait_min_ticks": 15,
+          "wait_p95_ticks": 18,
+          "wait_sum_ticks": 33
+        }
+      ],
+      "completed": 10,
+      "expired_or_starved": 0,
+      "fairness_unit": "cumulative_service_ticks",
+      "family": "unequal-campaign-demand",
+      "planned": 10
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "owner-weighted-reference",
+      "campaigns": [
+        {
+          "accepted_completed": 8,
+          "campaign": "campaign-heavy",
+          "expired_or_starved": 0,
+          "planned": 8,
+          "service_ticks_consumed": 24,
+          "wait_max_ticks": 27,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 27,
+          "wait_sum_ticks": 102
+        },
+        {
+          "accepted_completed": 2,
+          "campaign": "campaign-light",
+          "expired_or_starved": 0,
+          "planned": 2,
+          "service_ticks_consumed": 6,
+          "wait_max_ticks": 18,
+          "wait_min_ticks": 15,
+          "wait_p95_ticks": 18,
+          "wait_sum_ticks": 33
+        }
+      ],
+      "completed": 10,
+      "expired_or_starved": 0,
+      "fairness_unit": "weighted_dominant_share_local_reference_model",
+      "family": "unequal-campaign-demand",
+      "planned": 10
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "task-count-round-robin",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-long",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 24,
+          "wait_max_ticks": 20,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 20,
+          "wait_sum_ticks": 30
+        },
+        {
+          "accepted_completed": 4,
+          "campaign": "campaign-short",
+          "expired_or_starved": 0,
+          "planned": 4,
+          "service_ticks_consumed": 8,
+          "wait_max_ticks": 30,
+          "wait_min_ticks": 8,
+          "wait_p95_ticks": 30,
+          "wait_sum_ticks": 84
+        }
+      ],
+      "completed": 7,
+      "expired_or_starved": 0,
+      "fairness_unit": "admitted_task_count",
+      "family": "heterogeneous-task-duration",
+      "planned": 7
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "service-time-fairness",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-long",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 24,
+          "wait_max_ticks": 24,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 24,
+          "wait_sum_ticks": 40
+        },
+        {
+          "accepted_completed": 4,
+          "campaign": "campaign-short",
+          "expired_or_starved": 0,
+          "planned": 4,
+          "service_ticks_consumed": 8,
+          "wait_max_ticks": 14,
+          "wait_min_ticks": 8,
+          "wait_p95_ticks": 14,
+          "wait_sum_ticks": 44
+        }
+      ],
+      "completed": 7,
+      "expired_or_starved": 0,
+      "fairness_unit": "cumulative_service_ticks",
+      "family": "heterogeneous-task-duration",
+      "planned": 7
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "owner-weighted-reference",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-long",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 24,
+          "wait_max_ticks": 24,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 24,
+          "wait_sum_ticks": 40
+        },
+        {
+          "accepted_completed": 4,
+          "campaign": "campaign-short",
+          "expired_or_starved": 0,
+          "planned": 4,
+          "service_ticks_consumed": 8,
+          "wait_max_ticks": 14,
+          "wait_min_ticks": 8,
+          "wait_p95_ticks": 14,
+          "wait_sum_ticks": 44
+        }
+      ],
+      "completed": 7,
+      "expired_or_starved": 0,
+      "fairness_unit": "weighted_dominant_share_local_reference_model",
+      "family": "heterogeneous-task-duration",
+      "planned": 7
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "task-count-round-robin",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-a",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 12,
+          "wait_max_ticks": 10,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 10,
+          "wait_sum_ticks": 16
+        },
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-b",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 6,
+          "wait_max_ticks": 10,
+          "wait_min_ticks": 1,
+          "wait_p95_ticks": 10,
+          "wait_sum_ticks": 17
+        }
+      ],
+      "completed": 6,
+      "expired_or_starved": 0,
+      "fairness_unit": "admitted_task_count",
+      "family": "staggered-arrivals",
+      "planned": 6
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "service-time-fairness",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-a",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 12,
+          "wait_max_ticks": 12,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 12,
+          "wait_sum_ticks": 20
+        },
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-b",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 6,
+          "wait_max_ticks": 6,
+          "wait_min_ticks": 1,
+          "wait_p95_ticks": 6,
+          "wait_sum_ticks": 9
+        }
+      ],
+      "completed": 6,
+      "expired_or_starved": 0,
+      "fairness_unit": "cumulative_service_ticks",
+      "family": "staggered-arrivals",
+      "planned": 6
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "owner-weighted-reference",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-a",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 12,
+          "wait_max_ticks": 12,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 12,
+          "wait_sum_ticks": 22
+        },
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-b",
+          "expired_or_starved": 0,
+          "planned": 3,
+          "service_ticks_consumed": 6,
+          "wait_max_ticks": 2,
+          "wait_min_ticks": 1,
+          "wait_p95_ticks": 2,
+          "wait_sum_ticks": 5
+        }
+      ],
+      "completed": 6,
+      "expired_or_starved": 0,
+      "fairness_unit": "weighted_dominant_share_local_reference_model",
+      "family": "staggered-arrivals",
+      "planned": 6
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "task-count-round-robin",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-burst",
+          "expired_or_starved": 3,
+          "planned": 6,
+          "service_ticks_consumed": 12,
+          "wait_max_ticks": 8,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 8,
+          "wait_sum_ticks": 12
+        },
+        {
+          "accepted_completed": 1,
+          "campaign": "campaign-steady",
+          "expired_or_starved": 3,
+          "planned": 4,
+          "service_ticks_consumed": 4,
+          "wait_max_ticks": 12,
+          "wait_min_ticks": 12,
+          "wait_p95_ticks": 12,
+          "wait_sum_ticks": 12
+        }
+      ],
+      "completed": 4,
+      "expired_or_starved": 6,
+      "fairness_unit": "admitted_task_count",
+      "family": "burst-overload",
+      "planned": 10
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "service-time-fairness",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-burst",
+          "expired_or_starved": 3,
+          "planned": 6,
+          "service_ticks_consumed": 12,
+          "wait_max_ticks": 8,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 8,
+          "wait_sum_ticks": 12
+        },
+        {
+          "accepted_completed": 1,
+          "campaign": "campaign-steady",
+          "expired_or_starved": 3,
+          "planned": 4,
+          "service_ticks_consumed": 4,
+          "wait_max_ticks": 12,
+          "wait_min_ticks": 12,
+          "wait_p95_ticks": 12,
+          "wait_sum_ticks": 12
+        }
+      ],
+      "completed": 4,
+      "expired_or_starved": 6,
+      "fairness_unit": "cumulative_service_ticks",
+      "family": "burst-overload",
+      "planned": 10
+    },
+    {
+      "aggregate_budget_ticks": 36,
+      "aggregate_queue_bound": 4,
+      "arm": "owner-weighted-reference",
+      "campaigns": [
+        {
+          "accepted_completed": 3,
+          "campaign": "campaign-burst",
+          "expired_or_starved": 3,
+          "planned": 6,
+          "service_ticks_consumed": 12,
+          "wait_max_ticks": 8,
+          "wait_min_ticks": 0,
+          "wait_p95_ticks": 8,
+          "wait_sum_ticks": 12
+        },
+        {
+          "accepted_completed": 1,
+          "campaign": "campaign-steady",
+          "expired_or_starved": 3,
+          "planned": 4,
+          "service_ticks_consumed": 4,
+          "wait_max_ticks": 12,
+          "wait_min_ticks": 12,
+          "wait_p95_ticks": 12,
+          "wait_sum_ticks": 12
+        }
+      ],
+      "completed": 4,
+      "expired_or_starved": 6,
+      "fairness_unit": "weighted_dominant_share_local_reference_model",
+      "family": "burst-overload",
+      "planned": 10
+    }
+  ],
+  "reservation_ledger": {
+    "budget_units": 100,
+    "debited_units": 90,
+    "duplicate_receipts_rejected": 1,
+    "over_budget_rejections": 1,
+    "parent_id": "parent-campaign-root",
+    "unique_children_seen": 2,
+    "unique_receipts_charged": 2
+  },
+  "schema": "systems-lab.issue4.fairness.v1",
+  "stale_slot_race_revalidated": true
+}

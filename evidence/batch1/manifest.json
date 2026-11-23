@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": {
+    "issue1-serving-fixture.json": "ca234c39a7d7297cfe720ae733b2f23bf2ef5d42dcc8a883d4cd8665c485b4b2",
+    "issue1-serving-fixture.md": "419a514fc6c73899a56f03340179fab299e6e0bfbb039f4dde208805f5f75f78",
+    "issue2-composition.json": "a3478f98cfdc50ac1d38f71289cf5f654fe7b761dd44f7acbd7dca5557161849",
+    "issue2-composition.md": "ac997ac88af96c07b5adb69d2f7ca2992f2f61d554ba4fe1a888ae19bf02b8ec",
+    "issue3-throughput.json": "a9206882741aae48c502c457720e4f2f92467b8eea0bf54b9ae15d1ff7fa5576",
+    "issue3-throughput.md": "9de827b2942ef5105982d7bfb259d0b682bdb63cfeca426d00818d245b68990a",
+    "issue4-fairness.json": "29c1c99462ef8a16fd07aa554b251d0164c0e113626ce1550cbf96a8b916d21f",
+    "issue4-fairness.md": "0e029957a59cb1056cc28da1363626ab1d3f295ddc1e7b4e2c8cf2d47b6cf784",
+    "issue5-recovery.json": "278e2021b36587c63b8271278e458291c5bea7a31a76835258aaf13074510bc0",
+    "issue5-recovery.md": "7d5c50992c3939ccdedc0afee071572367b6b60f92dec44c57be22d44729de4b",
+    "issue6-storage.json": "c0725efe44432255723a68fa3c623aa265eb9dde5a03249f4a6b539fc15c2b57",
+    "issue6-storage.md": "3a17e7ede277bb5c41018aebca329467d86bf23cca1f7f9a174e2876f4389810",
+    "issue7-manifest-check.json": "344c73d97419cfd3d91b0dfe5e1bceb6fa5b127b9de129c65677443176ba7e0a",
+    "issue7-manifest-check.md": "3beffc7007f8d54bc0ff351356c3092d360357f61ffc940e37001d45f070db49",
+    "summary.md": "d42078a0154cf16cee0625e013bd0eb8d2be5f1de57d952ea877550916fed980"
+  },
+  "authority_disclaimer": "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+  "complete_marker_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence_class": "bounded_contract_harness",
+  "experiment_id": "batch1-issues-1-through-7",
+  "external_physical_runtime": "unavailable_external_runtime",
+  "package_version": "0.1.0",
+  "replay_qualification": "contract_harness_trace_replay_and_deterministic_rerun_only",
+  "schema": "systems-lab.batch1-evidence.v1",
+  "statistical_replication": "none_deterministic_fixture"
+}

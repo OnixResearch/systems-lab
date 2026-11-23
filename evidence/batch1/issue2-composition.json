@@ -1,0 +1,323 @@
+{
+  "bindings": [
+    {
+      "attempt_id": "attempt-0-1",
+      "backend_id": "shared-serving-v1",
+      "deployment_generation": "model-deploy-gen-7",
+      "executable_id": "lattice-cpu-worker-v1",
+      "execution_allocation_id": "molten-exec-alloc-w1",
+      "fence": 101,
+      "gpu_reservation_mib": null,
+      "model_id": "pinned-model-v1",
+      "physical_placement": {
+        "reason": "contract fixture has no physical host placement",
+        "status": "unknown",
+        "value": null
+      },
+      "request_usage_units": {
+        "status": "measured",
+        "value": 120
+      },
+      "service_generation": 1,
+      "task_id": "task-0",
+      "work_id": "work-0",
+      "worker_incarnation": "cpu-worker-1#inc-1",
+      "workflow_id": "wf-shared-0"
+    },
+    {
+      "attempt_id": "attempt-1-1",
+      "backend_id": "shared-serving-v1",
+      "deployment_generation": "model-deploy-gen-7",
+      "executable_id": "lattice-cpu-worker-v1",
+      "execution_allocation_id": "molten-exec-alloc-w2",
+      "fence": 102,
+      "gpu_reservation_mib": null,
+      "model_id": "pinned-model-v1",
+      "physical_placement": {
+        "reason": "contract fixture has no physical host placement",
+        "status": "unknown",
+        "value": null
+      },
+      "request_usage_units": {
+        "status": "measured",
+        "value": 135
+      },
+      "service_generation": 1,
+      "task_id": "task-1",
+      "work_id": "work-1",
+      "worker_incarnation": "cpu-worker-2#inc-1",
+      "workflow_id": "wf-shared-0"
+    }
+  ],
+  "cohort_drift_preflight": [
+    {
+      "detail": "pins match manifest; matching pins do not prove interface compatibility",
+      "owner_repo": "OnixResearch/kiln",
+      "revisions_mutated": false,
+      "status": "aligned"
+    },
+    {
+      "detail": "manifest pin (new-rev-without-lock-update) diverges from lockfile revision (c6da59566a896f432f8c3a8f419033364e376cf2); owner review required, choosing latest is not a repair",
+      "owner_repo": "OnixResearch/lattice-manifest-drift-ctrl",
+      "revisions_mutated": false,
+      "status": "manifest_lockfile_mismatch"
+    },
+    {
+      "detail": "source revision matches (7c854d24d143ce788458e73e38500cfd31153896) but supplied artifact digest (ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff) != declared (cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc)",
+      "owner_repo": "brittonr/aspen-digest-drift-ctrl",
+      "revisions_mutated": false,
+      "status": "artifact_digest_mismatch"
+    },
+    {
+      "detail": "checkout and artifact evidence absent; left explicit without repair",
+      "owner_repo": "OnixResearch/inference-lab-missing-ctrl",
+      "revisions_mutated": false,
+      "status": "missing_evidence"
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "hosted_api_control": {
+    "attempt_id": "attempt-ctrl-1-1",
+    "backend_id": "hosted-api-control",
+    "deployment_generation": "hosted-external-unowned",
+    "executable_id": "lattice-cpu-worker-v1",
+    "execution_allocation_id": "molten-exec-alloc-hosted",
+    "fence": 202,
+    "gpu_reservation_mib": null,
+    "model_id": "hosted-api-pin-v1",
+    "physical_placement": {
+      "reason": "hosted API provider does not expose physical host placement",
+      "status": "unknown",
+      "value": null
+    },
+    "request_usage_units": {
+      "reason": "hosted API usage omitted in control",
+      "status": "unknown",
+      "value": null
+    },
+    "service_generation": 1,
+    "task_id": "task-hosted-ctrl",
+    "work_id": "work-ctrl-1",
+    "worker_incarnation": "cpu-worker-ctrl#inc-2",
+    "workflow_id": "wf-control"
+  },
+  "live_composition_status": "unavailable_external_runtime",
+  "multi_harness_comparison": {
+    "control_mismatch_detected": true,
+    "fault_cases": [
+      {
+        "attempt_id": "att-1",
+        "cancellation_requested": true,
+        "case_id": "timeout",
+        "confirmed_resource_release": false,
+        "generation": 1,
+        "harness_id": "harness-alpha-contract-v1",
+        "observed_termination": true,
+        "outcome": "timed_out_release_pending",
+        "provider_run_id": "prun-1",
+        "usage_tokens": {
+          "reason": "timeout interrupted usage reporting",
+          "status": "unknown",
+          "value": null
+        }
+      },
+      {
+        "attempt_id": "att-2",
+        "cancellation_requested": false,
+        "case_id": "failed-startup",
+        "confirmed_resource_release": true,
+        "generation": 1,
+        "harness_id": "harness-beta-minimal-v1",
+        "observed_termination": true,
+        "outcome": "failed_before_invoke",
+        "provider_run_id": "prun-2",
+        "usage_tokens": {
+          "status": "measured",
+          "value": 0
+        }
+      },
+      {
+        "attempt_id": "att-3",
+        "cancellation_requested": false,
+        "case_id": "tool-mcp-startup-failure",
+        "confirmed_resource_release": true,
+        "generation": 1,
+        "harness_id": "harness-alpha-contract-v1",
+        "observed_termination": true,
+        "outcome": "failed_tool_mcp_startup",
+        "provider_run_id": "prun-3",
+        "usage_tokens": {
+          "reason": "MCP server failed startup before token emission",
+          "status": "unknown",
+          "value": null
+        }
+      },
+      {
+        "attempt_id": "att-4-2",
+        "cancellation_requested": false,
+        "case_id": "resumed-session-identity",
+        "confirmed_resource_release": true,
+        "generation": 2,
+        "harness_id": "harness-alpha-contract-v1",
+        "observed_termination": true,
+        "outcome": "completed_with_new_generation_preserved",
+        "provider_run_id": "prun-4-resumed",
+        "usage_tokens": {
+          "status": "measured",
+          "value": 640
+        }
+      },
+      {
+        "attempt_id": "att-5",
+        "cancellation_requested": true,
+        "case_id": "late-completion",
+        "confirmed_resource_release": false,
+        "generation": 1,
+        "harness_id": "harness-alpha-contract-v1",
+        "observed_termination": false,
+        "outcome": "late_completion_after_cancel_request_not_double_counted",
+        "provider_run_id": "prun-5",
+        "usage_tokens": {
+          "status": "measured",
+          "value": 512
+        }
+      },
+      {
+        "attempt_id": "att-6",
+        "cancellation_requested": false,
+        "case_id": "incomplete-usage",
+        "confirmed_resource_release": true,
+        "generation": 1,
+        "harness_id": "harness-beta-minimal-v1",
+        "observed_termination": true,
+        "outcome": "completed_usage_unknown",
+        "provider_run_id": "prun-6",
+        "usage_tokens": {
+          "reason": "provider omitted completion token count",
+          "status": "unknown",
+          "value": null
+        }
+      },
+      {
+        "attempt_id": "att-7",
+        "cancellation_requested": true,
+        "case_id": "cleanup-failure",
+        "confirmed_resource_release": false,
+        "generation": 1,
+        "harness_id": "harness-alpha-contract-v1",
+        "observed_termination": true,
+        "outcome": "cleanup_failed_resource_release_unconfirmed",
+        "provider_run_id": "prun-7",
+        "usage_tokens": {
+          "status": "measured",
+          "value": 256
+        }
+      }
+    ],
+    "harnesses": [
+      {
+        "claims_control_enforcement_from_visibility": false,
+        "contract_version": "animus-nemo-fabric-adapter-v1",
+        "gateway_visibility": true,
+        "harness_id": "harness-alpha-contract-v1",
+        "max_active_invocations": 1,
+        "optional_cancellation": true,
+        "optional_concurrency": false,
+        "optional_live_updates": false,
+        "optional_streaming": false,
+        "ordered_start_invoke_stop": true,
+        "relay_hook_visibility": true
+      },
+      {
+        "claims_control_enforcement_from_visibility": false,
+        "contract_version": "animus-nemo-fabric-adapter-v1",
+        "gateway_visibility": false,
+        "harness_id": "harness-beta-minimal-v1",
+        "max_active_invocations": 1,
+        "optional_cancellation": false,
+        "optional_concurrency": false,
+        "optional_live_updates": false,
+        "optional_streaming": false,
+        "ordered_start_invoke_stop": true,
+        "relay_hook_visibility": true
+      }
+    ],
+    "preflight_rejection_verified": true,
+    "restricted_comparison_note": "harness-beta lacks optional cancellation; comparison restricted to minimum Start->Invoke->Stop baseline without silently relaxing task controls"
+  },
+  "no_model_control": {
+    "attempt_id": "attempt-ctrl-0-1",
+    "backend_id": "no-model-control",
+    "deployment_generation": "none",
+    "executable_id": "lattice-cpu-worker-v1",
+    "execution_allocation_id": "molten-exec-alloc-ctrl",
+    "fence": 201,
+    "gpu_reservation_mib": null,
+    "model_id": null,
+    "physical_placement": {
+      "reason": "owner does not supply physical placement in contract fixture",
+      "status": "unknown",
+      "value": null
+    },
+    "request_usage_units": {
+      "status": "measured",
+      "value": 10
+    },
+    "service_generation": 0,
+    "task_id": "task-nomodel-ctrl",
+    "work_id": "work-ctrl-0",
+    "worker_incarnation": "cpu-worker-ctrl#inc-1",
+    "workflow_id": "wf-control"
+  },
+  "pinned_owner_revisions": {
+    "animus-profile": "animus#22-contract-v1",
+    "aspen-molten": "7c854d24d143ce788458e73e38500cfd31153896",
+    "kiln": "40a0ffc5a6b23a24737f9bb02137f6268a58bedb",
+    "lattice": "c6da59566a896f432f8c3a8f419033364e376cf2"
+  },
+  "projection_vs_authoritative": [
+    {
+      "authoritative_outcome": "denied_lost_race",
+      "case_id": "lost-race-two-workers-one-slot",
+      "cleanup_verified": true,
+      "projection_claimed_ready": true,
+      "reconciliation_note": "two workers read 1 free slot via read-only projection; authoritative Aspen/Molten reservation granted worker-1 and denied worker-2",
+      "silent_substitution_occurred": false
+    },
+    {
+      "authoritative_outcome": "denied_stale_observation",
+      "case_id": "stale-readiness-observation",
+      "cleanup_verified": true,
+      "projection_claimed_ready": true,
+      "reconciliation_note": "projection lagged actual capacity; authoritative owner rejected dispatch",
+      "silent_substitution_occurred": false
+    },
+    {
+      "authoritative_outcome": "denied_generation_replacement",
+      "case_id": "deployment-generation-replacement",
+      "cleanup_verified": true,
+      "projection_claimed_ready": true,
+      "reconciliation_note": "deployment rotated gen-7 -> gen-8; binding refused silent substitution of model, executable, backend, or attempt",
+      "silent_substitution_occurred": false
+    },
+    {
+      "authoritative_outcome": "unknown_after_effect",
+      "case_id": "unknown-after-effect-reconciled",
+      "cleanup_verified": false,
+      "projection_claimed_ready": true,
+      "reconciliation_note": "effect acknowledgement lost; retained as unknown_after_effect until owner reconciliation completes before any retry",
+      "silent_substitution_occurred": false
+    }
+  ],
+  "schema": "systems-lab.issue2.composition.v1",
+  "shared_deployment_accounting": {
+    "deployment_generation": "model-deploy-gen-7",
+    "resident_allocation_mib": 16384,
+    "resident_counted_times": 1,
+    "total_unique_allocated_mib": 20480,
+    "worker_execution_allocations_mib": {
+      "cpu-worker-1#inc-1": 2048,
+      "cpu-worker-2#inc-1": 2048
+    }
+  }
+}

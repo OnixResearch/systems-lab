@@ -2,7 +2,16 @@
 
 use std::collections::{BTreeSet, VecDeque};
 
+pub mod composition;
+pub mod evidence;
+pub mod fairness;
 pub mod fixture;
+pub mod json;
+pub mod recovery;
+pub mod serving_fixture;
+pub mod sha256;
+pub mod storage;
+pub mod throughput;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Task {

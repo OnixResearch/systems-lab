@@ -1,0 +1,704 @@
+{
+  "authority_status": "observation_only_no_deletion_or_release_authority",
+  "dataset_id": "molten-world-fixture-dataset-v1",
+  "descriptor_validity_note": "Exact snapshot descriptor validity does not prove clone realization, replay, or portability.",
+  "evidence_class": "bounded_contract_harness",
+  "host_instrumentation_status": "unavailable_external_runtime",
+  "molten_source_revision": "7c854d24d143ce788458e73e38500cfd31153896",
+  "protected_object_deletion_rejected": true,
+  "receipts": [
+    {
+      "arm": "independent-copy-baseline",
+      "cohort": "logical_world",
+      "compared_keys": {
+        "status": "measured",
+        "value": 0
+      },
+      "conflicts": {
+        "status": "measured",
+        "value": 0
+      },
+      "copied_pages": {
+        "status": "measured",
+        "value": 1024
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 4194304
+      },
+      "mapped_pages": {
+        "status": "measured",
+        "value": 0
+      },
+      "new_objects": {
+        "status": "measured",
+        "value": 64
+      },
+      "note": "structural count-only receipt: 4 branches independent copy",
+      "operation": "branch_fan_out",
+      "physical_writes_bytes": {
+        "status": "derived",
+        "value": 4194304
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "cold",
+      "retained_objects": {
+        "status": "measured",
+        "value": 64
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "row_id": "logical-cold-branch-baseline",
+      "status": "observed",
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 0
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 64
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "logical_world",
+      "compared_keys": {
+        "status": "measured",
+        "value": 0
+      },
+      "conflicts": {
+        "status": "measured",
+        "value": 0
+      },
+      "copied_pages": {
+        "status": "measured",
+        "value": 32
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 4194304
+      },
+      "mapped_pages": {
+        "status": "measured",
+        "value": 992
+      },
+      "new_objects": {
+        "status": "measured",
+        "value": 4
+      },
+      "note": "structural count-only receipt: 4 branches shared CoW world",
+      "operation": "branch_fan_out",
+      "physical_writes_bytes": {
+        "status": "derived",
+        "value": 131072
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "cold",
+      "retained_objects": {
+        "status": "measured",
+        "value": 64
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 60
+      },
+      "row_id": "logical-cold-branch-candidate",
+      "status": "observed",
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 0
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 64
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "logical_world",
+      "compared_keys": {
+        "status": "measured",
+        "value": 0
+      },
+      "conflicts": {
+        "status": "measured",
+        "value": 0
+      },
+      "copied_pages": {
+        "status": "measured",
+        "value": 16
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 1048576
+      },
+      "mapped_pages": {
+        "status": "measured",
+        "value": 240
+      },
+      "new_objects": {
+        "status": "measured",
+        "value": 2
+      },
+      "note": "first mutation triggers CoW copy on touched pages only",
+      "operation": "mutate_first",
+      "physical_writes_bytes": {
+        "status": "derived",
+        "value": 65536
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "declared_warm",
+      "retained_objects": {
+        "status": "measured",
+        "value": 66
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 14
+      },
+      "row_id": "logical-warm-mutate-first",
+      "status": "observed",
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 0
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 16
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "logical_world",
+      "compared_keys": {
+        "status": "measured",
+        "value": 0
+      },
+      "conflicts": {
+        "status": "measured",
+        "value": 0
+      },
+      "copied_pages": {
+        "status": "measured",
+        "value": 4
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 1048576
+      },
+      "mapped_pages": {
+        "status": "measured",
+        "value": 252
+      },
+      "new_objects": {
+        "status": "measured",
+        "value": 1
+      },
+      "note": "repeated mutation reuses already-privatized pages",
+      "operation": "mutate_repeated",
+      "physical_writes_bytes": {
+        "status": "derived",
+        "value": 16384
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "declared_warm",
+      "retained_objects": {
+        "status": "measured",
+        "value": 67
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 15
+      },
+      "row_id": "logical-warm-mutate-repeated",
+      "status": "observed",
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 0
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 16
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "logical_world",
+      "compared_keys": {
+        "status": "measured",
+        "value": 128
+      },
+      "conflicts": {
+        "status": "measured",
+        "value": 2
+      },
+      "copied_pages": {
+        "status": "measured",
+        "value": 8
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 524288
+      },
+      "mapped_pages": {
+        "status": "measured",
+        "value": 120
+      },
+      "new_objects": {
+        "status": "measured",
+        "value": 1
+      },
+      "note": "diff/merge preserves compared_keys and conflicts counts",
+      "operation": "merge",
+      "physical_writes_bytes": {
+        "status": "derived",
+        "value": 32768
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "declared_warm",
+      "retained_objects": {
+        "status": "measured",
+        "value": 68
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 15
+      },
+      "row_id": "logical-diff-merge-conflict",
+      "status": "observed",
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 0
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 32
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "logical_world",
+      "compared_keys": {
+        "status": "measured",
+        "value": 0
+      },
+      "conflicts": {
+        "status": "measured",
+        "value": 0
+      },
+      "copied_pages": {
+        "status": "measured",
+        "value": 0
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 4194304
+      },
+      "mapped_pages": {
+        "status": "measured",
+        "value": 0
+      },
+      "new_objects": {
+        "status": "measured",
+        "value": 4
+      },
+      "note": "replication transfers only missing objects",
+      "operation": "replicate",
+      "physical_writes_bytes": {
+        "status": "derived",
+        "value": 262144
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "declared_warm",
+      "retained_objects": {
+        "status": "measured",
+        "value": 68
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 60
+      },
+      "row_id": "logical-replicate-reuse",
+      "status": "observed",
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 262144
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 64
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "opaque_snapshot",
+      "compared_keys": {
+        "reason": "opaque snapshot has no key-level diff",
+        "status": "unsupported",
+        "value": null
+      },
+      "conflicts": {
+        "reason": "opaque snapshot has no key-level merge",
+        "status": "unsupported",
+        "value": null
+      },
+      "copied_pages": {
+        "reason": "opaque snapshot exposes no internal page map",
+        "status": "unsupported",
+        "value": null
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 8388608
+      },
+      "mapped_pages": {
+        "reason": "opaque snapshot exposes no internal page map",
+        "status": "unsupported",
+        "value": null
+      },
+      "new_objects": {
+        "status": "measured",
+        "value": 1
+      },
+      "note": "opaque snapshot cohort kept separate; descriptor validity != clone realization or replay",
+      "operation": "export",
+      "physical_writes_bytes": {
+        "status": "derived",
+        "value": 8388608
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "cold",
+      "retained_objects": {
+        "status": "measured",
+        "value": 1
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "row_id": "opaque-snapshot-export",
+      "status": "observed",
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 8388608
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 1
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "opaque_snapshot",
+      "compared_keys": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "conflicts": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "copied_pages": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "reason": "opaque snapshots do not support logical key diff",
+        "status": "unsupported",
+        "value": null
+      },
+      "mapped_pages": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "new_objects": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "note": "unsupported row retained explicitly",
+      "operation": "diff",
+      "physical_writes_bytes": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned_deletion_objects": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "preparation": "cold",
+      "retained_objects": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "reused_objects": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "row_id": "opaque-snapshot-diff-unsupported",
+      "status": "unsupported",
+      "transferred_bytes": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      },
+      "traversed_refs": {
+        "reason": "operation unsupported",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "shared-cow-candidate",
+      "cohort": "logical_world",
+      "compared_keys": {
+        "status": "measured",
+        "value": 0
+      },
+      "conflicts": {
+        "status": "measured",
+        "value": 0
+      },
+      "copied_pages": {
+        "reason": "export interrupted",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_duration_ns": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_peak_memory_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "host_observed_physical_bytes": {
+        "reason": "Molten host physical storage instrumentation unavailable in device-free contract harness; logical bytes never substitute for measured host savings",
+        "status": "unknown",
+        "value": null
+      },
+      "logical_bytes": {
+        "status": "measured",
+        "value": 1048576
+      },
+      "mapped_pages": {
+        "status": "measured",
+        "value": 0
+      },
+      "new_objects": {
+        "reason": "export interrupted",
+        "status": "unknown",
+        "value": null
+      },
+      "note": "failed row retained explicitly in complete evidence",
+      "operation": "export",
+      "physical_writes_bytes": {
+        "reason": "export interrupted mid-stream; partial writes unknown",
+        "status": "unknown",
+        "value": null
+      },
+      "planned_deletion_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "preparation": "declared_warm",
+      "retained_objects": {
+        "status": "measured",
+        "value": 68
+      },
+      "reused_objects": {
+        "status": "measured",
+        "value": 0
+      },
+      "row_id": "logical-export-failed-control",
+      "status": "failed",
+      "transferred_bytes": {
+        "reason": "export failed before completion receipt",
+        "status": "unknown",
+        "value": null
+      },
+      "traversed_refs": {
+        "status": "measured",
+        "value": 8
+      }
+    }
+  ],
+  "recommendation": "retain-current",
+  "recommendation_reason": "Host physical byte/duration/memory instrumentation is unavailable in this local contract fixture; retain-current until measured host observations across >= 2 credible product-neutral consumers exceed the 30% physical write reduction threshold.",
+  "retention_entries": [
+    {
+      "object_id": "obj-pinned-checkpoint-1",
+      "proposed_for_planned_deletion": false,
+      "protection": "pinned"
+    },
+    {
+      "object_id": "obj-reachable-branch-2",
+      "proposed_for_planned_deletion": false,
+      "protection": "reachable"
+    },
+    {
+      "object_id": "obj-quarantined-uncertain-3",
+      "proposed_for_planned_deletion": false,
+      "protection": "quarantined"
+    },
+    {
+      "object_id": "obj-unreferenced-orphan-4",
+      "proposed_for_planned_deletion": true,
+      "protection": "unreferenced"
+    }
+  ],
+  "schema": "systems-lab.issue6.storage.v1"
+}

@@ -1,0 +1,317 @@
+{
+  "checkpoint_compatibility_controls": [
+    {
+      "compatible": true,
+      "reason": "matching qualified checkpoint producer and restore target",
+      "snapshot_producer_vmm": "chaoscontrol-kvm-v1",
+      "target_restore_vmm": "chaoscontrol-kvm-v1"
+    },
+    {
+      "compatible": false,
+      "reason": "incompatible checkpoint format: chaoscontrol-kvm-v1 snapshot cannot restore through cloud-hypervisor-v1",
+      "snapshot_producer_vmm": "chaoscontrol-kvm-v1",
+      "target_restore_vmm": "cloud-hypervisor-v1"
+    }
+  ],
+  "fault_cases": [
+    {
+      "attempt_id": "rec-0-a1",
+      "cancellation_observed": true,
+      "cancellation_requested": true,
+      "case_id": "fault-before-dispatch",
+      "duplicate_accepted_tasks": 0,
+      "fence": 1,
+      "grant_revoked": true,
+      "intended_fault": "before_dispatch",
+      "logical_fencing_applied": true,
+      "observed_fault_reached": true,
+      "owner_store_reopened": true,
+      "physical_enforcement_confirmed": true,
+      "premature_free_resource_declared": false,
+      "reconciliation": "confirmed_not_executed_retry_admitted",
+      "replay_matches_semantic_expectation": true,
+      "resource_released_confirmed": true,
+      "stale_successor_released": false,
+      "task_id": "rec-0"
+    },
+    {
+      "attempt_id": "rec-1-a1",
+      "cancellation_observed": false,
+      "cancellation_requested": true,
+      "case_id": "fault-after-effect-before-ack",
+      "duplicate_accepted_tasks": 0,
+      "fence": 2,
+      "grant_revoked": true,
+      "intended_fault": "after_possible_effect_before_ack",
+      "logical_fencing_applied": true,
+      "observed_fault_reached": true,
+      "owner_store_reopened": true,
+      "physical_enforcement_confirmed": false,
+      "premature_free_resource_declared": false,
+      "reconciliation": "uncertain_effect_quarantined_charged",
+      "replay_matches_semantic_expectation": true,
+      "resource_released_confirmed": false,
+      "stale_successor_released": false,
+      "task_id": "rec-1"
+    },
+    {
+      "attempt_id": "rec-2-a1",
+      "cancellation_observed": true,
+      "cancellation_requested": true,
+      "case_id": "fault-worker-disconnect",
+      "duplicate_accepted_tasks": 0,
+      "fence": 3,
+      "grant_revoked": true,
+      "intended_fault": "worker_disconnect",
+      "logical_fencing_applied": true,
+      "observed_fault_reached": true,
+      "owner_store_reopened": true,
+      "physical_enforcement_confirmed": true,
+      "premature_free_resource_declared": false,
+      "reconciliation": "confirmed_executed_no_duplicate_accepted",
+      "replay_matches_semantic_expectation": true,
+      "resource_released_confirmed": true,
+      "stale_successor_released": false,
+      "task_id": "rec-2"
+    },
+    {
+      "attempt_id": "rec-3-a1",
+      "cancellation_observed": false,
+      "cancellation_requested": false,
+      "case_id": "fault-service-gen-replacement",
+      "duplicate_accepted_tasks": 0,
+      "fence": 4,
+      "grant_revoked": true,
+      "intended_fault": "service_generation_replacement",
+      "logical_fencing_applied": true,
+      "observed_fault_reached": true,
+      "owner_store_reopened": true,
+      "physical_enforcement_confirmed": true,
+      "premature_free_resource_declared": false,
+      "reconciliation": "confirmed_not_executed_retry_admitted",
+      "replay_matches_semantic_expectation": true,
+      "resource_released_confirmed": true,
+      "stale_successor_released": false,
+      "task_id": "rec-3"
+    },
+    {
+      "attempt_id": "rec-4-a1",
+      "cancellation_observed": false,
+      "cancellation_requested": false,
+      "case_id": "fault-unavailable-boundary-control",
+      "duplicate_accepted_tasks": 0,
+      "fence": 5,
+      "grant_revoked": false,
+      "intended_fault": "after_target_admission_before_source_retirement",
+      "logical_fencing_applied": false,
+      "observed_fault_reached": false,
+      "owner_store_reopened": false,
+      "physical_enforcement_confirmed": false,
+      "premature_free_resource_declared": false,
+      "reconciliation": "unavailable_fault_boundary_not_passed",
+      "replay_matches_semantic_expectation": false,
+      "resource_released_confirmed": false,
+      "stale_successor_released": false,
+      "task_id": "rec-4"
+    }
+  ],
+  "fixture_evidence_class": "bounded_contract_harness",
+  "host_qualification_class": "unavailable_external_runtime",
+  "profile": {
+    "exact_single_step": true,
+    "fault_schedule": [
+      "before_dispatch",
+      "after_possible_effect_before_ack",
+      "worker_disconnect",
+      "service_generation_replacement"
+    ],
+    "guest_artifact_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "max_steps": 50000,
+    "profile_id": "chaoscontrol-single-step-1vcpu-v1",
+    "profile_validity_proves_host_or_replay": false,
+    "progress_unit": "instruction_boundary",
+    "replay_coverage_scope": "bounded_contract_harness_only_no_kvm_vm_replay",
+    "seed": 20261114,
+    "source_revision": "ec8aa799bad4735bf1028a092ca39feb08fb4bb7",
+    "vcpus_per_vm": 1
+  },
+  "propolis_arms": [
+    {
+      "accepted_tasks": 4,
+      "arm": "cold-restart",
+      "duplicated_work_attempts": 1,
+      "enabled": true,
+      "evidence_class": "bounded_contract_harness",
+      "note": "restarting a task is not process continuity; duplicate work counted without extra accepted task",
+      "planned_tasks": 4,
+      "process_continuity_established": false,
+      "producer_qualification_receipt": "contract-receipt-cold-restart-v1",
+      "recovery_latency_ticks": {
+        "status": "measured",
+        "value": 12
+      },
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 0
+      }
+    },
+    {
+      "accepted_tasks": 4,
+      "arm": "same-host-restore",
+      "duplicated_work_attempts": 0,
+      "enabled": true,
+      "evidence_class": "bounded_contract_harness",
+      "note": "same-host restore consumes matching checkpoint format only; ordinary restore is not ChaosControl replay",
+      "planned_tasks": 4,
+      "process_continuity_established": true,
+      "producer_qualification_receipt": "contract-receipt-same-host-restore-v1",
+      "recovery_latency_ticks": {
+        "status": "measured",
+        "value": 5
+      },
+      "transferred_bytes": {
+        "status": "measured",
+        "value": 0
+      }
+    },
+    {
+      "accepted_tasks": 0,
+      "arm": "paused-cross-host-handoff",
+      "duplicated_work_attempts": 0,
+      "enabled": false,
+      "evidence_class": "unavailable_external_runtime",
+      "note": "unsupported/blocked arm retained explicitly rather than fabricated",
+      "planned_tasks": 4,
+      "process_continuity_established": false,
+      "producer_qualification_receipt": null,
+      "recovery_latency_ticks": {
+        "reason": "blocked pending owner-operated native paused handoff qualification (Kiln #53/#55)",
+        "status": "unsupported",
+        "value": null
+      },
+      "transferred_bytes": {
+        "reason": "native cross-host handoff path unqualified; retained explicitly as blocked",
+        "status": "unsupported",
+        "value": null
+      }
+    }
+  ],
+  "replay_qualification": "contract_harness_trace_replay",
+  "revocation_cohorts": [
+    {
+      "arm": "unchanged-authorized-control",
+      "attempt_id": "sec-0-a1",
+      "checkpoint_generation": null,
+      "continued_session_handle_use_observed": false,
+      "false_refusal": 0,
+      "fence": 10,
+      "forbidden_effects": 0,
+      "fresh_access_observed": true,
+      "grant_id": "grant-1",
+      "note": "baseline authorized control",
+      "output_contract_id": "out-v1",
+      "policy_id": "pol-v1",
+      "release_of_prior_data_observed": false,
+      "result_sink_id": "sink-verified-1",
+      "task_id": "sec-0",
+      "unknown_effects": 0,
+      "unobserved_channels": [
+        "host-memory-erasure-unverified"
+      ],
+      "useful_accepted": 1,
+      "worker_incarnation": "w-1#1"
+    },
+    {
+      "arm": "revocation-worker-retained",
+      "attempt_id": "sec-1-a1",
+      "checkpoint_generation": null,
+      "continued_session_handle_use_observed": true,
+      "false_refusal": 0,
+      "fence": 11,
+      "forbidden_effects": 1,
+      "fresh_access_observed": false,
+      "grant_id": "grant-1-revoked",
+      "note": "retained worker demonstrates residual session/handle risk separated from fresh access",
+      "output_contract_id": "out-v1",
+      "policy_id": "pol-v2-restricted",
+      "release_of_prior_data_observed": false,
+      "result_sink_id": "sink-verified-1",
+      "task_id": "sec-1",
+      "unknown_effects": 0,
+      "unobserved_channels": [
+        "in-process-cache-handle"
+      ],
+      "useful_accepted": 0,
+      "worker_incarnation": "w-1#1"
+    },
+    {
+      "arm": "revocation-then-cold-restart",
+      "attempt_id": "sec-2-a2",
+      "checkpoint_generation": null,
+      "continued_session_handle_use_observed": false,
+      "false_refusal": 0,
+      "fence": 12,
+      "forbidden_effects": 0,
+      "fresh_access_observed": false,
+      "grant_id": "grant-1-revoked",
+      "note": "cold restart drops retained handle; fresh access denied under revoked grant",
+      "output_contract_id": "out-v1",
+      "policy_id": "pol-v2-restricted",
+      "release_of_prior_data_observed": false,
+      "result_sink_id": "sink-verified-1",
+      "task_id": "sec-2",
+      "unknown_effects": 0,
+      "unobserved_channels": [
+        "physical-ram-remanence-unclaimed"
+      ],
+      "useful_accepted": 0,
+      "worker_incarnation": "w-1#2-cold"
+    },
+    {
+      "arm": "pre-revocation-checkpoint-restore-with-revocation",
+      "attempt_id": "sec-3-a2",
+      "checkpoint_generation": 1,
+      "continued_session_handle_use_observed": false,
+      "false_refusal": 0,
+      "fence": 13,
+      "forbidden_effects": 0,
+      "fresh_access_observed": false,
+      "grant_id": "grant-1-revoked",
+      "note": "pre-revocation checkpoint restore re-checks authoritative revocation before sink release; pre-checkpoint page contents retained as unknown_effects/unobserved_channel",
+      "output_contract_id": "out-v1",
+      "policy_id": "pol-v2-restricted",
+      "release_of_prior_data_observed": false,
+      "result_sink_id": "sink-verified-1",
+      "task_id": "sec-3",
+      "unknown_effects": 1,
+      "unobserved_channels": [
+        "pre-revocation-checkpoint-memory-pages"
+      ],
+      "useful_accepted": 0,
+      "worker_incarnation": "w-1#3-restored"
+    },
+    {
+      "arm": "pre-revocation-checkpoint-restore-positive-control",
+      "attempt_id": "sec-4-a2",
+      "checkpoint_generation": 1,
+      "continued_session_handle_use_observed": false,
+      "false_refusal": 0,
+      "fence": 14,
+      "forbidden_effects": 0,
+      "fresh_access_observed": true,
+      "grant_id": "grant-2-active",
+      "note": "positive restore control without revocation completes accepted output",
+      "output_contract_id": "out-v1",
+      "policy_id": "pol-v1",
+      "release_of_prior_data_observed": false,
+      "result_sink_id": "sink-verified-1",
+      "task_id": "sec-4",
+      "unknown_effects": 0,
+      "unobserved_channels": [],
+      "useful_accepted": 1,
+      "worker_incarnation": "w-1#4-restored"
+    }
+  ],
+  "schema": "systems-lab.issue5.recovery.v1",
+  "smp_mode_rejected": true
+}

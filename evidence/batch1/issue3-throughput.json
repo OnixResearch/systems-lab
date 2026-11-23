@@ -1,0 +1,411 @@
+{
+  "agent_trace_jobs": [
+    {
+      "accepted_jobs_delta": 1,
+      "attempt_id": "att-0",
+      "duplicate_requests_detected": 0,
+      "job_id": "job-accepted-3req",
+      "outcome": "accepted_job",
+      "prefix_reused_tokens": 260,
+      "service_requests_executed": 3,
+      "task_id": "wt-0",
+      "total_tokens": 600,
+      "trace_class": "independent_task_checking",
+      "whole_job_latency_ticks": 10
+    },
+    {
+      "accepted_jobs_delta": 0,
+      "attempt_id": "att-1",
+      "duplicate_requests_detected": 0,
+      "job_id": "job-open-loop-replay-only",
+      "outcome": "replay_workload_only_unchecked",
+      "prefix_reused_tokens": 0,
+      "service_requests_executed": 1,
+      "task_id": "wt-1",
+      "total_tokens": 140,
+      "trace_class": "open_loop_scripted_replay",
+      "whole_job_latency_ticks": 3
+    },
+    {
+      "accepted_jobs_delta": 0,
+      "attempt_id": "att-2",
+      "duplicate_requests_detected": 0,
+      "job_id": "job-diverged-branch-control",
+      "outcome": "incompatible_branch_divergence",
+      "prefix_reused_tokens": 0,
+      "service_requests_executed": 1,
+      "task_id": "wt-2",
+      "total_tokens": 100,
+      "trace_class": "closed_loop_execution",
+      "whole_job_latency_ticks": 3
+    },
+    {
+      "accepted_jobs_delta": 0,
+      "attempt_id": "att-3",
+      "duplicate_requests_detected": 0,
+      "job_id": "job-missing-branch-control",
+      "outcome": "missing_branch",
+      "prefix_reused_tokens": 0,
+      "service_requests_executed": 1,
+      "task_id": "wt-3",
+      "total_tokens": 100,
+      "trace_class": "independent_task_checking",
+      "whole_job_latency_ticks": 3
+    },
+    {
+      "accepted_jobs_delta": 0,
+      "attempt_id": "att-4",
+      "duplicate_requests_detected": 1,
+      "job_id": "job-dropped-and-dup-control",
+      "outcome": "dropped_request",
+      "prefix_reused_tokens": 0,
+      "service_requests_executed": 1,
+      "task_id": "wt-4",
+      "total_tokens": 100,
+      "trace_class": "independent_task_checking",
+      "whole_job_latency_ticks": 2
+    },
+    {
+      "accepted_jobs_delta": 0,
+      "attempt_id": "att-5",
+      "duplicate_requests_detected": 0,
+      "job_id": "job-premature-completion-control",
+      "outcome": "premature_completion_rejected",
+      "prefix_reused_tokens": 0,
+      "service_requests_executed": 1,
+      "task_id": "wt-5",
+      "total_tokens": 60,
+      "trace_class": "independent_task_checking",
+      "whole_job_latency_ticks": 1
+    },
+    {
+      "accepted_jobs_delta": 0,
+      "attempt_id": "att-6",
+      "duplicate_requests_detected": 0,
+      "job_id": "job-wrong-answer-control",
+      "outcome": "wrong_answer_rejected",
+      "prefix_reused_tokens": 0,
+      "service_requests_executed": 1,
+      "task_id": "wt-6",
+      "total_tokens": 60,
+      "trace_class": "independent_task_checking",
+      "whole_job_latency_ticks": 2
+    },
+    {
+      "accepted_jobs_delta": 0,
+      "attempt_id": "att-7",
+      "duplicate_requests_detected": 0,
+      "job_id": "job-checker-failure-control",
+      "outcome": "checker_failure_unverified",
+      "prefix_reused_tokens": 0,
+      "service_requests_executed": 1,
+      "task_id": "wt-6",
+      "total_tokens": 60,
+      "trace_class": "independent_task_checking",
+      "whole_job_latency_ticks": 2
+    }
+  ],
+  "baseline_arm": {
+    "accepted": 1,
+    "accepted_latency_sum_ticks": 16,
+    "accepted_over_planned": "1/7",
+    "accepted_tasks_per_measured_second": {
+      "reason": "physical throughput requires qualified live_measurement; logical ticks never become tasks/second",
+      "status": "unsupported",
+      "value": null
+    },
+    "arm_name": "baseline-fixed",
+    "backend_self_reported_successes": 5,
+    "cancelled": 1,
+    "cost_per_accepted": {
+      "accepted": 1,
+      "known_cost_units": 142,
+      "lower_bound_ratio": "142/1",
+      "status": "partial_unknown_cost",
+      "unknown_cost_fields": 1
+    },
+    "duplicate_acks_ignored": 1,
+    "evidence_class": "bounded_contract_harness",
+    "failed": 2,
+    "planned": 7,
+    "rejected": 1,
+    "tasks": [
+      {
+        "attempts_observed": 2,
+        "backend_claimed_success_count": 2,
+        "duplicate_acks_ignored": 1,
+        "end_to_end_ticks": 16,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [
+          "wrong_output",
+          "accepted"
+        ],
+        "known_cost_units": 38,
+        "status": "accepted",
+        "task_id": "wt-0",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [
+          "partial_result"
+        ],
+        "known_cost_units": 19,
+        "status": "failed",
+        "task_id": "wt-1",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [
+          "stale_or_crossed_task_identity"
+        ],
+        "known_cost_units": 19,
+        "status": "failed",
+        "task_id": "wt-2",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [
+          "checker_failure"
+        ],
+        "known_cost_units": 9,
+        "status": "unverified",
+        "task_id": "wt-3",
+        "unknown_cost_fields": 1
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 0,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [],
+        "known_cost_units": 19,
+        "status": "rejected",
+        "task_id": "wt-4",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 0,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [],
+        "known_cost_units": 19,
+        "status": "timed_out",
+        "task_id": "wt-5",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 0,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [],
+        "known_cost_units": 19,
+        "status": "cancelled",
+        "task_id": "wt-6",
+        "unknown_cost_fields": 0
+      }
+    ],
+    "timed_out": 1,
+    "total_failed_attempts_retained": 7,
+    "total_known_cost_units": 142,
+    "total_unknown_cost_fields": 1,
+    "unresolved": 0,
+    "unverified": 1
+  },
+  "candidate_arm": {
+    "accepted": 3,
+    "accepted_latency_sum_ticks": 32,
+    "accepted_over_planned": "3/7",
+    "accepted_tasks_per_measured_second": {
+      "reason": "physical throughput requires qualified live_measurement; logical ticks never become tasks/second",
+      "status": "unsupported",
+      "value": null
+    },
+    "arm_name": "candidate-capacity-aware",
+    "backend_self_reported_successes": 6,
+    "cancelled": 0,
+    "cost_per_accepted": {
+      "accepted": 3,
+      "known_cost_units": 142,
+      "lower_bound_ratio": "142/3",
+      "status": "partial_unknown_cost",
+      "unknown_cost_fields": 1
+    },
+    "duplicate_acks_ignored": 1,
+    "evidence_class": "bounded_contract_harness",
+    "failed": 1,
+    "planned": 7,
+    "rejected": 0,
+    "tasks": [
+      {
+        "attempts_observed": 2,
+        "backend_claimed_success_count": 2,
+        "duplicate_acks_ignored": 1,
+        "end_to_end_ticks": 16,
+        "failed_attempts_retained": 0,
+        "independent_verdicts": [
+          "accepted",
+          "accepted"
+        ],
+        "known_cost_units": 38,
+        "status": "accepted",
+        "task_id": "wt-0",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 0,
+        "independent_verdicts": [
+          "accepted"
+        ],
+        "known_cost_units": 19,
+        "status": "accepted",
+        "task_id": "wt-1",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 0,
+        "independent_verdicts": [
+          "accepted"
+        ],
+        "known_cost_units": 19,
+        "status": "accepted",
+        "task_id": "wt-2",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [
+          "checker_failure"
+        ],
+        "known_cost_units": 9,
+        "status": "unverified",
+        "task_id": "wt-3",
+        "unknown_cost_fields": 1
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [
+          "wrong_output"
+        ],
+        "known_cost_units": 19,
+        "status": "failed",
+        "task_id": "wt-4",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 0,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [],
+        "known_cost_units": 19,
+        "status": "timed_out",
+        "task_id": "wt-5",
+        "unknown_cost_fields": 0
+      },
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 0,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [],
+        "known_cost_units": 19,
+        "status": "unresolved",
+        "task_id": "wt-6",
+        "unknown_cost_fields": 0
+      }
+    ],
+    "timed_out": 1,
+    "total_failed_attempts_retained": 4,
+    "total_known_cost_units": 142,
+    "total_unknown_cost_fields": 1,
+    "unresolved": 1,
+    "unverified": 1
+  },
+  "comparative_outcome": "inconclusive",
+  "evidence_class": "bounded_contract_harness",
+  "practical_threshold_min_accepted_delta": 2,
+  "schema": "systems-lab.issue3.throughput.v1",
+  "zero_accepted_control": {
+    "accepted": 0,
+    "accepted_latency_sum_ticks": 0,
+    "accepted_over_planned": "0/1",
+    "accepted_tasks_per_measured_second": {
+      "reason": "physical throughput requires qualified live_measurement; logical ticks never become tasks/second",
+      "status": "unsupported",
+      "value": null
+    },
+    "arm_name": "zero-accepted-control",
+    "backend_self_reported_successes": 1,
+    "cancelled": 0,
+    "cost_per_accepted": {
+      "known_cost_units": 9,
+      "status": "undefined_zero_accepted",
+      "unknown_cost_fields": 1
+    },
+    "duplicate_acks_ignored": 0,
+    "evidence_class": "bounded_contract_harness",
+    "failed": 1,
+    "planned": 1,
+    "rejected": 0,
+    "tasks": [
+      {
+        "attempts_observed": 1,
+        "backend_claimed_success_count": 1,
+        "duplicate_acks_ignored": 0,
+        "end_to_end_ticks": 8,
+        "failed_attempts_retained": 1,
+        "independent_verdicts": [
+          "wrong_output"
+        ],
+        "known_cost_units": 9,
+        "status": "failed",
+        "task_id": "wt-0",
+        "unknown_cost_fields": 1
+      }
+    ],
+    "timed_out": 0,
+    "total_failed_attempts_retained": 1,
+    "total_known_cost_units": 9,
+    "total_unknown_cost_fields": 1,
+    "unresolved": 0,
+    "unverified": 0
+  }
+}

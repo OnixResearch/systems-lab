@@ -1,0 +1,2065 @@
+{
+  "capabilities": {
+    "drops_host_wide_caches": false,
+    "evicts_unrelated_models": false,
+    "experiment_owned_resources_only": true,
+    "infers_allocation_authority_from_telemetry": false,
+    "registers_production_endpoint": false,
+    "supports_gpu_memory_counter": false,
+    "supports_live_physical_host": false,
+    "supports_queue_delay_counter": true
+  },
+  "evidence_class": "bounded_contract_harness",
+  "outcome": "inconclusive",
+  "physical_runtime_gate": {
+    "evidence_class": "unavailable_external_runtime",
+    "owner_dependencies": [
+      "inference-lab#7 (common serving protocol)",
+      "inference-lab#11 (lifecycle/readiness measurement)",
+      "spark-nixos#4 (hardware/disposable execution adapter)",
+      "kiln#49 (production assembly qualification)"
+    ],
+    "status_reason": "No physical Spark NixOS disposable serving host or Inference Lab runtime is attached in this local workspace; device-free contract evidence is kept strictly separate from physical execution."
+  },
+  "pin": {
+    "adapter_id": "systems-lab-disposable-adapter-v1",
+    "backend_id": "contract-harness-backend-v1",
+    "config_id": "two-client-shared-serving-config-v1",
+    "effective_limits": {
+      "deadline_ticks": 16,
+      "event_trace_limit": 128,
+      "max_attempts": 4,
+      "output_byte_limit": 4096,
+      "queue_limit": 2,
+      "service_limit": 1,
+      "worker_limit": 2
+    },
+    "hardware_cohort_id": "device-free-contract-harness",
+    "lifecycle_source_contract": "inference-lab#11-lifecycle-readiness-v1-contract",
+    "model_id": "pinned-contract-model-v1",
+    "service_protocol_contract": "inference-lab#7-common-serving-v1-contract"
+  },
+  "schema": "systems-lab.issue1.serving-fixture.v1",
+  "scoped_conclusion": "Contract harness demonstrates capacity-aware arm avoids delayed-readiness and full-queue pre-dispatch rejections and exercises transfer-free soft-affinity escape, while stale generations and cleanup failures remain retained. Physical performance remains Inconclusive/Unsupported until Spark NixOS and Inference Lab live hosts are qualified.",
+  "trials": [
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": false,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 2,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "cold",
+      "requests": [
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": false,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 2
+      },
+      "preparation": "cold",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 5
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 2
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 5
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 2
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 2,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 2
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": false,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "BA",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 2
+      },
+      "preparation": "cold",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 5
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 2
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 5
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 2
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": false,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "BA",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 2,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "cold",
+      "requests": [
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "BA",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 2
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "BA",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 2,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "two-clients-one-service",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": false,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 0,
+        "completed": 0,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 4,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "cold",
+      "requests": [
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected before service ready",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "prior probe was not current admission capacity; rejected during delayed readiness",
+          "outcome": "rejected",
+          "provenance": "model_listing_prior_probe_not_admission_capacity",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection while service not ready",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "delayed-readiness",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": false,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 4,
+        "completed": 4,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "cold",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 7
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 7
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 5
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 2
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 5
+          },
+          "escaped_to_instance": null,
+          "note": "admitted after verified readiness sample",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 2
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "delayed-readiness",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 1,
+        "completed": 1,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 3,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "full-queue",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 1,
+        "completed": 1,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 3
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "held in caller waiting queue at full service queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "held waiting rather than issuing guaranteed-reject dispatch",
+          "outcome": "waiting",
+          "provenance": "inferred",
+          "queue_delay_ticks": {
+            "status": "derived",
+            "value": 0
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "full-queue",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 2,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "request failed generation check",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "stale generation: expected 1, observed 2",
+          "outcome": "failed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "rejected on stale service generation before queueing",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 2
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "request failed generation check",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "stale generation: expected 1, observed 2",
+          "outcome": "failed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "rejected on stale service generation before queueing",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 2
+        }
+      ],
+      "scenario_name": "stale-generation",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 2,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "request failed generation check",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "stale generation: expected 1, observed 2",
+          "outcome": "failed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "rejected on stale service generation before queueing",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 2
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "request failed generation check",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "stale generation: expected 1, observed 2",
+          "outcome": "failed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "rejected on stale service generation before queueing",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 2
+        }
+      ],
+      "scenario_name": "stale-generation",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleanup_failed_retained",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "single",
+      "population": {
+        "admitted": 4,
+        "completed": 4,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "cleanup-failure",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 2,
+        "completed": 2,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 2,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": false,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "rejected by full queue",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "full queue pre-dispatch rejection",
+          "outcome": "rejected",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "reason": "pre-dispatch rejection: service queue full",
+            "status": "unknown",
+            "value": null
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "soft-affinity-load-escape-transfer-free",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "capacity-aware",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "AB",
+      "population": {
+        "admitted": 4,
+        "completed": 4,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": null,
+          "note": "completed inside bounded contract harness",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": "svc-escape-peer",
+          "note": "transfer-free soft-affinity load escape to eligible peer replica (no RDMA)",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "status": "measured",
+            "value": 4
+          },
+          "escaped_to_instance": "svc-escape-peer",
+          "note": "transfer-free soft-affinity load escape to eligible peer replica (no RDMA)",
+          "outcome": "completed",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "soft-affinity-load-escape-transfer-free",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "arm": "fixed-baseline",
+      "cleanup_status": "cleaned_experiment_resources",
+      "evidence_class": "bounded_contract_harness",
+      "gpu_memory_counter": {
+        "reason": "device-free contract harness has no GPU counter",
+        "status": "unsupported",
+        "value": null
+      },
+      "initial_probe": {
+        "establishes_current_admission_capacity": false,
+        "provenance": "model_listing_prior_probe_not_admission_capacity",
+        "ready": true,
+        "sample_tick": 0,
+        "service_generation": 1
+      },
+      "pair_order": "single",
+      "population": {
+        "admitted": 4,
+        "completed": 0,
+        "failed": 0,
+        "planned": 4,
+        "rejected": 0,
+        "timed_out": 0,
+        "unresolved": 4,
+        "waiting": 0
+      },
+      "preparation": "declared_warm",
+      "requests": [
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "post-dispatch deadline exceeded; completion state uncertain",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "post-dispatch uncertain/unresolved outcome (distinct from pre-dispatch rejection)",
+          "outcome": "unresolved",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 0
+          },
+          "request_id": "req-c1-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "post-dispatch deadline exceeded; completion state uncertain",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "post-dispatch uncertain/unresolved outcome (distinct from pre-dispatch rejection)",
+          "outcome": "unresolved",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-0",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-1",
+          "completion_latency_ticks": {
+            "reason": "post-dispatch deadline exceeded; completion state uncertain",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "post-dispatch uncertain/unresolved outcome (distinct from pre-dispatch rejection)",
+          "outcome": "unresolved",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c1-1",
+          "service_generation_observed": 1
+        },
+        {
+          "admitted": true,
+          "client_id": "cpu-client-2",
+          "completion_latency_ticks": {
+            "reason": "post-dispatch deadline exceeded; completion state uncertain",
+            "status": "unknown",
+            "value": null
+          },
+          "escaped_to_instance": null,
+          "note": "post-dispatch uncertain/unresolved outcome (distinct from pre-dispatch rejection)",
+          "outcome": "unresolved",
+          "provenance": "instrumented",
+          "queue_delay_ticks": {
+            "status": "measured",
+            "value": 1
+          },
+          "request_id": "req-c2-1",
+          "service_generation_observed": 1
+        }
+      ],
+      "scenario_name": "post-dispatch-unresolved-control",
+      "wall_clock_tasks_per_sec": {
+        "reason": "synthetic logical ticks never convert to wall-clock tasks/second",
+        "status": "unsupported",
+        "value": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "checks": {
+    "cohort_mismatch_rejected": true,
+    "controlled_adapter_valid": true,
+    "declared_factor_allowed": true,
+    "incomplete_publication_distinguished": true,
+    "secret_leak_rejected": true,
+    "tamper_rejected": true
+  },
+  "ecc_fixture_count": 6,
+  "manifest": {
+    "adapter_identity": "bounded-contract-adapter-v1",
+    "artifact_sha256": {
+      "adapter-record.json": "2d770ee471b0790c05d4b632bb29798c0bfe606cae4f1fc2aea41ce6fa84efe5"
+    },
+    "authority_disclaimer": "A valid evidence record does not grant execution, reservation, deletion, promotion, or release authority.",
+    "backend_identity": "none-device-free-harness",
+    "clock_basis": {
+      "comparable_across_nodes": false,
+      "kind": "logical_ticks",
+      "uncertainty_bound_ns": {
+        "reason": "logical ticks are not wall-clock nanoseconds",
+        "status": "unsupported",
+        "value": null
+      },
+      "unit_label": "logical_tick"
+    },
+    "cohort": {
+      "budget_id": "matched-budget-v1",
+      "hardware_cohort_id": "device-free-contract-harness",
+      "model_envelope_id": "pinned-model-envelope-v1",
+      "preparation": "cold",
+      "task_checker_id": "independent-contract-checker-v1",
+      "workload_id": "shared-serving-v1"
+    },
+    "complete_marker_present": true,
+    "cost_ledger": {
+      "cleanup_cost_units": {
+        "status": "measured",
+        "value": 2
+      },
+      "deployment_generation": "deploy-gen-1",
+      "known_activity_cost_units": 42,
+      "per_client_request_cost_units": {
+        "client-a": {
+          "status": "measured",
+          "value": 18
+        },
+        "client-b": {
+          "status": "measured",
+          "value": 18
+        }
+      },
+      "resident_deployment_counted_once": true,
+      "shared_resident_allocation_mib": {
+        "reason": "device-free harness has no physical GPU memory",
+        "status": "unknown",
+        "value": null
+      },
+      "unknown_component_count": 1,
+      "unsuccessful_attempt_cost_units": {
+        "status": "measured",
+        "value": 4
+      }
+    },
+    "effective_limits": {
+      "deadline_ticks": 64,
+      "event_trace_limit": 256,
+      "max_attempts": 64,
+      "output_byte_limit": 4096,
+      "queue_limit": 1,
+      "service_limit": 1,
+      "worker_limit": 4
+    },
+    "evidence_class": "bounded_contract_harness",
+    "experiment_id": "issue-7-evidence-validation",
+    "lab_revision": {
+      "reason": "pre-commit deterministic contract run; bound by artifact SHA-256",
+      "revision": null,
+      "status": "not_recorded"
+    },
+    "measurement_instruments": [
+      "deterministic-contract-counters"
+    ],
+    "memory_integrity": [
+      {
+        "acquisition_window": "pre-run-only",
+        "affected_domain": "host_memory",
+        "capability": "capable",
+        "case_id": "capable-but-not-established-enabled",
+        "corrected_errors": {
+          "delta": null,
+          "reason": "DMI describes ECC-capable DIMMs only; memory controller mode unestablished",
+          "status": "absent"
+        },
+        "coverage_scope": "host_dimm_inventory_only",
+        "driver_presence_sufficient": false,
+        "firmware_version": "uefi-fixture-1.0",
+        "interpretation_note": "DIMM capability does not establish memory-controller ECC enabled mode.",
+        "kernel_version": "linux-fixture-6.12",
+        "observation_availability": "absent",
+        "platform_identity": "fixture-host-am5-profile",
+        "reported_enabled_mode": "not_established",
+        "reporting_driver_version": "edac-fixture-unloaded",
+        "reporting_surface": "dmi-smbios-type17-readonly",
+        "run_retained_in_population": true,
+        "source_method": "dmidecode-type17-fixture",
+        "uncorrected_errors": {
+          "delta": null,
+          "reason": "no active EDAC controller counter surface",
+          "status": "absent"
+        }
+      },
+      {
+        "acquisition_window": "pre-and-post-trial",
+        "affected_domain": "host_memory",
+        "capability": "capable",
+        "case_id": "enabled-but-never-observed-correction",
+        "corrected_errors": {
+          "delta": 0,
+          "post": 0,
+          "pre": 0,
+          "status": "measured"
+        },
+        "coverage_scope": "host_mc0_channels_only",
+        "driver_presence_sufficient": false,
+        "firmware_version": "uefi-fixture-2.1",
+        "interpretation_note": "Zero observed errors does not prove correction was exercised or that memory is fault-free.",
+        "kernel_version": "linux-fixture-6.12",
+        "observation_availability": "available",
+        "platform_identity": "fixture-host-edac-profile",
+        "reported_enabled_mode": "enabled",
+        "reporting_driver_version": "amd64_edac-fixture-3.5",
+        "reporting_surface": "sysfs-edac-mc0-readonly",
+        "run_retained_in_population": true,
+        "source_method": "linux-edac-sysfs-readonly-fixture",
+        "uncorrected_errors": {
+          "delta": 0,
+          "post": 0,
+          "pre": 0,
+          "status": "measured"
+        }
+      },
+      {
+        "acquisition_window": "pre-and-post-trial",
+        "affected_domain": "host_memory",
+        "capability": "unknown",
+        "case_id": "absent-counters",
+        "corrected_errors": {
+          "delta": null,
+          "reason": "no EDAC reporting files present on host",
+          "status": "absent"
+        },
+        "coverage_scope": "none",
+        "driver_presence_sufficient": false,
+        "firmware_version": "uefi-fixture-1.0",
+        "interpretation_note": "Absent counters remain absent/unknown and never become zero errors.",
+        "kernel_version": "linux-fixture-6.12",
+        "observation_availability": "absent",
+        "platform_identity": "fixture-host-no-edac",
+        "reported_enabled_mode": "unknown",
+        "reporting_driver_version": "none",
+        "reporting_surface": "sysfs-edac-absent",
+        "run_retained_in_population": true,
+        "source_method": "readonly-sysfs-probe-fixture",
+        "uncorrected_errors": {
+          "delta": null,
+          "reason": "no EDAC reporting files present on host",
+          "status": "absent"
+        }
+      },
+      {
+        "acquisition_window": "pre-and-post-trial",
+        "affected_domain": "host_memory",
+        "capability": "capable",
+        "case_id": "changed-or-reset-counters",
+        "corrected_errors": {
+          "delta": null,
+          "post": 1,
+          "pre": 12,
+          "status": "counter_reset"
+        },
+        "coverage_scope": "host_mc0_channels_only",
+        "driver_presence_sufficient": false,
+        "firmware_version": "uefi-fixture-2.1",
+        "interpretation_note": "Post counter decreased below pre counter; marked CounterReset with null delta and run retained under declared interpretation policy.",
+        "kernel_version": "linux-fixture-6.12",
+        "observation_availability": "available",
+        "platform_identity": "fixture-host-edac-profile",
+        "reported_enabled_mode": "enabled",
+        "reporting_driver_version": "amd64_edac-fixture-3.5",
+        "reporting_surface": "sysfs-edac-mc0-readonly",
+        "run_retained_in_population": true,
+        "source_method": "linux-edac-sysfs-readonly-fixture",
+        "uncorrected_errors": {
+          "delta": 0,
+          "post": 0,
+          "pre": 0,
+          "status": "measured"
+        }
+      },
+      {
+        "acquisition_window": "pre-and-post-trial",
+        "affected_domain": "host_memory",
+        "capability": "capable",
+        "case_id": "explicitly-reported-error",
+        "corrected_errors": {
+          "delta": 2,
+          "post": 2,
+          "pre": 0,
+          "status": "measured"
+        },
+        "coverage_scope": "host_mc0_channels_only",
+        "driver_presence_sufficient": false,
+        "firmware_version": "uefi-fixture-2.1",
+        "interpretation_note": "Observed CE/UE events are flagged and the affected run stays in the complete population rather than being silently dropped.",
+        "kernel_version": "linux-fixture-6.12",
+        "observation_availability": "available",
+        "platform_identity": "fixture-host-edac-profile",
+        "reported_enabled_mode": "enabled",
+        "reporting_driver_version": "amd64_edac-fixture-3.5",
+        "reporting_surface": "sysfs-edac-mc0-readonly",
+        "run_retained_in_population": true,
+        "source_method": "linux-edac-sysfs-readonly-fixture",
+        "uncorrected_errors": {
+          "delta": 1,
+          "post": 1,
+          "pre": 0,
+          "status": "measured"
+        }
+      },
+      {
+        "acquisition_window": "not-acquired",
+        "affected_domain": "device_memory",
+        "capability": "unknown",
+        "case_id": "device-memory-separate-from-host",
+        "corrected_errors": {
+          "delta": null,
+          "reason": "host EDAC coverage never implies device memory coverage",
+          "status": "unsupported"
+        },
+        "coverage_scope": "device_memory_unobserved",
+        "driver_presence_sufficient": false,
+        "firmware_version": "vbios-fixture-unknown",
+        "interpretation_note": "Host memory and device memory domains are kept strictly separate.",
+        "kernel_version": "linux-fixture-6.12",
+        "observation_availability": "unsupported",
+        "platform_identity": "fixture-accelerator-cohort",
+        "reported_enabled_mode": "unknown",
+        "reporting_driver_version": "gpu-telemetry-unavailable",
+        "reporting_surface": "device-vram-telemetry-absent",
+        "run_retained_in_population": true,
+        "source_method": "device-provider-readonly-unavailable",
+        "uncorrected_errors": {
+          "delta": null,
+          "reason": "host EDAC coverage never implies device memory coverage",
+          "status": "unsupported"
+        }
+      }
+    ],
+    "model_identity": "contract-model-pin-v1",
+    "outcome": "no_improvement",
+    "policy_parameters": {
+      "baseline_arm": "fixed-fifo",
+      "candidate_arm": "capacity-round-robin"
+    },
+    "practical_threshold_note": "Validation gate requires zero integrity errors and zero undeclared cohort mismatches.",
+    "publication_state": "complete_with_failed_or_unfinished_tasks",
+    "replay_qualification": "deterministic_rerun_only",
+    "run_id": "batch1-manifest-check-v1",
+    "schema": "systems-lab.manifest.v2",
+    "source_revisions": {
+      "aspen-molten": {
+        "revision": "7c854d24d143ce788458e73e38500cfd31153896",
+        "status": "recorded"
+      },
+      "chaoscontrol": {
+        "revision": "ec8aa799bad4735bf1028a092ca39feb08fb4bb7",
+        "status": "recorded"
+      },
+      "kiln": {
+        "revision": "40a0ffc5a6b23a24737f9bb02137f6268a58bedb",
+        "status": "recorded"
+      },
+      "lattice": {
+        "revision": "c6da59566a896f432f8c3a8f419033364e376cf2",
+        "status": "recorded"
+      }
+    },
+    "statistical_replication": {
+      "note": "repeated deterministic output checks reproducibility only, not statistical evidence",
+      "status": "none_deterministic_fixture",
+      "trials": 0
+    }
+  },
+  "schema": "systems-lab.issue7.validation.v1",
+  "synthetic_reevaluation": {
+    "evidence_class": "synthetic_ticks",
+    "matches_recorded_digest": true,
+    "reevaluated_digest": "2466ac7aaf95e5e1950ceeb5916b8eb282bb07a745254122425793d1a34b1fc5",
+    "replay_qualification": "deterministic_rerun_only",
+    "scenario_id": "shared-serving-v1"
+  }
+}
