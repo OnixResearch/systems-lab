@@ -1,0 +1,162 @@
+{
+  "cases": [
+    {
+      "blocked_peer_received_dead_code": false,
+      "case_id": "no_fault_control_synchronous_ipc_and_lease",
+      "demo_wide_process_matching_used": false,
+      "fresh_artifact_dir_used": true,
+      "generation_after": 0,
+      "generation_before": 0,
+      "hardware_flashing_or_key_mutation": false,
+      "lease_valid_after_event": true,
+      "note": "Baseline no-fault control: synchronous IPC with bounded lease succeeds with generation unchanged.",
+      "owned_subprocess_cleanup_verified": true,
+      "post_restart_ipc_outcome": "succeeded",
+      "test_status": "passed",
+      "trigger": "none_no_fault",
+      "unaffected_peer_state_intact": true
+    },
+    {
+      "blocked_peer_received_dead_code": true,
+      "case_id": "authored_server_fault_and_supervisor_restart",
+      "demo_wide_process_matching_used": false,
+      "fresh_artifact_dir_used": true,
+      "generation_after": 1,
+      "generation_before": 0,
+      "hardware_flashing_or_key_mutation": false,
+      "lease_valid_after_event": false,
+      "note": "Fault increments generation 0->1, delivers DeadCode to blocked peer, preserves unaffected peer, invalidates prior lease, and post-restart IPC with refreshed gen=1 succeeds.",
+      "owned_subprocess_cleanup_verified": true,
+      "post_restart_ipc_outcome": "succeeded",
+      "test_status": "passed",
+      "trigger": "fault_triggered_restart",
+      "unaffected_peer_state_intact": true
+    },
+    {
+      "blocked_peer_received_dead_code": true,
+      "case_id": "supervisor_requested_restart_distinct_from_fault",
+      "demo_wide_process_matching_used": false,
+      "fresh_artifact_dir_used": true,
+      "generation_after": 2,
+      "generation_before": 1,
+      "hardware_flashing_or_key_mutation": false,
+      "lease_valid_after_event": false,
+      "note": "Explicitly distinguishes supervisor-requested restart from fault-triggered restart per doc/tasks.adoc.",
+      "owned_subprocess_cleanup_verified": true,
+      "post_restart_ipc_outcome": "succeeded",
+      "test_status": "passed",
+      "trigger": "supervisor_requested_restart",
+      "unaffected_peer_state_intact": true
+    },
+    {
+      "blocked_peer_received_dead_code": false,
+      "case_id": "bounded_test_timeout_never_passes",
+      "demo_wide_process_matching_used": false,
+      "fresh_artifact_dir_used": true,
+      "generation_after": 2,
+      "generation_before": 2,
+      "hardware_flashing_or_key_mutation": false,
+      "lease_valid_after_event": false,
+      "note": "Bounded emulator timeout is recorded explicitly as TimedOutFailed (post-restart IPC not observed -> null) and NEVER becomes a passing firmware test.",
+      "owned_subprocess_cleanup_verified": true,
+      "post_restart_ipc_outcome": null,
+      "test_status": "timed_out_failed",
+      "trigger": "fault_triggered_restart",
+      "unaffected_peer_state_intact": true
+    },
+    {
+      "blocked_peer_received_dead_code": false,
+      "case_id": "unsupported_silicon_i2c_pmbus_peripheral_reduced",
+      "demo_wide_process_matching_used": false,
+      "fresh_artifact_dir_used": true,
+      "generation_after": 0,
+      "generation_before": 0,
+      "hardware_flashing_or_key_mutation": false,
+      "lease_valid_after_event": false,
+      "note": "Physical silicon PMBus/analog peripheral unsupported in emulator; declared explicitly, post-restart IPC not executed (null), and retained in skipped count.",
+      "owned_subprocess_cleanup_verified": true,
+      "post_restart_ipc_outcome": null,
+      "test_status": "skipped_unsupported_peripheral",
+      "trigger": "none_no_fault",
+      "unaffected_peer_state_intact": true
+    }
+  ],
+  "cohort": {
+    "board_model": "sp-emu-gimletlet-contract-profile",
+    "debug_tool_ref": "oxidecomputer/humility@df314217bf6955ceb34a6e34705e2b892992d019",
+    "emulator_ref": "oxidecomputer/sp-emu@1718ccdcc9ed4646af7b7a06906b151f7e99befb",
+    "firmware_fork": "brittonr/hubris",
+    "firmware_revision": "7d5b2e6274b124fb12a445a648ec6f6e5ab19961",
+    "generated_image_sha256": "6ca049462f5ad11cef8119adf40431ffc916c15a29bb5eae090333c5a9421c69",
+    "humility_archive_sha256": "6ca049462f5ad11cef8119adf40431ffc916c15a29bb5eae090333c5a9421c69",
+    "license_spdx": "MPL-2.0",
+    "required_fork_changes_documented": "Upstream refresh is an explicit reviewed candidate, never a hidden setup fix; owned fork 7d5b2e62 already contains test-suite restart/fault/borrowing/Idol tests.",
+    "sp_test_osfc26_policy": "design_reference_only_do_not_pin",
+    "upstream_evidence_heads": [
+      "oxidecomputer/hubris@4a7567b49fb6ffebc23523657a68e2d075b45e92",
+      "oxidecomputer/humility@df314217bf6955ceb34a6e34705e2b892992d019",
+      "oxidecomputer/idolatry@1ea0bb50d93156de976b2415e5cc6177181ff9d8",
+      "oxidecomputer/hif@0e9a9d0774afe3c4eca5cb147fb64ad05d0bfcd8",
+      "oxidecomputer/sp-emu@1718ccdcc9ed4646af7b7a06906b151f7e99befb"
+    ],
+    "upstream_evidence_heads_assumed_compatible": false
+  },
+  "compilation_and_boot_status": "unavailable_external_emulator",
+  "contract_fixture_status": "passed_contract_fixture",
+  "contract_supervision_outcome": "inconclusive",
+  "emulator_test_execution_status": "unavailable_external_emulator",
+  "evidence_class": "bounded_contract_harness",
+  "executed_tests": 4,
+  "external_emulator_runtime": "unavailable_external_runtime",
+  "failed_or_timed_out_tests": 1,
+  "limitations": [
+    "Pure deterministic contract harness; no live Hubris ARM cross-compilation, sp-emu emulator boot, Humility binary, or Oxide hardware probe was executed.",
+    "Emulator instruction execution never establishes silicon timing, analog behavior, real MPU coverage, or whole-system security.",
+    "HIF host callbacks and operation budgets are explicit limits, not assumed sandboxing.",
+    "No hardware flashing, manufacturing-key use, boot-policy mutation, demo-wide process matching, or shared temporary paths are permitted."
+  ],
+  "negative_controls": [
+    {
+      "classification": "dead_code_stale_generation_rejected",
+      "control_id": "neg-stale-generation-ipc",
+      "detail": "Caller referencing stale gen=0 against restarted server gen=1 rejected with DeadCode.",
+      "detected_by_checker": true
+    },
+    {
+      "classification": "invalid_lease_rejected",
+      "control_id": "neg-invalid-out-of-bounds-lease",
+      "detail": "Out-of-bounds IPC lease access (offset 48 + len 32 > 64) rejected.",
+      "detected_by_checker": true
+    },
+    {
+      "classification": "archive_mismatch_refused",
+      "control_id": "neg-humility-archive-mismatch",
+      "detail": "Humility/Humpty archive digest does not match running image digest",
+      "detected_by_checker": true
+    },
+    {
+      "classification": "incomplete_dump_inconclusive",
+      "control_id": "neg-incomplete-dump-handling",
+      "detail": "incomplete memory dump retained as inconclusive (never clean pass)",
+      "detected_by_checker": true
+    },
+    {
+      "classification": "hif_budget_exceeded_refused",
+      "control_id": "neg-hif-operation-budget-exceeded",
+      "detail": "HIF host callback executed 65 ops > explicit budget 32; operation budgets are explicit bounds, not assumed sandboxing",
+      "detected_by_checker": true
+    }
+  ],
+  "passed_tests": 3,
+  "physical_hardware_qualification_status": "unavailable_physical_hardware",
+  "real_mpu_coverage_established": false,
+  "requested_tests": 5,
+  "schema": "systems-lab.hubris-supervision.v1",
+  "silicon_timing_ns": {
+    "reason": "emulator instruction execution does not establish silicon timing or analog behavior",
+    "status": "unsupported",
+    "value": null
+  },
+  "skipped_unsupported_peripheral_tests": 1,
+  "tests_conserved": true
+}

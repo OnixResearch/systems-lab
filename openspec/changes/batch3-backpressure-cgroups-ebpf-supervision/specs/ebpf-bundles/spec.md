@@ -1,0 +1,7 @@
+# Requirement Spec: Capability-Scoped CO-RE Observation Bundles (`#18`)
+
+## Requirement: identical BPF artifact across native and Wasm controllers with host authority
+Both the native `libbpf` controller and pinned Wasm controller arms SHALL run the exact same precompiled read-only BPF bytes, attach target, and known-population finite workload, bound by a host-owned authority manifest (program digest, attach target, maps, lifetime, event/byte/CPU/memory/duration bounds). Passing the kernel verifier SHALL NOT be treated as permission to observe a target, and a Wasm sandbox SHALL NOT be treated as confinement of privileged host imports.
+
+### Scenario: compatibility matrix, layout boundaries, negative controls, and Aspen prerequisite gap
+Compatibility records SHALL check actual BTF, helper, map, attach-mode, and event-transport support rather than kernel version strings alone. Independent schema fixtures SHALL validate size, offsets, endianness, and truncation across distinct kernel/BTF, Wasm linear-memory, and component canonical ABI layouts without unsafe raw struct casts. Negative cases (substituted digest, disallowed target/config, oversized event stream, guest trap/timeout, verifier-without-auth, privileged-host-import) SHALL distinguish `DeniedBeforeAttach`, `PartialEffectsDetached`, `DetachedCleanly`, and `UnknownCleanup`. Aspen/Molten (`1e9c36ed`) BPF execution SHALL remain `BlockedMissingOwnerContract`, Iroh digest verification SHALL stay separate from execution permission, and per-component license provenance SHALL be retained.

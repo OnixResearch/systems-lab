@@ -9,14 +9,21 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use systems_lab::artifact_readiness::run_artifact_readiness_suite;
+use systems_lab::causal_backpressure::run_causal_backpressure_suite;
+use systems_lab::cgroup_isolation::run_cgroup_isolation_suite;
 use systems_lab::composition::run_composition_pilot;
 use systems_lab::distributed_serving::run_distributed_serving_suite;
 use systems_lab::durable_benchmark::run_durable_benchmark_suite;
+use systems_lab::ebpf_bundles::run_ebpf_bundles_suite;
 use systems_lab::evidence::{run_manifest_validation_suite, scan_for_forbidden_content};
 use systems_lab::fairness::run_fairness_suite;
+use systems_lab::hubris_supervision::run_hubris_supervision_suite;
 use systems_lab::json::JsonValue;
 use systems_lab::lifecycle_accounting::run_lifecycle_accounting_suite;
+use systems_lab::live_assertions::run_live_assertions_suite;
 use systems_lab::native_tools::run_native_tools_suite;
+use systems_lab::postmortem_tokio::run_postmortem_tokio_suite;
+use systems_lab::probe_overhead::run_probe_overhead_suite;
 use systems_lab::protected_eval::run_protected_eval_suite;
 use systems_lab::recovery::run_recovery_suite;
 use systems_lab::serving_fixture::run_serving_fixture_suite;
@@ -26,7 +33,7 @@ use systems_lab::task_allocation::run_task_allocation_suite;
 use systems_lab::throughput::run_throughput_suite;
 use systems_lab::{compare, fixture, ArmResult, Population, Scenario};
 
-const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1 and Batch 2 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
+const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab live-assertions --out NEW_DIRECTORY\n  systems-lab causal-backpressure --out NEW_DIRECTORY\n  systems-lab cgroup-isolation --out NEW_DIRECTORY\n  systems-lab ebpf-bundles --out NEW_DIRECTORY\n  systems-lab probe-overhead --out NEW_DIRECTORY\n  systems-lab postmortem-tokio --out NEW_DIRECTORY\n  systems-lab hubris-supervision --out NEW_DIRECTORY\n  systems-lab batch3-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1, Batch 2, and Batch 3 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
 
 enum Command {
     Help,
@@ -47,6 +54,14 @@ enum Command {
     NativeTools(PathBuf),
     TaskAllocation(PathBuf),
     Batch2Suite(PathBuf),
+    LiveAssertions(PathBuf),
+    CausalBackpressure(PathBuf),
+    CgroupIsolation(PathBuf),
+    EbpfBundles(PathBuf),
+    ProbeOverhead(PathBuf),
+    PostmortemTokio(PathBuf),
+    HubrisSupervision(PathBuf),
+    Batch3Suite(PathBuf),
 }
 
 fn parse(args: &[String]) -> Result<Command, String> {
@@ -74,11 +89,19 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 "native-tools" => Ok(Command::NativeTools(out)),
                 "task-allocation" => Ok(Command::TaskAllocation(out)),
                 "batch2-suite" => Ok(Command::Batch2Suite(out)),
+                "live-assertions" => Ok(Command::LiveAssertions(out)),
+                "causal-backpressure" => Ok(Command::CausalBackpressure(out)),
+                "cgroup-isolation" => Ok(Command::CgroupIsolation(out)),
+                "ebpf-bundles" => Ok(Command::EbpfBundles(out)),
+                "probe-overhead" => Ok(Command::ProbeOverhead(out)),
+                "postmortem-tokio" => Ok(Command::PostmortemTokio(out)),
+                "hubris-supervision" => Ok(Command::HubrisSupervision(out)),
+                "batch3-suite" => Ok(Command::Batch3Suite(out)),
                 _ => Err(format!("unknown command `{command}`")),
             }
         }
         _ => Err(
-            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite)"
+            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite, live-assertions, causal-backpressure, cgroup-isolation, ebpf-bundles, probe-overhead, postmortem-tokio, hubris-supervision, batch3-suite)"
                 .into(),
         ),
     }
@@ -177,6 +200,49 @@ fn main() -> ExitCode {
             })
         }
         Command::Batch2Suite(path) => publish_batch2_suite(&path),
+        Command::LiveAssertions(path) => {
+            publish_single_experiment(&path, "issue15-live-assertions", || {
+                let r = run_live_assertions_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::CausalBackpressure(path) => {
+            publish_single_experiment(&path, "issue16-causal-backpressure", || {
+                let r = run_causal_backpressure_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::CgroupIsolation(path) => {
+            publish_single_experiment(&path, "issue17-cgroup-isolation", || {
+                let r = run_cgroup_isolation_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::EbpfBundles(path) => {
+            publish_single_experiment(&path, "issue18-ebpf-bundles", || {
+                let r = run_ebpf_bundles_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::ProbeOverhead(path) => {
+            publish_single_experiment(&path, "issue19-probe-overhead", || {
+                let r = run_probe_overhead_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::PostmortemTokio(path) => {
+            publish_single_experiment(&path, "issue20-postmortem-tokio", || {
+                let r = run_postmortem_tokio_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::HubrisSupervision(path) => {
+            publish_single_experiment(&path, "issue21-hubris-supervision", || {
+                let r = run_hubris_supervision_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::Batch3Suite(path) => publish_batch3_suite(&path),
     };
     match result {
         Ok(summary) => {
@@ -483,6 +549,136 @@ fn publish_batch2_suite(path: &Path) -> Result<String, String> {
     let manifest_json = JsonValue::object([
         ("schema", JsonValue::str("systems-lab.batch2-evidence.v1")),
         ("experiment_id", JsonValue::str("batch2-issues-8-through-14")),
+        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
+        (
+            "evidence_class",
+            JsonValue::str("bounded_contract_harness"),
+        ),
+        (
+            "external_physical_runtime",
+            JsonValue::str("unavailable_external_runtime"),
+        ),
+        (
+            "replay_qualification",
+            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
+        ),
+        (
+            "statistical_replication",
+            JsonValue::str("none_deterministic_fixture"),
+        ),
+        (
+            "authority_disclaimer",
+            JsonValue::str(
+                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+            ),
+        ),
+        ("artifact_sha256", JsonValue::Object(digests)),
+        (
+            "complete_marker_sha256",
+            JsonValue::str(sha256_hex(b"")),
+        ),
+    ])
+    .to_pretty_string();
+    scan_for_forbidden_content("manifest.json", &manifest_json)?;
+
+    fs::create_dir(path).map_err(|error| {
+        format!(
+            "cannot create new output directory {}: {error}",
+            path.display()
+        )
+    })?;
+    for (name, content) in &artifacts {
+        write_new_file(&path.join(name), content.as_bytes(), path)?;
+    }
+    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
+    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
+    write_new_file(&path.join("COMPLETE"), b"", path)?;
+    Ok(summary_md)
+}
+
+fn publish_batch3_suite(path: &Path) -> Result<String, String> {
+    let r15 = run_live_assertions_suite()?;
+    let r16 = run_causal_backpressure_suite()?;
+    let r17 = run_cgroup_isolation_suite()?;
+    let r18 = run_ebpf_bundles_suite()?;
+    let r19 = run_probe_overhead_suite()?;
+    let r20 = run_postmortem_tokio_suite()?;
+    let r21 = run_hubris_supervision_suite()?;
+
+    let artifacts: Vec<(&str, String)> = vec![
+        (
+            "issue15-live-assertions.json",
+            r15.to_json().to_pretty_string(),
+        ),
+        ("issue15-live-assertions.md", r15.to_markdown()),
+        (
+            "issue16-causal-backpressure.json",
+            r16.to_json().to_pretty_string(),
+        ),
+        ("issue16-causal-backpressure.md", r16.to_markdown()),
+        (
+            "issue17-cgroup-isolation.json",
+            r17.to_json().to_pretty_string(),
+        ),
+        ("issue17-cgroup-isolation.md", r17.to_markdown()),
+        (
+            "issue18-ebpf-bundles.json",
+            r18.to_json().to_pretty_string(),
+        ),
+        ("issue18-ebpf-bundles.md", r18.to_markdown()),
+        (
+            "issue19-probe-overhead.json",
+            r19.to_json().to_pretty_string(),
+        ),
+        ("issue19-probe-overhead.md", r19.to_markdown()),
+        (
+            "issue20-postmortem-tokio.json",
+            r20.to_json().to_pretty_string(),
+        ),
+        ("issue20-postmortem-tokio.md", r20.to_markdown()),
+        (
+            "issue21-hubris-supervision.json",
+            r21.to_json().to_pretty_string(),
+        ),
+        ("issue21-hubris-supervision.md", r21.to_markdown()),
+    ];
+
+    let summary_md = String::from(
+        "# Systems Lab Batch 3 (`#15`–`#21`) Bounded Contract Evidence\n\n\
+         All artifacts in this directory were generated deterministically in pure dependency-free Rust (`unsafe_code = \"forbid\"`).\n\n\
+         - **Local execution class**: `bounded_contract_harness` / `synthetic_ticks`\n\
+         - **External live runtimes**: `unavailable_external_runtime` (executed Syndicate/rs transport & broker, live delegated Linux cgroup v2 & patched `memcg_bpf_ops`/`sched_ext` kernels, live `libbpf`/`wasm-bpf`/Iroh runtimes, live native `usdt`/`tokio-dtrace`/kernel-uprobe/`bpftime` targets, live Linux Tokio core-dump capture & Hansei binary, and live `sp-emu`/Hubris/Humility emulator & physical Oxide hardware are not attached in this workspace and stay strictly separate from contract evidence)\n\
+         - **Wall-clock throughput & physical latency**: `unsupported` (logical ticks never convert to `tasks/second`, nanoseconds, silicon timing, or physical security/isolation proofs)\n\
+         - **Authority**: A valid evidence bundle grants no execution, reservation, deletion, promotion, or release authority.\n\n\
+         ## Retained artifacts\n\n\
+         | Issue | JSON artifact | Markdown summary | Scope |\n\
+         | --- | --- | --- | --- |\n\
+         | `#15` | `issue15-live-assertions.json` | `issue15-live-assertions.md` | Explicit registry subscriptions vs Syndicate (`9fc4d543`) live assertions, snapshot-delta gap freshness, multi-owner first/final visibility, facet teardown, predecessor withdrawal safety, authority fences, static `RelayEntity::sync` gap |\n\
+         | `#16` | `issue16-causal-backpressure.json` | `issue16-causal-backpressure.md` | Local queue flow control vs source-attributed causal work credits under matched caps, independent `outstanding == issued - settled` ledger, event vs byte units, 6 workload + cyclic-deadlock scenarios, 4 minimal accounting-bug counterexamples |\n\
+         | `#17` | `issue17-cgroup-isolation.json` | `issue17-cgroup-isolation.md` | Session-only vs per-tool child cgroups under matched aggregate budget charging parent headroom, separate CPU/memory comparisons, parent-state sequence oracle, exit-137 vs `memory.events` OOM join, pre-exec enrollment & hint bounds, optional eBPF arm gated `Unsupported` |\n\
+         | `#18` | `issue18-ebpf-bundles.json` | `issue18-ebpf-bundles.md` | Capability-scoped CO-RE observation bundles across native `libbpf` vs pinned Wasm controllers over identical BPF bytes, Aspen `1e9c36ed` `BlockedMissingOwnerContract` gap, BTF/helper/map/attach feature matrix, kernel/Wasm/canonical-ABI layout checks, 6 negative controls |\n\
+         | `#19` | `issue19-probe-overhead.json` | `issue19-probe-overhead.md` | Untraced control, application oracle (measuring own perturbation), pinned static `usdt` (`a672a47c`) + async `tokio-dtrace` (`91f72de4`) baseline (`terminate`-before-`poll-end`, disabled-probe control, x86-64 vs unqualified ARM), kernel uprobes, and `bpftime` userspace uprobes |\n\
+         | `#20` | `issue20-postmortem-tokio.json` | `issue20-postmortem-tokio.md` | Pinned Hansei (`2f7defed`, MPL-2.0) vs ordinary logs/native stacks over frozen external oracle (`channel_wait`, `timer_wait`, `lock_contention`, `blocked_worker`, `benign_parked_idle_worker`, `mid_poll_torn_state`), exact binary/`.tinfo` binding, 5 refusal negative controls |\n\
+         | `#21` | `issue21-hubris-supervision.json` | `issue21-hubris-supervision.md` | Pinned `brittonr/hubris` (`7d5b2e62`) / `sp-emu` / Humility cohort with separated compile/boot, emulator-test, and physical-hardware stages, no-fault vs authored faults/restarts, 5 negative controls (stale gen, invalid lease, archive mismatch, incomplete dump, HIF op-budget) |\n",
+    );
+
+    let mut digests = BTreeMap::new();
+    for (name, content) in &artifacts {
+        scan_for_forbidden_content(name, content)?;
+        digests.insert(
+            (*name).to_string(),
+            JsonValue::str(sha256_hex(content.as_bytes())),
+        );
+    }
+    scan_for_forbidden_content("summary.md", &summary_md)?;
+    digests.insert(
+        "summary.md".to_string(),
+        JsonValue::str(sha256_hex(summary_md.as_bytes())),
+    );
+
+    let manifest_json = JsonValue::object([
+        ("schema", JsonValue::str("systems-lab.batch3-evidence.v1")),
+        ("experiment_id", JsonValue::str("batch3-issues-15-through-21")),
         ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
         (
             "evidence_class",

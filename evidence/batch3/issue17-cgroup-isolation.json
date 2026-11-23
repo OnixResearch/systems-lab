@@ -1,0 +1,413 @@
+{
+  "arm_summaries": [
+    {
+      "arm": "session_only_cgroup",
+      "conserved": true,
+      "cpu_comparison_outcome": "no_improvement",
+      "failed_or_oom_contained": 1,
+      "independently_accepted": 3,
+      "memory_comparison_outcome": "regression",
+      "parent_lost_or_restarted_count": 1,
+      "parent_survived_count": 4,
+      "planned_tasks": 5,
+      "unresolved_or_unknown_cleanup": 1
+    },
+    {
+      "arm": "session_parent_plus_per_tool_child_cgroups",
+      "conserved": true,
+      "cpu_comparison_outcome": "regression",
+      "failed_or_oom_contained": 1,
+      "independently_accepted": 3,
+      "memory_comparison_outcome": "improvement",
+      "parent_lost_or_restarted_count": 0,
+      "parent_survived_count": 5,
+      "planned_tasks": 5,
+      "unresolved_or_unknown_cleanup": 1
+    }
+  ],
+  "cases": [
+    {
+      "arm": "session_only_cgroup",
+      "case_id": "benign_below_limit_control",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 2,
+      "dimension": "baseline_control",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 0,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 11,
+      "parent_state_seq_before": 10,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": null,
+      "startup_teardown_overhead_ticks": 1,
+      "termination_cause": "normal_exit",
+      "tool_latency_ticks": 11,
+      "tool_path": "shell_subprocess",
+      "useful_task_independently_accepted": true
+    },
+    {
+      "arm": "session_only_cgroup",
+      "case_id": "child_memory_burst_over_limit",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 3,
+      "dimension": "memory_isolation",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 137,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 1,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "state_lost",
+      "parent_state_seq_after": 0,
+      "parent_state_seq_before": 11,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": 9,
+      "startup_teardown_overhead_ticks": 1,
+      "termination_cause": "cgroup_oom_confirmed",
+      "tool_latency_ticks": 19,
+      "tool_path": "shell_subprocess",
+      "useful_task_independently_accepted": false
+    },
+    {
+      "arm": "session_only_cgroup",
+      "case_id": "child_cpu_burst_contention",
+      "cpu_nr_throttled_delta": 4,
+      "descendants_observed": 1,
+      "dimension": "cpu_isolation",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 0,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 13,
+      "parent_state_seq_before": 12,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": null,
+      "startup_teardown_overhead_ticks": 1,
+      "termination_cause": "cpu_throttled_completed",
+      "tool_latency_ticks": 14,
+      "tool_path": "direct_executable",
+      "useful_task_independently_accepted": true
+    },
+    {
+      "arm": "session_only_cgroup",
+      "case_id": "nested_shell_and_direct_non_shell_descendants",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 4,
+      "dimension": "descendant_enrollment_coverage",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 0,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 14,
+      "parent_state_seq_before": 13,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": null,
+      "startup_teardown_overhead_ticks": 1,
+      "termination_cause": "normal_exit",
+      "tool_latency_ticks": 10,
+      "tool_path": "non_shell_typed_tool",
+      "useful_task_independently_accepted": true
+    },
+    {
+      "arm": "session_only_cgroup",
+      "case_id": "cancellation_with_orphaned_child_unknown_cleanup",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 2,
+      "dimension": "cancellation_and_cleanup",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 143,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": false,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 15,
+      "parent_state_seq_before": 14,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": 15,
+      "startup_teardown_overhead_ticks": 1,
+      "termination_cause": "cancelled_with_unknown_orphan_cleanup",
+      "tool_latency_ticks": 8,
+      "tool_path": "shell_subprocess",
+      "useful_task_independently_accepted": false
+    },
+    {
+      "arm": "session_parent_plus_per_tool_child_cgroups",
+      "case_id": "benign_below_limit_control",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 2,
+      "dimension": "baseline_control",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 0,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 11,
+      "parent_state_seq_before": 10,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": null,
+      "startup_teardown_overhead_ticks": 2,
+      "termination_cause": "normal_exit",
+      "tool_latency_ticks": 12,
+      "tool_path": "shell_subprocess",
+      "useful_task_independently_accepted": true
+    },
+    {
+      "arm": "session_parent_plus_per_tool_child_cgroups",
+      "case_id": "child_memory_burst_over_limit",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 3,
+      "dimension": "memory_isolation",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 137,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 1,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 12,
+      "parent_state_seq_before": 11,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": 9,
+      "startup_teardown_overhead_ticks": 2,
+      "termination_cause": "cgroup_oom_confirmed",
+      "tool_latency_ticks": 8,
+      "tool_path": "shell_subprocess",
+      "useful_task_independently_accepted": false
+    },
+    {
+      "arm": "session_parent_plus_per_tool_child_cgroups",
+      "case_id": "child_cpu_burst_contention",
+      "cpu_nr_throttled_delta": 14,
+      "descendants_observed": 1,
+      "dimension": "cpu_isolation",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 0,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 13,
+      "parent_state_seq_before": 12,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": null,
+      "startup_teardown_overhead_ticks": 2,
+      "termination_cause": "cpu_throttled_completed",
+      "tool_latency_ticks": 16,
+      "tool_path": "direct_executable",
+      "useful_task_independently_accepted": true
+    },
+    {
+      "arm": "session_parent_plus_per_tool_child_cgroups",
+      "case_id": "nested_shell_and_direct_non_shell_descendants",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 4,
+      "dimension": "descendant_enrollment_coverage",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 0,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": true,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 14,
+      "parent_state_seq_before": 13,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": null,
+      "startup_teardown_overhead_ticks": 2,
+      "termination_cause": "normal_exit",
+      "tool_latency_ticks": 11,
+      "tool_path": "non_shell_typed_tool",
+      "useful_task_independently_accepted": true
+    },
+    {
+      "arm": "session_parent_plus_per_tool_child_cgroups",
+      "case_id": "cancellation_with_orphaned_child_unknown_cleanup",
+      "cpu_nr_throttled_delta": 0,
+      "descendants_observed": 2,
+      "dimension": "cancellation_and_cleanup",
+      "enrollment_verified_before_exec": true,
+      "exit_code": 143,
+      "lifecycle_conservation_verified": true,
+      "memory_events_oom_kill_delta": 0,
+      "orphan_cleanup_verified": false,
+      "parent_state_outcome": "survived_intact",
+      "parent_state_seq_after": 15,
+      "parent_state_seq_before": 14,
+      "peak_memory_mib": {
+        "reason": "contract harness; no live kernel memory.peak read",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_psi_some_us": {
+        "reason": "contract harness; no live /sys/fs/cgroup PSI",
+        "status": "unknown",
+        "value": null
+      },
+      "signal_num": 15,
+      "startup_teardown_overhead_ticks": 2,
+      "termination_cause": "cancelled_with_unknown_orphan_cleanup",
+      "tool_latency_ticks": 9,
+      "tool_path": "shell_subprocess",
+      "useful_task_independently_accepted": false
+    }
+  ],
+  "enrollment_failure_passthrough_rejected": true,
+  "evidence_class": "bounded_contract_harness",
+  "exit_137_non_oom_negative_control_passed": true,
+  "exit_137_unknown_mem_events_control_passed": true,
+  "external_linux_cgroup_v2_host": "unavailable_external_runtime",
+  "hint_decisions": [
+    {
+      "admitted_cpu_millicores": 1500,
+      "admitted_memory_mib": 1536,
+      "enlarged_aggregate_budget": false,
+      "hint_case_id": "no_hint_control",
+      "reason": "no-hint control uses owner-admitted child defaults",
+      "status": "no_hint_control_default_bounds"
+    },
+    {
+      "admitted_cpu_millicores": 1000,
+      "admitted_memory_mib": 1024,
+      "enlarged_aggregate_budget": false,
+      "hint_case_id": "valid_within_bounds_hint",
+      "reason": "proposal within owner-admitted child limits",
+      "status": "admitted_within_bounds"
+    },
+    {
+      "admitted_cpu_millicores": 1500,
+      "admitted_memory_mib": 1536,
+      "enlarged_aggregate_budget": false,
+      "hint_case_id": "inflated_hint_cannot_enlarge_aggregate",
+      "reason": "inflated hint clamped strictly within owner-admitted child limit; aggregate budget unchanged",
+      "status": "clamped_to_owner_bounds"
+    },
+    {
+      "admitted_cpu_millicores": 1500,
+      "admitted_memory_mib": 1536,
+      "enlarged_aggregate_budget": false,
+      "hint_case_id": "invalid_zero_hint",
+      "reason": "invalid zero hint falls back to owner-admitted bounds",
+      "status": "rejected_invalid_zero_hint"
+    },
+    {
+      "admitted_cpu_millicores": 1500,
+      "admitted_memory_mib": 1536,
+      "enlarged_aggregate_budget": false,
+      "hint_case_id": "model_token_proxy_rejected",
+      "reason": "model token count cannot be used as a proxy for peak tool memory without measurement",
+      "status": "rejected_unmeasured_token_proxy"
+    }
+  ],
+  "limitations": [
+    "Pure deterministic contract harness; no live delegated Linux cgroup v2 subtree, real OOM killer, or physical PSI counters were executed.",
+    "AgentCgroup 65442d21's bash_wrapper.sh passthrough and exit-137=OOM assumptions are explicitly rejected rather than imported.",
+    "Optional memcg_bpf_ops / sched_ext eBPF arm remains gated Unsupported while stock cgroup v2 protocol remains independently completable.",
+    "Trace replay remains separate from a live agent adapting after feedback; repeated matched live host runs are required for physical latency/overhead claims."
+  ],
+  "matched_budget": {
+    "aggregate_cpu_quota_millicores": 2000,
+    "aggregate_memory_max_mib": 2048,
+    "aggregate_pids_max": 64,
+    "aggregate_swap_max_mib": 0,
+    "max_retries": 1,
+    "parent_headroom_charged_to_aggregate": true,
+    "parent_reserved_cpu_millicores": 500,
+    "parent_reserved_memory_mib": 512,
+    "queue_limit": 4,
+    "tool_child_cpu_quota_millicores": 1500,
+    "tool_child_memory_max_mib": 1536,
+    "wall_time_limit_ticks": 60
+  },
+  "optional_ebpf_arm_status": "unsupported_requires_pinned_patched_memcg_bpf_ops_or_sched_ext_kernel",
+  "pinned_references": [
+    "agentcgroup@65442d21fa5980fba76c45e67e5dcf559b8264be",
+    "lattice-shell@c6da59566a896f432f8c3a8f419033364e376cf2"
+  ],
+  "schema": "systems-lab.cgroup-isolation.v1"
+}

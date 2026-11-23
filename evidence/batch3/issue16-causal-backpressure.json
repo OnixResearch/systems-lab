@@ -1,0 +1,1966 @@
+{
+  "coalesced_work_attribution_rule": "primary_initiator_billed_once_coalesced_dependents_linked_without_multiplying_physical_cost",
+  "counterexamples": [
+    {
+      "counterexample_id": "cx-omitted-child-charge",
+      "detail": "settlement for child-uncharged has no matching prior issuance (omitted charge or negative debt)",
+      "detected_by_checker": true,
+      "detected_violation_kind": "omitted_child_charge",
+      "injected_defect": "omitted_child_charge",
+      "minimal_ledger": [
+        {
+          "event_id": "root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "src-a",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 128,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "child-uncharged",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "src-a",
+          "op": "settle_completed",
+          "parent_event_id": "root-1",
+          "payload_bytes": 128,
+          "tick": 2,
+          "work_item_credits": 1
+        }
+      ]
+    },
+    {
+      "counterexample_id": "cx-duplicate-settlement",
+      "detail": "event ev-1 settled more than once",
+      "detected_by_checker": true,
+      "detected_violation_kind": "duplicate_settlement",
+      "injected_defect": "duplicate_settlement",
+      "minimal_ledger": [
+        {
+          "event_id": "ev-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "src-a",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 128,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "ev-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "src-a",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 128,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "ev-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "src-a",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 128,
+          "tick": 3,
+          "work_item_credits": 1
+        }
+      ]
+    },
+    {
+      "counterexample_id": "cx-lost-cancellation-debt",
+      "detail": "source src-a leaked 2 credits / 512 bytes at quiescence",
+      "detected_by_checker": true,
+      "detected_violation_kind": "lost_cancellation_debt",
+      "injected_defect": "lost_cancellation_debt",
+      "minimal_ledger": [
+        {
+          "event_id": "ev-cancelled-leaked",
+          "external_effect_reconciliation_pending": true,
+          "initiating_source": "src-a",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 2
+        }
+      ]
+    },
+    {
+      "counterexample_id": "cx-incorrect-source-attribution",
+      "detail": "child event child-misattributed attributed to src-quiet but parent root-a belongs to src-noisy",
+      "detected_by_checker": true,
+      "detected_violation_kind": "incorrect_source_attribution",
+      "injected_defect": "incorrect_source_attribution",
+      "minimal_ledger": [
+        {
+          "event_id": "root-a",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "src-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "child-misattributed",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "src-quiet",
+          "op": "issue_child_fanout",
+          "parent_event_id": "root-a",
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        }
+      ]
+    }
+  ],
+  "cyclic_feedback_deadlock_exposed": true,
+  "evidence_class": "bounded_contract_harness",
+  "external_syndicate_broker": "unavailable_external_runtime",
+  "limitations": [
+    "Pure deterministic contract harness comparing local queue controls vs causal work-credit attribution; NOT an executed Syndicate broker or Kiln/Lattice/Molten integration.",
+    "Work-item credits and payload bytes remain separate units and are distinct from GPU allocations, token budgets, monetary cost, or fairness guarantees.",
+    "Refunding a cancelled event's logical credit never proves physical process termination or resource release; uncertain external effects retain owner reconciliation obligations.",
+    "Cyclic feedback graphs expose credit deadlock under naive self-attributed credits; physical throughput/latency claims require repeated matched local-process trials."
+  ],
+  "matched_caps": {
+    "horizon_ticks": 40,
+    "max_aggregate_bytes": 4096,
+    "max_aggregate_events": 8,
+    "max_concurrency": 2,
+    "max_retries": 2,
+    "per_source_byte_limit": 2048,
+    "per_source_credit_limit": 4
+  },
+  "no_fanout_control_outcome": "regression",
+  "overload_rejection_policy": "hard_aggregate_event_and_byte_caps_enforced_with_explicit_rejection_accounting",
+  "physical_latency_outcome": "unsupported",
+  "pinned_flow_control_reference": "syndicate-rs@9fc4d5433cc7d68aadbc07a7dffefdb0a0c8f52a:doc/flow-control.md+actor.rs+relay.rs",
+  "quiet_source_protection_outcome": "improvement",
+  "scenario_runs": [
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 1024,
+            "issued_credits": 4,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 1024,
+            "settled_credits": 4,
+            "source_id": "source-quiet"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 0,
+      "arm": "local_queue_flow_control",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 4,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "nf-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 5,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 6,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 4,
+      "peak_queued_bytes": 512,
+      "peak_queued_events": 2,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "no_fan_out_control",
+      "tail_wait_ticks": 0,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 1024,
+            "issued_credits": 4,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 1024,
+            "settled_credits": 4,
+            "source_id": "source-quiet"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 4,
+      "arm": "causal_source_credit_backpressure",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 4,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "nf-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 5,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "nf-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 8,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 4,
+      "peak_queued_bytes": 768,
+      "peak_queued_events": 3,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 2,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "no_fan_out_control",
+      "tail_wait_ticks": 1,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 1,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 3072,
+            "issued_credits": 8,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 3072,
+            "settled_credits": 8,
+            "source_id": "source-burst"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 0,
+      "arm": "local_queue_flow_control",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 8,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "exp-root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-coalesced-dep",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "coalesced_dependent_linked_no_extra_cost",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 0,
+          "tick": 3,
+          "work_item_credits": 0
+        },
+        {
+          "event_id": "exp-root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-cont-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_async_continuation",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-1-retry-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_retry",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 5,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 6,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-cont-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-1-retry-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 8,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 9,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 10,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 8,
+      "peak_queued_bytes": 2560,
+      "peak_queued_events": 6,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 1,
+      "scenario_id": "expansion_burst_and_deep_fan_out",
+      "tail_wait_ticks": 4,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 1,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 3072,
+            "issued_credits": 8,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 3072,
+            "settled_credits": 8,
+            "source_id": "source-burst"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 8,
+      "arm": "causal_source_credit_backpressure",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 8,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "exp-root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-coalesced-dep",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "coalesced_dependent_linked_no_extra_cost",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 0,
+          "tick": 3,
+          "work_item_credits": 0
+        },
+        {
+          "event_id": "exp-root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-cont-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_async_continuation",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-1-retry-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_retry",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "issue_child_fanout",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 5,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 512,
+          "tick": 6,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-cont-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-root-1-retry-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-1",
+          "payload_bytes": 256,
+          "tick": 8,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 9,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "exp-child-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-burst",
+          "op": "settle_completed",
+          "parent_event_id": "exp-root-2",
+          "payload_bytes": 512,
+          "tick": 10,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 8,
+      "peak_queued_bytes": 2560,
+      "peak_queued_events": 6,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 1,
+      "scenario_id": "expansion_burst_and_deep_fan_out",
+      "tail_wait_ticks": 4,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 4096,
+            "issued_credits": 8,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 4096,
+            "settled_credits": 8,
+            "source_id": "source-noisy"
+          },
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 512,
+            "issued_credits": 2,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 512,
+            "settled_credits": 2,
+            "source_id": "source-quiet"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 0,
+      "arm": "local_queue_flow_control",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 10,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "noisy-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-5",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-6",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-1-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_child_fanout",
+          "parent_event_id": "noisy-1",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_child_fanout",
+          "parent_event_id": "noisy-2",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-5",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 10,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-6",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 10,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 12,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 12,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-1-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": "noisy-1",
+          "payload_bytes": 512,
+          "tick": 15,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": "noisy-2",
+          "payload_bytes": 512,
+          "tick": 15,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 10,
+      "peak_queued_bytes": 3584,
+      "peak_queued_events": 8,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 16,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "noisy_beside_quiet_source",
+      "tail_wait_ticks": 8,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 4096,
+            "issued_credits": 8,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 4096,
+            "settled_credits": 8,
+            "source_id": "source-noisy"
+          },
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 512,
+            "issued_credits": 2,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 512,
+            "settled_credits": 2,
+            "source_id": "source-quiet"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 10,
+      "arm": "causal_source_credit_backpressure",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 10,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "noisy-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-1-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_child_fanout",
+          "parent_event_id": "noisy-1",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_child_fanout",
+          "parent_event_id": "noisy-2",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-3",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-4",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-5",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-6",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 7,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 9,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "quiet-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 256,
+          "tick": 9,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-1-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": "noisy-1",
+          "payload_bytes": 512,
+          "tick": 12,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-2-c1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": "noisy-2",
+          "payload_bytes": 512,
+          "tick": 12,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-5",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 15,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "noisy-6",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-noisy",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 15,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 12,
+      "offered_events": 10,
+      "peak_queued_bytes": 2560,
+      "peak_queued_events": 6,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 10,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "noisy_beside_quiet_source",
+      "tail_wait_ticks": 11,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 4096,
+            "issued_credits": 2,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 4096,
+            "settled_credits": 2,
+            "source_id": "source-big"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 0,
+      "arm": "local_queue_flow_control",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 2,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "var-big-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-big-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-big-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 6,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-big-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 6,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 3,
+      "peak_queued_bytes": 4096,
+      "peak_queued_events": 2,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 1,
+      "retries_incurred": 0,
+      "scenario_id": "slow_stalled_consumer_variable_payloads",
+      "tail_wait_ticks": 0,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 4096,
+            "issued_credits": 2,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 4096,
+            "settled_credits": 2,
+            "source_id": "source-big"
+          },
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 128,
+            "issued_credits": 1,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 128,
+            "settled_credits": 1,
+            "source_id": "source-quiet"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 3,
+      "arm": "causal_source_credit_backpressure",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 3,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "var-big-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-small-quiet",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 128,
+          "tick": 2,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-small-quiet",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-quiet",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 128,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-big-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 6,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-big-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 6,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "var-big-2",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-big",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 2048,
+          "tick": 11,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 5,
+      "offered_events": 3,
+      "peak_queued_bytes": 2176,
+      "peak_queued_events": 2,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "slow_stalled_consumer_variable_payloads",
+      "tail_wait_ticks": 5,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 1,
+            "issued_bytes": 1280,
+            "issued_credits": 3,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 1280,
+            "settled_credits": 3,
+            "source_id": "source-canc"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 0,
+      "arm": "local_queue_flow_control",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 1,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 2,
+      "late_deliveries_observed": 1,
+      "ledger_events": [
+        {
+          "event_id": "canc-root",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "canc-root",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "canc-desc-late",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "issue_child_fanout",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "fail-branch-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "issue_child_fanout",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "canc-desc-late",
+          "external_effect_reconciliation_pending": true,
+          "initiating_source": "source-canc",
+          "op": "settle_cancelled_logical_only",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "fail-branch-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "settle_failed_branch",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 256,
+          "tick": 6,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 3,
+      "peak_queued_bytes": 768,
+      "peak_queued_events": 2,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "cancellation_queued_descendants_and_failed_branches",
+      "tail_wait_ticks": 0,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 1,
+            "issued_bytes": 1280,
+            "issued_credits": 3,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 1280,
+            "settled_credits": 3,
+            "source_id": "source-canc"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 3,
+      "arm": "causal_source_credit_backpressure",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 1,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 2,
+      "late_deliveries_observed": 1,
+      "ledger_events": [
+        {
+          "event_id": "canc-root",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 1,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "canc-root",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "canc-desc-late",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "issue_child_fanout",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 512,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "fail-branch-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "issue_child_fanout",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 256,
+          "tick": 3,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "canc-desc-late",
+          "external_effect_reconciliation_pending": true,
+          "initiating_source": "source-canc",
+          "op": "settle_cancelled_logical_only",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 512,
+          "tick": 4,
+          "work_item_credits": 1
+        },
+        {
+          "event_id": "fail-branch-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-canc",
+          "op": "settle_failed_branch",
+          "parent_event_id": "canc-root",
+          "payload_bytes": 256,
+          "tick": 6,
+          "work_item_credits": 1
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 3,
+      "peak_queued_bytes": 768,
+      "peak_queued_events": 2,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "cancellation_queued_descendants_and_failed_branches",
+      "tail_wait_ticks": 0,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 1024,
+            "issued_credits": 4,
+            "outstanding_bytes": 0,
+            "outstanding_credits": 0,
+            "settled_bytes": 1024,
+            "settled_credits": 4,
+            "source_id": "source-cycle"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 0,
+      "arm": "local_queue_flow_control",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 1,
+      "deadlock_or_oscillation_observed": false,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "cyc-root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-cycle",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 1024,
+          "tick": 1,
+          "work_item_credits": 4
+        },
+        {
+          "event_id": "cyc-root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-cycle",
+          "op": "settle_completed",
+          "parent_event_id": null,
+          "payload_bytes": 1024,
+          "tick": 4,
+          "work_item_credits": 4
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 0,
+      "offered_events": 1,
+      "peak_queued_bytes": 1024,
+      "peak_queued_events": 1,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "cyclic_feedback_deadlock_probe",
+      "tail_wait_ticks": 0,
+      "unfinished_or_deadlocked_events": 0
+    },
+    {
+      "accounting_check": {
+        "detail": "per-source outstanding == issued - settled verified in both event and byte units",
+        "per_source": [
+          {
+            "coalesced_dependents_not_multiplied": 0,
+            "external_reconciliations_pending": 0,
+            "issued_bytes": 1024,
+            "issued_credits": 4,
+            "outstanding_bytes": 1024,
+            "outstanding_credits": 4,
+            "settled_bytes": 0,
+            "settled_credits": 0,
+            "source_id": "source-cycle"
+          }
+        ],
+        "valid": true,
+        "violation_kind": null
+      },
+      "accounting_overhead_ticks": 1,
+      "arm": "causal_source_credit_backpressure",
+      "cancellation_drain_ticks": 0,
+      "cap_overshoot_bytes": 0,
+      "cap_overshoot_events": 0,
+      "completed_events": 0,
+      "deadlock_or_oscillation_observed": true,
+      "events_conserved": true,
+      "failed_or_cancelled_events": 0,
+      "late_deliveries_observed": 0,
+      "ledger_events": [
+        {
+          "event_id": "cyc-root-1",
+          "external_effect_reconciliation_pending": false,
+          "initiating_source": "source-cycle",
+          "op": "issue_root",
+          "parent_event_id": null,
+          "payload_bytes": 1024,
+          "tick": 1,
+          "work_item_credits": 4
+        }
+      ],
+      "lifecycle_conservation_verified": true,
+      "noisy_source_throttled_ticks": 37,
+      "offered_events": 1,
+      "peak_queued_bytes": 1024,
+      "peak_queued_events": 1,
+      "physical_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live host RSS",
+        "status": "unknown",
+        "value": null
+      },
+      "physical_throughput_events_per_sec": {
+        "reason": "logical ticks never convert to physical events/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "quiet_source_wait_ticks": 0,
+      "rejected_events": 0,
+      "retries_incurred": 0,
+      "scenario_id": "cyclic_feedback_deadlock_probe",
+      "tail_wait_ticks": 0,
+      "unfinished_or_deadlocked_events": 1
+    }
+  ],
+  "schema": "systems-lab.causal-backpressure.v1"
+}

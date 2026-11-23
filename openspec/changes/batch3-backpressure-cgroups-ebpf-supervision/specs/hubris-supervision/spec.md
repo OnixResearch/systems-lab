@@ -1,0 +1,7 @@
+# Requirement Spec: Emulator-Backed Hubris Supervision and IPC Qualification (`#21`)
+
+## Requirement: pinned compatible firmware cohort with separated qualification stages
+The experiment SHALL pin one explicit compatible firmware, board model, emulator, and debug-tool cohort anchored on `brittonr/hubris` (`7d5b2e62`) while recording newer upstream heads (`hubris 4a7567b4`, `humility df314217`, `idolatry 1ea0bb50`, `hif 0e9a9d07`, `sp-emu 1718ccdc`) as evidence rather than an assumed compatible cohort. Compilation/boot, emulator test execution, and physical hardware qualification SHALL be reported as separate results, and any unsupported peripheral/architecture requirement SHALL be explicitly declared when reducing `test-suite` to a supported fixture.
+
+### Scenario: authored faults/restarts, negative controls, and bounded cleanup
+Comparing a no-fault control with bounded authored faults and supervisor-requested restarts SHALL check generation increments, blocked-peer error delivery (`DeadCode`), unaffected peer state preservation, bounded IPC lease invalidation, and post-restart IPC recovery while retaining all requested, executed, skipped, timed-out (never passing), and failed tests. Negative controls SHALL detect stale-generation calls, invalid leases, Humility/Humpty archive mismatch, incomplete dumps, and HIF host-callback operation-budget overflow. Subprocesses and fresh per-run artifact directories SHALL be bounded and cleaned up without demo-wide process matching, shared temporary paths, hardware flashing, or silicon/MPU security claims.

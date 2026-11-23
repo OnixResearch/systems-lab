@@ -1,0 +1,301 @@
+{
+  "arm64_target_cell_qualified": false,
+  "arm_evaluations": [
+    {
+      "arm": "untraced_control",
+      "attach_gap_events": 0,
+      "attach_mode": "none_untraced",
+      "attach_ticks": 0,
+      "buffer_overflow_events": 0,
+      "compile_startup_ticks": 2,
+      "detach_recovery_ticks": 1,
+      "duplicate_events": 0,
+      "expected_calls": 64,
+      "lifecycle_conservation_verified": true,
+      "missing_events": 0,
+      "nested_calls_preserved": null,
+      "observed_calls": 0,
+      "observer_cpu_us": {
+        "reason": "contract harness; no live observer CPU sample",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_memory_bytes": {
+        "reason": "contract harness; no live observer RSS sample",
+        "status": "unknown",
+        "value": null
+      },
+      "oracle_perturbation_ticks": 0,
+      "per_thread_attribution_ok": null,
+      "physical_latency_ns": {
+        "reason": "logical ticks do not establish physical nanosecond uprobe/bpftime cost",
+        "status": "unsupported",
+        "value": null
+      },
+      "status": "complete_reconciled",
+      "steady_state_ticks": 20,
+      "target_arch": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "arm": "application_oracle_baseline",
+      "attach_gap_events": 0,
+      "attach_mode": "in_process_oracle",
+      "attach_ticks": 1,
+      "buffer_overflow_events": 0,
+      "compile_startup_ticks": 2,
+      "detach_recovery_ticks": 1,
+      "duplicate_events": 0,
+      "expected_calls": 64,
+      "lifecycle_conservation_verified": true,
+      "missing_events": 0,
+      "nested_calls_preserved": true,
+      "observed_calls": 64,
+      "observer_cpu_us": {
+        "reason": "contract harness; no live observer CPU sample",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_memory_bytes": {
+        "reason": "contract harness; no live observer RSS sample",
+        "status": "unknown",
+        "value": null
+      },
+      "oracle_perturbation_ticks": 3,
+      "per_thread_attribution_ok": true,
+      "physical_latency_ns": {
+        "reason": "logical ticks do not establish physical nanosecond uprobe/bpftime cost",
+        "status": "unsupported",
+        "value": null
+      },
+      "status": "complete_reconciled",
+      "steady_state_ticks": 23,
+      "target_arch": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "arm": "static_usdt_tokio_dtrace_baseline",
+      "attach_gap_events": 0,
+      "attach_mode": "static_compiled_usdt_registration",
+      "attach_ticks": 2,
+      "buffer_overflow_events": 0,
+      "compile_startup_ticks": 3,
+      "detach_recovery_ticks": 2,
+      "duplicate_events": 0,
+      "expected_calls": 64,
+      "lifecycle_conservation_verified": true,
+      "missing_events": 0,
+      "nested_calls_preserved": true,
+      "observed_calls": 64,
+      "observer_cpu_us": {
+        "reason": "contract harness; no live observer CPU sample",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_memory_bytes": {
+        "reason": "contract harness; no live observer RSS sample",
+        "status": "unknown",
+        "value": null
+      },
+      "oracle_perturbation_ticks": 0,
+      "per_thread_attribution_ok": true,
+      "physical_latency_ns": {
+        "reason": "logical ticks do not establish physical nanosecond uprobe/bpftime cost",
+        "status": "unsupported",
+        "value": null
+      },
+      "status": "complete_reconciled",
+      "steady_state_ticks": 22,
+      "target_arch": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "arm": "kernel_uprobe",
+      "attach_gap_events": 0,
+      "attach_mode": "kernel_perf_uprobe_attach",
+      "attach_ticks": 5,
+      "buffer_overflow_events": 0,
+      "compile_startup_ticks": 2,
+      "detach_recovery_ticks": 3,
+      "duplicate_events": 0,
+      "expected_calls": 64,
+      "lifecycle_conservation_verified": true,
+      "missing_events": 0,
+      "nested_calls_preserved": true,
+      "observed_calls": 64,
+      "observer_cpu_us": {
+        "reason": "contract harness; no live observer CPU sample",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_memory_bytes": {
+        "reason": "contract harness; no live observer RSS sample",
+        "status": "unknown",
+        "value": null
+      },
+      "oracle_perturbation_ticks": 0,
+      "per_thread_attribution_ok": true,
+      "physical_latency_ns": {
+        "reason": "logical ticks do not establish physical nanosecond uprobe/bpftime cost",
+        "status": "unsupported",
+        "value": null
+      },
+      "status": "complete_reconciled",
+      "steady_state_ticks": 31,
+      "target_arch": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "arm": "bpftime_userspace_uprobe_preload",
+      "attach_gap_events": 0,
+      "attach_mode": "userspace_ld_preload",
+      "attach_ticks": 3,
+      "buffer_overflow_events": 0,
+      "compile_startup_ticks": 4,
+      "detach_recovery_ticks": 2,
+      "duplicate_events": 0,
+      "expected_calls": 64,
+      "lifecycle_conservation_verified": true,
+      "missing_events": 0,
+      "nested_calls_preserved": true,
+      "observed_calls": 64,
+      "observer_cpu_us": {
+        "reason": "contract harness; no live observer CPU sample",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_memory_bytes": {
+        "reason": "contract harness; no live observer RSS sample",
+        "status": "unknown",
+        "value": null
+      },
+      "oracle_perturbation_ticks": 0,
+      "per_thread_attribution_ok": true,
+      "physical_latency_ns": {
+        "reason": "logical ticks do not establish physical nanosecond uprobe/bpftime cost",
+        "status": "unsupported",
+        "value": null
+      },
+      "status": "complete_reconciled",
+      "steady_state_ticks": 24,
+      "target_arch": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "arm": "bpftime_userspace_uprobe_runtime_injection",
+      "attach_gap_events": 2,
+      "attach_mode": "userspace_runtime_injection",
+      "attach_ticks": 7,
+      "buffer_overflow_events": 0,
+      "compile_startup_ticks": 4,
+      "detach_recovery_ticks": 4,
+      "duplicate_events": 0,
+      "expected_calls": 64,
+      "lifecycle_conservation_verified": true,
+      "missing_events": 2,
+      "nested_calls_preserved": true,
+      "observed_calls": 62,
+      "observer_cpu_us": {
+        "reason": "contract harness; no live observer CPU sample",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_memory_bytes": {
+        "reason": "contract harness; no live observer RSS sample",
+        "status": "unknown",
+        "value": null
+      },
+      "oracle_perturbation_ticks": 0,
+      "per_thread_attribution_ok": true,
+      "physical_latency_ns": {
+        "reason": "logical ticks do not establish physical nanosecond uprobe/bpftime cost",
+        "status": "unsupported",
+        "value": null
+      },
+      "status": "incomplete_attach_gap",
+      "steady_state_ticks": 25,
+      "target_arch": "x86_64-unknown-linux-gnu"
+    }
+  ],
+  "diagnostic_only_trust_boundary_note": "Diagnostic observation only: a userspace observer inside the target trust boundary is NOT independent enforcement against a malicious target, and timing perturbation does NOT establish deterministic replay.",
+  "evidence_class": "bounded_contract_harness",
+  "external_native_probe_runtime": "unavailable_external_runtime",
+  "failure_and_unsupported_cases": [
+    {
+      "case_id": "inlined_or_stripped_symbol",
+      "complete_observation_claim_permitted": false,
+      "detail": "Inlined/stripped target symbol produces explicit Unsupported result rather than zero-event success.",
+      "fixture_resumed_and_reclaimed": true,
+      "silent_privilege_escalation_occurred": false,
+      "status": "unsupported_platform_or_symbol"
+    },
+    {
+      "case_id": "denied_attach_no_silent_escalation",
+      "complete_observation_claim_permitted": false,
+      "detail": "Denied ptrace/uprobe attach never escalates privileges or widens target scope; fixture resumes cleanly.",
+      "fixture_resumed_and_reclaimed": true,
+      "silent_privilege_escalation_occurred": false,
+      "status": "failed_attach_denied_no_escalation"
+    },
+    {
+      "case_id": "buffer_overflow_and_attach_gap",
+      "complete_observation_claim_permitted": false,
+      "detail": "Ring-buffer overflow and attach gaps remain distinct incomplete outcomes.",
+      "fixture_resumed_and_reclaimed": true,
+      "silent_privilege_escalation_occurred": false,
+      "status": "incomplete_buffer_overflow"
+    },
+    {
+      "case_id": "observer_failure_unknown_cleanup",
+      "complete_observation_claim_permitted": false,
+      "detail": "Unknown cleanup after observer crash blocks any claim of complete observation.",
+      "fixture_resumed_and_reclaimed": false,
+      "silent_privilege_escalation_occurred": false,
+      "status": "incomplete_unknown_cleanup"
+    },
+    {
+      "case_id": "aarch64_usdt_unqualified_cell",
+      "complete_observation_claim_permitted": false,
+      "detail": "USDT README Linux example is x86-64; ARM/AArch64 requires its own executed target/toolchain cell.",
+      "fixture_resumed_and_reclaimed": true,
+      "silent_privilege_escalation_occurred": false,
+      "status": "unsupported_platform_or_symbol"
+    }
+  ],
+  "limitations": [
+    "Pure deterministic contract harness; no live native x86_64/AArch64 target binary, kernel uprobe, bpftime runtime, or USDT/tokio-dtrace collector was executed.",
+    "bpftime 2023 blog uprobe/syscall nanosecond numbers (232.57691 ns vs 151.82801 ns) are external hypotheses, not project measurements.",
+    "No return-value replacement, arbitrary hotpatching, or live production injection is included.",
+    "slog-dtrace (f373696b) and statemap (ed5899cd) are logging/rendering references only; no new collector or UI is introduced."
+  ],
+  "physical_speedup_outcome": "unsupported",
+  "pinned_binary": {
+    "architecture": "x86_64-unknown-linux-gnu",
+    "binary_sha256": "86f42fdc25a704e91203bade054337808b2dd4d83236a18c66a7811eb0755d0e",
+    "build_id": "gnu-build-id-fixture-19-x86_64",
+    "compiler_flags": "-C opt-level=2 -C debuginfo=2 -C force-frame-pointers=yes",
+    "provider_identity": "systems_lab_fixture_usdt_v1",
+    "symbol_name": "fixture_work_step_noinline",
+    "symbol_offset_hex": "0x00001420"
+  },
+  "schema": "systems-lab.probe-overhead.v1",
+  "syscall_profile_separate_cohort_status": "separate_unexecuted_cohort_distinct_permissions_and_semantics",
+  "tokio_dtrace_reconciliation": {
+    "complete_causal_wakeup_trace_claimed": false,
+    "distinct_scoped_tasks": 2,
+    "distinct_worker_threads": 2,
+    "false_unmatched_polls": 0,
+    "incomplete_poll_intervals": 0,
+    "reconciled_ok": true,
+    "terminate_before_poll_end_pairs_reconciled": 1,
+    "terminate_without_poll_end_accepted": 1,
+    "total_events": 11
+  },
+  "tokio_dtrace_revision": "91f72de4510298aec4a3772d4eaef6426ec2f85e",
+  "usdt_disabled_control": {
+    "calls_executed": 64,
+    "disabled_closures_evaluated": 0,
+    "enabled_closures_evaluated": 64,
+    "fixture_output_digest_probe_disabled": "fd583985473ec3883b8af41ef850a28eb918de95f543362b9943d10423173d9a",
+    "fixture_output_digest_probe_enabled": "fd583985473ec3883b8af41ef850a28eb918de95f543362b9943d10423173d9a",
+    "fixture_output_digest_untraced": "fd583985473ec3883b8af41ef850a28eb918de95f543362b9943d10423173d9a",
+    "side_effect_free_verified": true
+  },
+  "usdt_license": "Apache-2.0",
+  "usdt_revision": "a672a47cdbdd4559de38a534105223230b416611"
+}

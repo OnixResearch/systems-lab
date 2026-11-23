@@ -1,0 +1,397 @@
+{
+  "arms": [
+    {
+      "arm": "explicit_registry_subscription",
+      "cleanup_delay_ticks": 9,
+      "convergence_boundary": "per_observer_contract_quiescence_not_global_order",
+      "disappearance_causes_recorded": {
+        "detected_disconnect": 1,
+        "explicit_withdrawal": 3,
+        "unknown_remote_liveness": 1
+      },
+      "disconnected_freshness": "unknown_freshness",
+      "distinct_provenance_preserved": true,
+      "duplicate_replays_deduplicated": 1,
+      "events_conserved": true,
+      "events_planned": 17,
+      "events_processed": 14,
+      "events_refused": 2,
+      "final_absence_verified": true,
+      "first_presence_verified": true,
+      "late_subscriber_snapshot_complete": true,
+      "nested_facet_children_retracted_automatically": false,
+      "observed_cpu_us": {
+        "reason": "pure deterministic contract harness; no live host CPU sampling",
+        "status": "unknown",
+        "value": null
+      },
+      "observed_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live RSS sampling",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_reconnect_resync_verified": true,
+      "orphaned_facts_remaining": 0,
+      "orphaned_interests_remaining": 0,
+      "physical_latency_us": {
+        "reason": "logical ticks do not measure physical wall-clock propagation latency",
+        "status": "unsupported",
+        "value": null
+      },
+      "predecessor_withdrawal_erased_successor": false,
+      "propagation_delay_ticks": 2,
+      "refusals": [
+        {
+          "assertion_id": "assert-a1-root",
+          "kind": "stale_replay",
+          "reason": "stale/replayed observation seq=1 <= highest_seq=6 deduplicated at consumer boundary",
+          "tick": 9
+        },
+        {
+          "assertion_id": "assert-b1-root",
+          "kind": "duplicate_handle",
+          "reason": "duplicate handle assert-b1-root seq=10 already observed; refused explicitly",
+          "tick": 10
+        },
+        {
+          "assertion_id": "assert-a2-successor",
+          "kind": "out_of_order_sequence",
+          "reason": "out-of-order wire sequence seq=4 <= highest_seq=6 refused explicitly",
+          "tick": 11
+        }
+      ],
+      "snapshot_gap_freshness": "incomplete_view",
+      "stale_eligibility_window_ticks": 9,
+      "total_event_bytes": 1960,
+      "transitions": [
+        {
+          "cause": null,
+          "distinct_provenance_count": 1,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1"
+          ],
+          "tick": 1,
+          "transition": "first_presence"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 1,
+          "fact_key": "lease-hint:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1"
+          ],
+          "tick": 2,
+          "transition": "first_presence"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 2,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1",
+            "producer-b#inc1"
+          ],
+          "tick": 3,
+          "transition": "corroborated_presence_deduplicated_visibility"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 3,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1",
+            "producer-a#inc2",
+            "producer-b#inc1"
+          ],
+          "tick": 6,
+          "transition": "corroborated_presence_deduplicated_visibility"
+        },
+        {
+          "cause": "explicit_withdrawal",
+          "distinct_provenance_count": 2,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc2",
+            "producer-b#inc1"
+          ],
+          "tick": 7,
+          "transition": "owner_retracted_fact_still_supported"
+        },
+        {
+          "cause": "explicit_withdrawal",
+          "distinct_provenance_count": 0,
+          "fact_key": "lease-hint:service-alpha",
+          "supporting_owners": [],
+          "tick": 11,
+          "transition": "final_absence"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 1,
+          "fact_key": "heartbeat:producer-b",
+          "supporting_owners": [
+            "producer-b#inc2"
+          ],
+          "tick": 13,
+          "transition": "first_presence"
+        },
+        {
+          "cause": "unknown_remote_liveness",
+          "distinct_provenance_count": 0,
+          "fact_key": "heartbeat:producer-b",
+          "supporting_owners": [],
+          "tick": 15,
+          "transition": "final_absence"
+        },
+        {
+          "cause": "explicit_withdrawal",
+          "distinct_provenance_count": 1,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-b#inc1"
+          ],
+          "tick": 16,
+          "transition": "owner_retracted_fact_still_supported"
+        },
+        {
+          "cause": "detected_disconnect",
+          "distinct_provenance_count": 0,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [],
+          "tick": 18,
+          "transition": "final_absence"
+        }
+      ],
+      "transitions_chronological": true
+    },
+    {
+      "arm": "syndicate_live_assertions_model",
+      "cleanup_delay_ticks": 5,
+      "convergence_boundary": "per_observer_contract_quiescence_not_global_order",
+      "disappearance_causes_recorded": {
+        "detected_disconnect": 1,
+        "explicit_withdrawal": 3,
+        "unknown_remote_liveness": 1
+      },
+      "disconnected_freshness": "unknown_freshness",
+      "distinct_provenance_preserved": true,
+      "duplicate_replays_deduplicated": 1,
+      "events_conserved": true,
+      "events_planned": 17,
+      "events_processed": 14,
+      "events_refused": 2,
+      "final_absence_verified": true,
+      "first_presence_verified": true,
+      "late_subscriber_snapshot_complete": true,
+      "nested_facet_children_retracted_automatically": true,
+      "observed_cpu_us": {
+        "reason": "pure deterministic contract harness; no live host CPU sampling",
+        "status": "unknown",
+        "value": null
+      },
+      "observed_memory_bytes": {
+        "reason": "pure deterministic contract harness; no live RSS sampling",
+        "status": "unknown",
+        "value": null
+      },
+      "observer_reconnect_resync_verified": true,
+      "orphaned_facts_remaining": 0,
+      "orphaned_interests_remaining": 0,
+      "physical_latency_us": {
+        "reason": "logical ticks do not measure physical wall-clock propagation latency",
+        "status": "unsupported",
+        "value": null
+      },
+      "predecessor_withdrawal_erased_successor": false,
+      "propagation_delay_ticks": 1,
+      "refusals": [
+        {
+          "assertion_id": "assert-a1-root",
+          "kind": "stale_replay",
+          "reason": "stale/replayed observation seq=1 <= highest_seq=6 deduplicated at consumer boundary",
+          "tick": 9
+        },
+        {
+          "assertion_id": "assert-b1-root",
+          "kind": "duplicate_handle",
+          "reason": "duplicate handle assert-b1-root seq=10 already observed; refused explicitly",
+          "tick": 10
+        },
+        {
+          "assertion_id": "assert-a2-successor",
+          "kind": "out_of_order_sequence",
+          "reason": "out-of-order wire sequence seq=4 <= highest_seq=6 refused explicitly",
+          "tick": 11
+        }
+      ],
+      "snapshot_gap_freshness": "incomplete_view",
+      "stale_eligibility_window_ticks": 4,
+      "total_event_bytes": 1832,
+      "transitions": [
+        {
+          "cause": null,
+          "distinct_provenance_count": 1,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1"
+          ],
+          "tick": 1,
+          "transition": "first_presence"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 1,
+          "fact_key": "lease-hint:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1"
+          ],
+          "tick": 2,
+          "transition": "first_presence"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 2,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1",
+            "producer-b#inc1"
+          ],
+          "tick": 3,
+          "transition": "corroborated_presence_deduplicated_visibility"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 3,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc1",
+            "producer-a#inc2",
+            "producer-b#inc1"
+          ],
+          "tick": 6,
+          "transition": "corroborated_presence_deduplicated_visibility"
+        },
+        {
+          "cause": "explicit_withdrawal",
+          "distinct_provenance_count": 2,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc2",
+            "producer-b#inc1"
+          ],
+          "tick": 7,
+          "transition": "owner_retracted_fact_still_supported"
+        },
+        {
+          "cause": "explicit_withdrawal",
+          "distinct_provenance_count": 0,
+          "fact_key": "lease-hint:service-alpha",
+          "supporting_owners": [],
+          "tick": 8,
+          "transition": "final_absence"
+        },
+        {
+          "cause": null,
+          "distinct_provenance_count": 1,
+          "fact_key": "heartbeat:producer-b",
+          "supporting_owners": [
+            "producer-b#inc2"
+          ],
+          "tick": 13,
+          "transition": "first_presence"
+        },
+        {
+          "cause": "unknown_remote_liveness",
+          "distinct_provenance_count": 0,
+          "fact_key": "heartbeat:producer-b",
+          "supporting_owners": [],
+          "tick": 15,
+          "transition": "final_absence"
+        },
+        {
+          "cause": "detected_disconnect",
+          "distinct_provenance_count": 1,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [
+            "producer-a#inc2"
+          ],
+          "tick": 16,
+          "transition": "detected_disconnect_retract"
+        },
+        {
+          "cause": "explicit_withdrawal",
+          "distinct_provenance_count": 0,
+          "fact_key": "ready:service-alpha",
+          "supporting_owners": [],
+          "tick": 16,
+          "transition": "final_absence"
+        }
+      ],
+      "transitions_chronological": true
+    }
+  ],
+  "authoritative_grant_after_run": {
+    "active_incarnation": 2,
+    "active_owner": "producer-a",
+    "durable_work_committed": true,
+    "physical_release_confirmed": false,
+    "reservation_id": "res-15-03",
+    "task_id": "task-15-01"
+  },
+  "comparative_outcome_contract_model": "improvement",
+  "coordination_service": "exp-coord-svc-v1",
+  "evidence_class": "bounded_contract_harness",
+  "external_syndicate_transport": "unavailable_external_runtime",
+  "limitations": [
+    "Pure deterministic contract harness modeling Syndicate/rs 9fc4d543 facet/assertion semantics vs explicit subscriptions; no executed Syndicate wire transport or owner integration.",
+    "Observation disappearance separates ExplicitWithdrawal, DetectedDisconnect, and UnknownRemoteLiveness and never proves physical worker termination or released capacity.",
+    "Physical propagation latency, CPU, and RSS require repeated matched local-process trials and remain Unknown/Unsupported here.",
+    "Kiln retains inventory/admission/budgets, Lattice retains exact bindings, and Aspen retains authoritative offers/reservations/physical release."
+  ],
+  "negative_controls": [
+    {
+      "action": "authorize_new_attempt_from_stale_presence",
+      "control_id": "neg-stale-presence-attempt",
+      "reason": "refused attempt authorization: observed incarnation 1 or freshness incomplete_view cannot override authoritative incarnation 2",
+      "rejected": true
+    },
+    {
+      "action": "erase_durable_work_on_observation_disappearance",
+      "control_id": "neg-disappearance-erases-durable",
+      "reason": "refused durable work erasure: observation disappearance never erases durable owner state",
+      "rejected": true
+    },
+    {
+      "action": "release_successor_allocation_from_predecessor_retraction",
+      "control_id": "neg-predecessor-releases-successor",
+      "reason": "refused allocation release: predecessor incarnation 1 cannot release successor incarnation 2",
+      "rejected": true
+    },
+    {
+      "action": "corroborate_by_display_name_and_equal_payload_only",
+      "control_id": "neg-display-name-corroboration",
+      "reason": "refused identity shortcut: logical display names and equal payloads cannot substitute for exact owner/incarnation/assertion identity",
+      "rejected": true
+    }
+  ],
+  "observers": [
+    "observer-1",
+    "observer-2"
+  ],
+  "physical_latency_outcome": "unsupported",
+  "pinned_syndicate_revision": "9fc4d5433cc7d68aadbc07a7dffefdb0a0c8f52a",
+  "producers": [
+    "producer-a",
+    "producer-b"
+  ],
+  "relay_sync_qualification": {
+    "crate_name": "syndicate",
+    "note": "Inspected static gap: RelayEntity::sync queues a Sync event whose outbound bookkeeping branch is todo!(); recorded explicitly without weakening the comparison or fabricating a runtime crash.",
+    "revision": "9fc4d5433cc7d68aadbc07a7dffefdb0a0c8f52a",
+    "source_file": "syndicate/src/relay.rs",
+    "status": "unsupported_static_inspected_gap",
+    "symbol": "RelayEntity::sync"
+  },
+  "schema": "systems-lab.live-assertions.v1"
+}

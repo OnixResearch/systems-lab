@@ -1,0 +1,296 @@
+{
+  "aspen_prerequisite_gap": {
+    "aspen_revision": "1e9c36edc437fdf4118120776d94f71570190511",
+    "bpf_effect_contract_admitted": false,
+    "execution_profile_status": "blocked_missing_owner_contract",
+    "inspected_host_policy_path": "docs/wasm-component-runtime/host-policy.ncl",
+    "inspected_wit_path": "wit/molten-component-runtime/runtime.wit",
+    "iroh_digest_verified_separate_from_execution_auth": true,
+    "summary": "Aspen 1e9c36ed exports deterministic invoke with zero imports and an inactive blob-read policy; no BPF effect contract exists, so Aspen/Molten BPF execution stays BlockedMissingOwnerContract.",
+    "wit_imports_declared": 0
+  },
+  "authority_manifest": {
+    "admitted_attach_target": "tracepoint:sched:sched_process_exec:readonly",
+    "admitted_bpf_sha256": "cfbb686b51af0d9ae8e50bae46fd1918c1319ad2567b4017018ab95140a1e7c5",
+    "admitted_maps": [
+      "events_ringbuf_readonly"
+    ],
+    "guest_self_authorization_rejected": true,
+    "host_authorizes_target": true,
+    "max_duration_ticks": 50,
+    "max_event_bytes": 3072,
+    "max_events": 128,
+    "read_only_probe": true
+  },
+  "compatibility_matrix": [
+    {
+      "architecture": "x86_64",
+      "attach_mode_supported": true,
+      "btf_available": true,
+      "event_transport_supported": true,
+      "executed_locally": true,
+      "helpers_supported": true,
+      "kernel_label": "linux-6.12-contract-fixture",
+      "map_types_supported": true,
+      "profile_id": "linux-x86_64-core-ringbuf-contract",
+      "reason": "all declared BTF, helper, map, attach-mode, and event-transport checks satisfied in contract fixture",
+      "verdict": "complete_reconciled"
+    },
+    {
+      "architecture": "x86_64",
+      "attach_mode_supported": true,
+      "btf_available": false,
+      "event_transport_supported": false,
+      "executed_locally": true,
+      "helpers_supported": true,
+      "kernel_label": "linux-5.4-no-btf-fixture",
+      "map_types_supported": false,
+      "profile_id": "linux-x86_64-missing-btf-and-ringbuf",
+      "reason": "kernel version or CO-RE branding is insufficient; one or more BTF/helper/map/attach/transport checks failed",
+      "verdict": "unsupported_feature"
+    },
+    {
+      "architecture": "aarch64",
+      "attach_mode_supported": true,
+      "btf_available": true,
+      "event_transport_supported": true,
+      "executed_locally": false,
+      "helpers_supported": true,
+      "kernel_label": "linux-6.12-aarch64-unattached",
+      "map_types_supported": true,
+      "profile_id": "linux-aarch64-second-profile-unattached",
+      "reason": "prerequisites unattached in this workspace (unavailable_external_runtime)",
+      "verdict": "unsupported_feature"
+    }
+  ],
+  "component_licenses": [
+    {
+      "component": "libbpf-native-controller-pin",
+      "inspected_separately_from_repo": true,
+      "license_spdx": "LGPL-2.1-only OR BSD-2-Clause",
+      "pinned_revision": "contract-fixture-v1"
+    },
+    {
+      "component": "wasm-bpf-runtime-pin",
+      "inspected_separately_from_repo": true,
+      "license_spdx": "MIT",
+      "pinned_revision": "contract-fixture-v1"
+    },
+    {
+      "component": "readonly-bpf-probe-fixture",
+      "inspected_separately_from_repo": true,
+      "license_spdx": "Dual BSD/GPL",
+      "pinned_revision": "contract-fixture-v1"
+    }
+  ],
+  "controller_arms": [
+    {
+      "attach_target": "tracepoint:sched:sched_process_exec:readonly",
+      "attachment_gap_events": 0,
+      "bpf_sha256": "cfbb686b51af0d9ae8e50bae46fd1918c1319ad2567b4017018ab95140a1e7c5",
+      "buffer_loss_events": 0,
+      "collection_ticks": 12,
+      "compile_package_ticks": 8,
+      "controller_cpu_us": {
+        "reason": "pure contract harness; no live libbpf process CPU measurement",
+        "status": "unknown",
+        "value": null
+      },
+      "controller_memory_bytes": {
+        "reason": "pure contract harness; no live libbpf process RSS measurement",
+        "status": "unknown",
+        "value": null
+      },
+      "controller_sha256": "375e9bdfdeaef078d4e462cc5a6d97ee0705c5feab2657faeccf553bbe747d7a",
+      "decode_failures": 0,
+      "duplicate_events": 0,
+      "expected_oracle_events": 32,
+      "load_attach_ticks": 4,
+      "missing_evidence_treated_as_zero_success": false,
+      "observed_events": 32,
+      "oracle_reconciled": true,
+      "outcome": "complete_reconciled",
+      "profile": "native_libbpf_controller",
+      "teardown_ticks": 2,
+      "transfer_ticks": 3,
+      "workload_perturbation_ns": {
+        "reason": "logical ticks do not measure physical traced/untraced perturbation",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "attach_target": "tracepoint:sched:sched_process_exec:readonly",
+      "attachment_gap_events": 0,
+      "bpf_sha256": "cfbb686b51af0d9ae8e50bae46fd1918c1319ad2567b4017018ab95140a1e7c5",
+      "buffer_loss_events": 0,
+      "collection_ticks": 14,
+      "compile_package_ticks": 10,
+      "controller_cpu_us": {
+        "reason": "pure contract harness; no live Wasm controller CPU measurement",
+        "status": "unknown",
+        "value": null
+      },
+      "controller_memory_bytes": {
+        "reason": "pure contract harness; no live Wasm controller RSS measurement",
+        "status": "unknown",
+        "value": null
+      },
+      "controller_sha256": "190ed0d50f294bd1a80d7a621abb958dc5429e45e6174fdd6757d610e30c383a",
+      "decode_failures": 0,
+      "duplicate_events": 0,
+      "expected_oracle_events": 32,
+      "load_attach_ticks": 6,
+      "missing_evidence_treated_as_zero_success": false,
+      "observed_events": 32,
+      "oracle_reconciled": true,
+      "outcome": "complete_reconciled",
+      "profile": "pinned_wasm_controller",
+      "teardown_ticks": 3,
+      "transfer_ticks": 2,
+      "workload_perturbation_ns": {
+        "reason": "logical ticks do not measure physical traced/untraced perturbation",
+        "status": "unsupported",
+        "value": null
+      }
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "external_kernel_bpf_runtime": "unavailable_external_runtime",
+  "limitations": [
+    "Pure deterministic contract harness; no live kernel BPF loader, libbpf C runtime, Wasm-bpf runtime, or Iroh transport was executed.",
+    "Aspen/Molten execution profile remains BlockedMissingOwnerContract until an owner-admitted BPF effect contract is authored in Aspen.",
+    "Passing the kernel verifier never grants permission to observe a target, and Wasm sandboxing never confines privileged host imports.",
+    "Historical Eunomia/wasm-bpf blog numbers are hypotheses to test on live Linux hardware, not project measurements."
+  ],
+  "missing_evidence_zero_event_rejected": true,
+  "negative_controls": [
+    {
+      "control_id": "neg-substituted-program-digest",
+      "outcome": "denied_before_attach",
+      "reason": "substituted or empty BPF program digest rejected before attach"
+    },
+    {
+      "control_id": "neg-disallowed-target-or-config",
+      "outcome": "denied_before_attach",
+      "reason": "disallowed target or missing host target authorization (kernel verifier passage != permission to observe)"
+    },
+    {
+      "control_id": "neg-oversized-event-stream",
+      "outcome": "detached_cleanly_bounded_overflow",
+      "reason": "oversized event count or byte stream capped at host bound and detached cleanly with explicit overflow count"
+    },
+    {
+      "control_id": "neg-guest-trap-with-unknown-cleanup",
+      "outcome": "unknown_cleanup",
+      "reason": "post-attach detach/cleanup could not be verified; never treated as CompleteReconciled"
+    },
+    {
+      "control_id": "neg-verifier-pass-without-host-authorization",
+      "outcome": "denied_before_attach",
+      "reason": "disallowed target or missing host target authorization (kernel verifier passage != permission to observe)"
+    },
+    {
+      "control_id": "neg-wasm-sandbox-privileged-host-import",
+      "outcome": "denied_before_attach",
+      "reason": "Wasm sandbox does not confine privileged host imports; unadmitted host import denied before attach"
+    }
+  ],
+  "physical_overhead_outcome": "unsupported",
+  "schema": "systems-lab.ebpf-bundles.v1",
+  "schema_layout_checks": [
+    {
+      "boundary": "kernel_btf_layout",
+      "decoded_event": {
+        "pid": 42,
+        "tag": 3405691582,
+        "tid": 43,
+        "ts_seq": 1001
+      },
+      "expected_size_bytes": 24,
+      "field_offsets_match": true,
+      "fixture_id": "valid-kernel-btf-layout",
+      "little_endian": true,
+      "observed_size_bytes": 24,
+      "reason": "explicit byte-level decode verified size, offsets, endianness, non-truncation, and exact field values without unsafe casts",
+      "truncated": false,
+      "unsafe_raw_cast_permitted": false,
+      "valid": true
+    },
+    {
+      "boundary": "wasm_linear_memory_layout",
+      "decoded_event": {
+        "pid": 42,
+        "tag": 3405691582,
+        "tid": 43,
+        "ts_seq": 1001
+      },
+      "expected_size_bytes": 24,
+      "field_offsets_match": true,
+      "fixture_id": "valid-wasm-linear-memory-layout",
+      "little_endian": true,
+      "observed_size_bytes": 24,
+      "reason": "explicit byte-level decode verified size, offsets, endianness, non-truncation, and exact field values without unsafe casts",
+      "truncated": false,
+      "unsafe_raw_cast_permitted": false,
+      "valid": true
+    },
+    {
+      "boundary": "component_canonical_abi",
+      "decoded_event": {
+        "pid": 42,
+        "tag": 3405691582,
+        "tid": 43,
+        "ts_seq": 1001
+      },
+      "expected_size_bytes": 24,
+      "field_offsets_match": true,
+      "fixture_id": "valid-component-canonical-abi",
+      "little_endian": true,
+      "observed_size_bytes": 24,
+      "reason": "explicit byte-level decode verified size, offsets, endianness, non-truncation, and exact field values without unsafe casts",
+      "truncated": false,
+      "unsafe_raw_cast_permitted": false,
+      "valid": true
+    },
+    {
+      "boundary": "wasm_linear_memory_layout",
+      "decoded_event": null,
+      "expected_size_bytes": 24,
+      "field_offsets_match": false,
+      "fixture_id": "neg-misaligned-offsets",
+      "little_endian": true,
+      "observed_size_bytes": 24,
+      "reason": "field offset mismatch across layout boundary rejected",
+      "truncated": false,
+      "unsafe_raw_cast_permitted": false,
+      "valid": false
+    },
+    {
+      "boundary": "kernel_btf_layout",
+      "decoded_event": null,
+      "expected_size_bytes": 24,
+      "field_offsets_match": true,
+      "fixture_id": "neg-endianness-mismatch",
+      "little_endian": false,
+      "observed_size_bytes": 24,
+      "reason": "endianness mismatch: fixture declares big-endian bytes against little-endian probe schema",
+      "truncated": false,
+      "unsafe_raw_cast_permitted": false,
+      "valid": false
+    },
+    {
+      "boundary": "component_canonical_abi",
+      "decoded_event": null,
+      "expected_size_bytes": 24,
+      "field_offsets_match": true,
+      "fixture_id": "neg-truncated-event-buffer",
+      "little_endian": true,
+      "observed_size_bytes": 16,
+      "reason": "truncated event buffer (16 < 24 bytes) rejected",
+      "truncated": true,
+      "unsafe_raw_cast_permitted": false,
+      "valid": false
+    }
+  ]
+}

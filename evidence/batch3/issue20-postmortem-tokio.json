@@ -1,0 +1,403 @@
+{
+  "capture_provenance": {
+    "architecture": "x86_64-unknown-linux-gnu",
+    "capture_available": true,
+    "cargo_lock_sha256": "0f8701c1b7957880ea296b8014e20704e94581a136f417408a44237e4c5b0600",
+    "core_truncated": false,
+    "expected_build_id": "build-id-tokio-hang-v1",
+    "expected_executable_sha256": "134e5e02d2bd7fb97f2abbf7a6713230e233e8a25af301bfe54784ff09e521c7",
+    "expected_tinfo_sha256": "3f1dcdb19cac7ab40920a3a16611170fe4d57d6193cd29b4c566fd18c9efa78f",
+    "fixture_id": "disposable-tokio-hang-corpus-v1",
+    "observed_build_id": "build-id-tokio-hang-v1",
+    "observed_executable_sha256": "134e5e02d2bd7fb97f2abbf7a6713230e233e8a25af301bfe54784ff09e521c7",
+    "profile_options": "release-with-debuginfo,symbol-mangling=v0",
+    "runtime_flavor": "multi_thread",
+    "tinfo_or_dwarf_sha256": "3f1dcdb19cac7ab40920a3a16611170fe4d57d6193cd29b4c566fd18c9efa78f",
+    "tokio_layout_supported": true,
+    "v0_symbol_mangling_present": true
+  },
+  "diagnostic_accuracy_contract_outcome": "improvement",
+  "evidence_class": "bounded_contract_harness",
+  "external_hansei_linux_core_runtime": "unavailable_external_runtime",
+  "fixture_comparisons": [
+    {
+      "analysis_cost_ticks": 3,
+      "capture_cost_ticks": 2,
+      "classified_matching_oracle": 1,
+      "discovered_tasks": 2,
+      "expected_tasks": 4,
+      "false_deadlock_labels": 0,
+      "fixture_id": "channel_wait_multithread",
+      "missing_tasks": 2,
+      "oracle_expected_state": "channel_wait",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "ordinary_logs_and_native_stacks",
+      "unclassified_tasks": 1,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 7,
+      "capture_cost_ticks": 5,
+      "classified_matching_oracle": 4,
+      "discovered_tasks": 4,
+      "expected_tasks": 4,
+      "false_deadlock_labels": 0,
+      "fixture_id": "channel_wait_multithread",
+      "missing_tasks": 0,
+      "oracle_expected_state": "channel_wait",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "hansei_postmortem_census_and_trace",
+      "unclassified_tasks": 0,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 3,
+      "capture_cost_ticks": 2,
+      "classified_matching_oracle": 1,
+      "discovered_tasks": 1,
+      "expected_tasks": 3,
+      "false_deadlock_labels": 0,
+      "fixture_id": "timer_wait_current_thread",
+      "missing_tasks": 2,
+      "oracle_expected_state": "timer_wait",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "current_thread",
+      "tasks_accounted": true,
+      "tool_arm": "ordinary_logs_and_native_stacks",
+      "unclassified_tasks": 0,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 7,
+      "capture_cost_ticks": 5,
+      "classified_matching_oracle": 3,
+      "discovered_tasks": 3,
+      "expected_tasks": 3,
+      "false_deadlock_labels": 0,
+      "fixture_id": "timer_wait_current_thread",
+      "missing_tasks": 0,
+      "oracle_expected_state": "timer_wait",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "current_thread",
+      "tasks_accounted": true,
+      "tool_arm": "hansei_postmortem_census_and_trace",
+      "unclassified_tasks": 0,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 3,
+      "capture_cost_ticks": 2,
+      "classified_matching_oracle": 1,
+      "discovered_tasks": 2,
+      "expected_tasks": 4,
+      "false_deadlock_labels": 0,
+      "fixture_id": "lock_contention_multithread",
+      "missing_tasks": 2,
+      "oracle_expected_state": "lock_contention",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "ordinary_logs_and_native_stacks",
+      "unclassified_tasks": 1,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 7,
+      "capture_cost_ticks": 5,
+      "classified_matching_oracle": 4,
+      "discovered_tasks": 4,
+      "expected_tasks": 4,
+      "false_deadlock_labels": 0,
+      "fixture_id": "lock_contention_multithread",
+      "missing_tasks": 0,
+      "oracle_expected_state": "lock_contention",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "hansei_postmortem_census_and_trace",
+      "unclassified_tasks": 0,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 3,
+      "capture_cost_ticks": 2,
+      "classified_matching_oracle": 2,
+      "discovered_tasks": 4,
+      "expected_tasks": 4,
+      "false_deadlock_labels": 0,
+      "fixture_id": "deliberately_blocked_runtime_worker",
+      "missing_tasks": 0,
+      "oracle_expected_state": "blocked_runtime_worker",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "ordinary_logs_and_native_stacks",
+      "unclassified_tasks": 2,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 7,
+      "capture_cost_ticks": 5,
+      "classified_matching_oracle": 4,
+      "discovered_tasks": 4,
+      "expected_tasks": 4,
+      "false_deadlock_labels": 0,
+      "fixture_id": "deliberately_blocked_runtime_worker",
+      "missing_tasks": 0,
+      "oracle_expected_state": "blocked_runtime_worker",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "hansei_postmortem_census_and_trace",
+      "unclassified_tasks": 0,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 3,
+      "capture_cost_ticks": 2,
+      "classified_matching_oracle": 1,
+      "discovered_tasks": 2,
+      "expected_tasks": 2,
+      "false_deadlock_labels": 1,
+      "fixture_id": "benign_parked_idle_worker_control",
+      "missing_tasks": 0,
+      "oracle_expected_state": "benign_parked_idle_worker",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "ordinary_logs_and_native_stacks",
+      "unclassified_tasks": 1,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 7,
+      "capture_cost_ticks": 5,
+      "classified_matching_oracle": 2,
+      "discovered_tasks": 2,
+      "expected_tasks": 2,
+      "false_deadlock_labels": 0,
+      "fixture_id": "benign_parked_idle_worker_control",
+      "missing_tasks": 0,
+      "oracle_expected_state": "benign_parked_idle_worker",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "hansei_postmortem_census_and_trace",
+      "unclassified_tasks": 0,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 3,
+      "capture_cost_ticks": 2,
+      "classified_matching_oracle": 1,
+      "discovered_tasks": 2,
+      "expected_tasks": 3,
+      "false_deadlock_labels": 0,
+      "fixture_id": "mid_poll_torn_task_state_case",
+      "missing_tasks": 1,
+      "oracle_expected_state": "mid_poll_possibly_torn",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 0,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "ordinary_logs_and_native_stacks",
+      "unclassified_tasks": 1,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    },
+    {
+      "analysis_cost_ticks": 7,
+      "capture_cost_ticks": 5,
+      "classified_matching_oracle": 2,
+      "discovered_tasks": 3,
+      "expected_tasks": 3,
+      "false_deadlock_labels": 0,
+      "fixture_id": "mid_poll_torn_task_state_case",
+      "missing_tasks": 0,
+      "oracle_expected_state": "mid_poll_possibly_torn",
+      "physical_analysis_ms": {
+        "reason": "logical ticks do not measure live Hansei DWARF/.tinfo analysis ms",
+        "status": "unsupported",
+        "value": null
+      },
+      "possibly_torn_tasks": 1,
+      "retained_core_bytes": {
+        "reason": "contract harness; no live Linux ELF core dump generated",
+        "status": "unknown",
+        "value": null
+      },
+      "runtime_flavor": "multi_thread",
+      "tasks_accounted": true,
+      "tool_arm": "hansei_postmortem_census_and_trace",
+      "unclassified_tasks": 0,
+      "validation_status": "valid_bound_capture",
+      "workload_ticks": 15
+    }
+  ],
+  "hansei_license": "MPL-2.0",
+  "limitations": [
+    "Pure deterministic contract harness; no real Tokio async runtime was executed and no live Linux ELF core dump or Hansei binary ran in this workspace.",
+    "Core snapshots never establish event completeness, deterministic replay, or security isolation; mid-poll task state may be torn per Hansei trace.rs.",
+    "No throughput benefit is presumed; capture cost, retained bytes, and analysis time stay strictly separate from workload time.",
+    "Task/attempt identity and cancellation/reconciliation authority stay with Kiln, Lattice, and Molten."
+  ],
+  "negative_controls": [
+    {
+      "control_id": "neg-wrong-binary-debug-pair",
+      "reason": "binary/build-id/.tinfo pair mismatch detected; silent substitution refused",
+      "refused_empty_success": true,
+      "status": "refused_binary_debug_mismatch"
+    },
+    {
+      "control_id": "neg-missing-v0-symbols",
+      "reason": "v0 symbol mangling absent; Hansei cannot resolve Tokio task types safely",
+      "refused_empty_success": true,
+      "status": "refused_missing_v0_symbols"
+    },
+    {
+      "control_id": "neg-truncated-core-dump",
+      "reason": "core dump truncated; refused as inconclusive rather than zero-task success",
+      "refused_empty_success": true,
+      "status": "inconclusive_truncated_core"
+    },
+    {
+      "control_id": "neg-unsupported-tokio-layout",
+      "reason": "Tokio runtime layout version unsupported by pinned Hansei revision",
+      "refused_empty_success": true,
+      "status": "unsupported_runtime_layout"
+    },
+    {
+      "control_id": "neg-unavailable-capture-or-analysis",
+      "reason": "capture/analysis unavailable; explicit failure (never empty success)",
+      "refused_empty_success": true,
+      "status": "failed_unavailable_capture"
+    }
+  ],
+  "pinned_hansei_revision": "2f7defed998e3bd428261aaf0ef3d580c2360e8c",
+  "schema": "systems-lab.postmortem-tokio.v1",
+  "seed_toolchain_preserved": true,
+  "throughput_benefit_presumed": false
+}

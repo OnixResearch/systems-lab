@@ -1,0 +1,7 @@
+# Requirement Spec: Probe Completeness and Observer Overhead (`#19`)
+
+## Requirement: multi-arm oracle reconciliation including static USDT and tokio-dtrace baseline
+The experiment SHALL compare an untraced control, an application oracle (measuring its own perturbation), a pinned static-probe baseline (`usdt a672a47c` and async `tokio-dtrace 91f72de4`), kernel uprobes, and `bpftime` userspace uprobes on a known finite call/async population. Attach/preload and runtime-injection modes SHALL NOT be conflated, phase costs (compile/startup, attach, steady-state, detach/recovery) SHALL be separated, and incomplete intervals SHALL follow `#10` accounting.
+
+### Scenario: USDT disabled-probe control, tokio-dtrace termination order, and failure bounds
+The probe-disabled negative control SHALL verify USDT argument closures are not evaluated when disabled and callbacks are side-effect-free. The async `tokio-dtrace` reconciler SHALL accept `terminate` before `poll-end` on `Poll::Ready` without false unmatched-poll errors, scope task IDs by run and process separately from worker thread IDs, and mark non-executed ARM cells as unqualified rather than importing x86-64 baselines. Inlining, stripped symbols, unsupported instructions, denied attachment (without silent escalation), observer crash recovery, buffer overflow/attach gaps, and unknown cleanup SHALL remain explicit, and the report SHALL restrict findings to diagnostic observation only.

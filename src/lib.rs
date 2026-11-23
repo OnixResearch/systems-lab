@@ -3,15 +3,22 @@
 use std::collections::{BTreeSet, VecDeque};
 
 pub mod artifact_readiness;
+pub mod causal_backpressure;
+pub mod cgroup_isolation;
 pub mod composition;
 pub mod distributed_serving;
 pub mod durable_benchmark;
+pub mod ebpf_bundles;
 pub mod evidence;
 pub mod fairness;
 pub mod fixture;
+pub mod hubris_supervision;
 pub mod json;
 pub mod lifecycle_accounting;
+pub mod live_assertions;
 pub mod native_tools;
+pub mod postmortem_tokio;
+pub mod probe_overhead;
 pub mod protected_eval;
 pub mod recovery;
 pub mod serving_fixture;
