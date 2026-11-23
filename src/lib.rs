@@ -2,15 +2,22 @@
 
 use std::collections::{BTreeSet, VecDeque};
 
+pub mod artifact_readiness;
 pub mod composition;
+pub mod distributed_serving;
+pub mod durable_benchmark;
 pub mod evidence;
 pub mod fairness;
 pub mod fixture;
 pub mod json;
+pub mod lifecycle_accounting;
+pub mod native_tools;
+pub mod protected_eval;
 pub mod recovery;
 pub mod serving_fixture;
 pub mod sha256;
 pub mod storage;
+pub mod task_allocation;
 pub mod throughput;
 
 #[derive(Clone, Debug, PartialEq, Eq)]

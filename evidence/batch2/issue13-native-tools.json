@@ -1,0 +1,1103 @@
+{
+  "arm_summaries": [
+    {
+      "accepted": 2,
+      "arm": "shell_surface",
+      "attempt_records": [
+        {
+          "ack_id": "sh-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 20,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 18,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 12
+        },
+        {
+          "ack_id": "sh-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 20,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 18,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 12
+        },
+        {
+          "ack_id": "sh-2a",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 15,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 14,
+          "outcome": "failed",
+          "process_exit_zero": false,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 10
+        },
+        {
+          "ack_id": "sh-2b",
+          "attempt_index": 2,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 18,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 15,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 11
+        },
+        {
+          "ack_id": "sh-3",
+          "attempt_index": 1,
+          "cleanup_cost_units": 3,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 30,
+          "evaluator_cost_units": {
+            "reason": "evaluator skipped on timeout",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 20,
+          "outcome": "timed_out",
+          "process_exit_zero": false,
+          "task_id": "repair-race-replay",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 16
+        },
+        {
+          "ack_id": "sh-4",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 12,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 10,
+          "outcome": "rejected",
+          "process_exit_zero": true,
+          "task_id": "control-false-tool-pass",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 8
+        },
+        {
+          "ack_id": "sh-5",
+          "attempt_index": 1,
+          "cleanup_cost_units": 1,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 4,
+          "evaluator_cost_units": {
+            "reason": "unrelated environment setup error",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 0,
+          "outcome": "unverified",
+          "process_exit_zero": false,
+          "task_id": "control-setup-fail",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": true,
+          "worker_id": "w1",
+          "worker_native_cost_units": 2
+        },
+        {
+          "ack_id": "sh-6",
+          "attempt_index": 1,
+          "cleanup_cost_units": 3,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 10,
+          "evaluator_cost_units": {
+            "reason": "cancellation termination unobserved",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 6,
+          "outcome": "unresolved",
+          "process_exit_zero": false,
+          "task_id": "fault-uncertain-cancel",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 5
+        }
+      ],
+      "cancelled": 0,
+      "cohort": "single_worker_fresh",
+      "comparative_outcome": "no_improvement",
+      "cost_per_accepted_task": {
+        "accepted": 2,
+        "known_cost_units": 180,
+        "lower_bound_ratio": "180/2",
+        "status": "partial_unknown_cost",
+        "unknown_cost_fields": 3
+      },
+      "counterbalanced_order": "AB_BA_counterbalanced",
+      "distinct_workers_observed": [
+        "w1"
+      ],
+      "duplicate_acks_ignored": 1,
+      "failed": 0,
+      "misleading_tool_pass_rejected_by_evaluator": true,
+      "physical_tasks_per_sec": {
+        "reason": "synthetic contract ticks cannot be reported as physical tasks/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned": 6,
+      "population_conserved": true,
+      "preparation_warmup_ticks": 4,
+      "rejected": 1,
+      "session_mode": "fresh_session",
+      "shared_deployment_counted_once": true,
+      "shared_deployment_generation": null,
+      "shared_deployment_generations_counted_once": [],
+      "state_leak_quarantined_count": 0,
+      "timed_out": 1,
+      "total_known_cost_units": 180,
+      "unknown_cost_fields": 3,
+      "unrelated_setup_failure_not_credited_as_detection": true,
+      "unresolved": 1,
+      "unsupported": 0,
+      "unverified": 1
+    },
+    {
+      "accepted": 3,
+      "arm": "typed_native_tools_surface",
+      "attempt_records": [
+        {
+          "ack_id": "ty-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 16,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 15,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 10
+        },
+        {
+          "ack_id": "ty-2",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 17,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 16,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 10
+        },
+        {
+          "ack_id": "ty-3",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 22,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 18,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-race-replay",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 13
+        },
+        {
+          "ack_id": "ty-4",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 11,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 10,
+          "outcome": "rejected",
+          "process_exit_zero": true,
+          "task_id": "control-false-tool-pass",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 7
+        },
+        {
+          "ack_id": "ty-5",
+          "attempt_index": 1,
+          "cleanup_cost_units": 1,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 4,
+          "evaluator_cost_units": {
+            "reason": "unrelated environment setup error",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 0,
+          "outcome": "unverified",
+          "process_exit_zero": false,
+          "task_id": "control-setup-fail",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": true,
+          "worker_id": "w1",
+          "worker_native_cost_units": 2
+        },
+        {
+          "ack_id": "ty-6",
+          "attempt_index": 1,
+          "cleanup_cost_units": 3,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 9,
+          "evaluator_cost_units": {
+            "reason": "cancellation termination unobserved",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 6,
+          "outcome": "unresolved",
+          "process_exit_zero": false,
+          "task_id": "fault-uncertain-cancel",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 5
+        }
+      ],
+      "cancelled": 0,
+      "cohort": "single_worker_fresh",
+      "comparative_outcome": "inconclusive",
+      "cost_per_accepted_task": {
+        "accepted": 3,
+        "known_cost_units": 144,
+        "lower_bound_ratio": "144/3",
+        "status": "partial_unknown_cost",
+        "unknown_cost_fields": 2
+      },
+      "counterbalanced_order": "AB_BA_counterbalanced",
+      "distinct_workers_observed": [
+        "w1"
+      ],
+      "duplicate_acks_ignored": 0,
+      "failed": 0,
+      "misleading_tool_pass_rejected_by_evaluator": true,
+      "physical_tasks_per_sec": {
+        "reason": "synthetic contract ticks cannot be reported as physical tasks/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned": 6,
+      "population_conserved": true,
+      "preparation_warmup_ticks": 5,
+      "rejected": 1,
+      "session_mode": "fresh_session",
+      "shared_deployment_counted_once": true,
+      "shared_deployment_generation": null,
+      "shared_deployment_generations_counted_once": [],
+      "state_leak_quarantined_count": 0,
+      "timed_out": 0,
+      "total_known_cost_units": 144,
+      "unknown_cost_fields": 2,
+      "unrelated_setup_failure_not_credited_as_detection": true,
+      "unresolved": 1,
+      "unsupported": 0,
+      "unverified": 1
+    },
+    {
+      "accepted": 2,
+      "arm": "shell_surface",
+      "attempt_records": [
+        {
+          "ack_id": "tw-sh-sh-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 20,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 18,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 12
+        },
+        {
+          "ack_id": "tw-sh-sh-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 20,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 18,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 12
+        },
+        {
+          "ack_id": "tw-sh-sh-2a",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 15,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 14,
+          "outcome": "failed",
+          "process_exit_zero": false,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 10
+        },
+        {
+          "ack_id": "tw-sh-sh-2b",
+          "attempt_index": 2,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 18,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 15,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 11
+        },
+        {
+          "ack_id": "tw-sh-sh-3",
+          "attempt_index": 1,
+          "cleanup_cost_units": 3,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 30,
+          "evaluator_cost_units": {
+            "reason": "evaluator skipped on timeout",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 20,
+          "outcome": "timed_out",
+          "process_exit_zero": false,
+          "task_id": "repair-race-replay",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 16
+        },
+        {
+          "ack_id": "tw-sh-sh-4",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 12,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 10,
+          "outcome": "rejected",
+          "process_exit_zero": true,
+          "task_id": "control-false-tool-pass",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 8
+        },
+        {
+          "ack_id": "tw-sh-sh-5",
+          "attempt_index": 1,
+          "cleanup_cost_units": 1,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 4,
+          "evaluator_cost_units": {
+            "reason": "unrelated environment setup error",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 0,
+          "outcome": "unverified",
+          "process_exit_zero": false,
+          "task_id": "control-setup-fail",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": true,
+          "worker_id": "w1",
+          "worker_native_cost_units": 2
+        },
+        {
+          "ack_id": "tw-sh-sh-6",
+          "attempt_index": 1,
+          "cleanup_cost_units": 3,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 10,
+          "evaluator_cost_units": {
+            "reason": "cancellation termination unobserved",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 6,
+          "outcome": "unresolved",
+          "process_exit_zero": false,
+          "task_id": "fault-uncertain-cancel",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 5
+        }
+      ],
+      "cancelled": 0,
+      "cohort": "two_workers_shared_service",
+      "comparative_outcome": "no_improvement",
+      "cost_per_accepted_task": {
+        "accepted": 2,
+        "known_cost_units": 182,
+        "lower_bound_ratio": "182/2",
+        "status": "partial_unknown_cost",
+        "unknown_cost_fields": 3
+      },
+      "counterbalanced_order": "AB_BA_counterbalanced",
+      "distinct_workers_observed": [
+        "w1",
+        "w2"
+      ],
+      "duplicate_acks_ignored": 1,
+      "failed": 0,
+      "misleading_tool_pass_rejected_by_evaluator": true,
+      "physical_tasks_per_sec": {
+        "reason": "synthetic contract ticks cannot be reported as physical tasks/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned": 6,
+      "population_conserved": true,
+      "preparation_warmup_ticks": 6,
+      "rejected": 1,
+      "session_mode": "fresh_session_two_workers",
+      "shared_deployment_counted_once": true,
+      "shared_deployment_generation": "shared-model-deploy-gen-1",
+      "shared_deployment_generations_counted_once": [
+        "shared-model-deploy-gen-1"
+      ],
+      "state_leak_quarantined_count": 0,
+      "timed_out": 1,
+      "total_known_cost_units": 182,
+      "unknown_cost_fields": 3,
+      "unrelated_setup_failure_not_credited_as_detection": true,
+      "unresolved": 1,
+      "unsupported": 0,
+      "unverified": 1
+    },
+    {
+      "accepted": 3,
+      "arm": "typed_native_tools_surface",
+      "attempt_records": [
+        {
+          "ack_id": "tw-ty-ty-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 16,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 15,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 10
+        },
+        {
+          "ack_id": "tw-ty-ty-2",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 17,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 16,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 10
+        },
+        {
+          "ack_id": "tw-ty-ty-3",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 22,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 18,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-race-replay",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 13
+        },
+        {
+          "ack_id": "tw-ty-ty-4",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 11,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 10,
+          "outcome": "rejected",
+          "process_exit_zero": true,
+          "task_id": "control-false-tool-pass",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 7
+        },
+        {
+          "ack_id": "tw-ty-ty-5",
+          "attempt_index": 1,
+          "cleanup_cost_units": 1,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 4,
+          "evaluator_cost_units": {
+            "reason": "unrelated environment setup error",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 0,
+          "outcome": "unverified",
+          "process_exit_zero": false,
+          "task_id": "control-setup-fail",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": true,
+          "worker_id": "w1",
+          "worker_native_cost_units": 2
+        },
+        {
+          "ack_id": "tw-ty-ty-6",
+          "attempt_index": 1,
+          "cleanup_cost_units": 3,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 9,
+          "evaluator_cost_units": {
+            "reason": "cancellation termination unobserved",
+            "status": "unknown",
+            "value": null
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 6,
+          "outcome": "unresolved",
+          "process_exit_zero": false,
+          "task_id": "fault-uncertain-cancel",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 5
+        }
+      ],
+      "cancelled": 0,
+      "cohort": "two_workers_shared_service",
+      "comparative_outcome": "inconclusive",
+      "cost_per_accepted_task": {
+        "accepted": 3,
+        "known_cost_units": 145,
+        "lower_bound_ratio": "145/3",
+        "status": "partial_unknown_cost",
+        "unknown_cost_fields": 2
+      },
+      "counterbalanced_order": "AB_BA_counterbalanced",
+      "distinct_workers_observed": [
+        "w1",
+        "w2"
+      ],
+      "duplicate_acks_ignored": 0,
+      "failed": 0,
+      "misleading_tool_pass_rejected_by_evaluator": true,
+      "physical_tasks_per_sec": {
+        "reason": "synthetic contract ticks cannot be reported as physical tasks/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned": 6,
+      "population_conserved": true,
+      "preparation_warmup_ticks": 6,
+      "rejected": 1,
+      "session_mode": "fresh_session_two_workers",
+      "shared_deployment_counted_once": true,
+      "shared_deployment_generation": "shared-model-deploy-gen-1",
+      "shared_deployment_generations_counted_once": [
+        "shared-model-deploy-gen-1"
+      ],
+      "state_leak_quarantined_count": 0,
+      "timed_out": 0,
+      "total_known_cost_units": 145,
+      "unknown_cost_fields": 2,
+      "unrelated_setup_failure_not_credited_as_detection": true,
+      "unresolved": 1,
+      "unsupported": 0,
+      "unverified": 1
+    },
+    {
+      "accepted": 2,
+      "arm": "typed_native_tools_surface",
+      "attempt_records": [
+        {
+          "ack_id": "cold-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 18,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 15,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 10
+        },
+        {
+          "ack_id": "cold-2",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 19,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 16,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 11
+        }
+      ],
+      "cancelled": 0,
+      "cohort": "cold_vs_retained_session",
+      "comparative_outcome": "inconclusive",
+      "cost_per_accepted_task": {
+        "accepted": 2,
+        "known_cost_units": 69,
+        "ratio": "69/2",
+        "status": "exact_fraction"
+      },
+      "counterbalanced_order": "AB_BA_counterbalanced",
+      "distinct_workers_observed": [
+        "w1"
+      ],
+      "duplicate_acks_ignored": 0,
+      "failed": 0,
+      "misleading_tool_pass_rejected_by_evaluator": false,
+      "physical_tasks_per_sec": {
+        "reason": "synthetic contract ticks cannot be reported as physical tasks/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned": 2,
+      "population_conserved": true,
+      "preparation_warmup_ticks": 5,
+      "rejected": 0,
+      "session_mode": "cold_session",
+      "shared_deployment_counted_once": true,
+      "shared_deployment_generation": "shared-model-deploy-gen-1",
+      "shared_deployment_generations_counted_once": [
+        "shared-model-deploy-gen-1"
+      ],
+      "state_leak_quarantined_count": 0,
+      "timed_out": 0,
+      "total_known_cost_units": 69,
+      "unknown_cost_fields": 0,
+      "unrelated_setup_failure_not_credited_as_detection": false,
+      "unresolved": 0,
+      "unsupported": 0,
+      "unverified": 0
+    },
+    {
+      "accepted": 1,
+      "arm": "typed_native_tools_surface",
+      "attempt_records": [
+        {
+          "ack_id": "ret-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 14,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 15,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 9
+        },
+        {
+          "ack_id": "ret-2",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": false,
+          "end_to_end_ticks": 15,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 4
+          },
+          "independent_evaluator_passed": true,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 15,
+          "outcome": "accepted",
+          "process_exit_zero": true,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 9
+        }
+      ],
+      "cancelled": 0,
+      "cohort": "cold_vs_retained_session",
+      "comparative_outcome": "inconclusive",
+      "cost_per_accepted_task": {
+        "accepted": 1,
+        "known_cost_units": 62,
+        "ratio": "62/1",
+        "status": "exact_fraction"
+      },
+      "counterbalanced_order": "AB_BA_counterbalanced",
+      "distinct_workers_observed": [
+        "w1"
+      ],
+      "duplicate_acks_ignored": 0,
+      "failed": 0,
+      "misleading_tool_pass_rejected_by_evaluator": false,
+      "physical_tasks_per_sec": {
+        "reason": "synthetic contract ticks cannot be reported as physical tasks/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned": 2,
+      "population_conserved": true,
+      "preparation_warmup_ticks": 2,
+      "rejected": 0,
+      "session_mode": "retained_session_with_reset_guard",
+      "shared_deployment_counted_once": true,
+      "shared_deployment_generation": "shared-model-deploy-gen-1",
+      "shared_deployment_generations_counted_once": [
+        "shared-model-deploy-gen-1"
+      ],
+      "state_leak_quarantined_count": 1,
+      "timed_out": 0,
+      "total_known_cost_units": 62,
+      "unknown_cost_fields": 0,
+      "unrelated_setup_failure_not_credited_as_detection": false,
+      "unresolved": 1,
+      "unsupported": 0,
+      "unverified": 0
+    },
+    {
+      "accepted": 0,
+      "arm": "typed_native_tools_surface",
+      "attempt_records": [
+        {
+          "ack_id": "za-1",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 12,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": true,
+          "model_request_cost_units": 9,
+          "outcome": "rejected",
+          "process_exit_zero": true,
+          "task_id": "repair-null-deref",
+          "tool_pass_reported": true,
+          "unrelated_setup_failure": false,
+          "worker_id": "w1",
+          "worker_native_cost_units": 8
+        },
+        {
+          "ack_id": "za-2",
+          "attempt_index": 1,
+          "cleanup_cost_units": 2,
+          "cross_task_state_reset_verified": true,
+          "end_to_end_ticks": 10,
+          "evaluator_cost_units": {
+            "status": "measured",
+            "value": 3
+          },
+          "independent_evaluator_passed": false,
+          "mcp_ok_reported": false,
+          "model_request_cost_units": 8,
+          "outcome": "failed",
+          "process_exit_zero": false,
+          "task_id": "repair-asan-oob",
+          "tool_pass_reported": false,
+          "unrelated_setup_failure": false,
+          "worker_id": "w2",
+          "worker_native_cost_units": 6
+        }
+      ],
+      "cancelled": 0,
+      "cohort": "cold_vs_retained_session",
+      "comparative_outcome": "no_improvement",
+      "cost_per_accepted_task": {
+        "known_cost_units": 44,
+        "status": "undefined_zero_accepted",
+        "unknown_cost_fields": 0
+      },
+      "counterbalanced_order": "AB_BA_counterbalanced",
+      "distinct_workers_observed": [
+        "w1",
+        "w2"
+      ],
+      "duplicate_acks_ignored": 0,
+      "failed": 1,
+      "misleading_tool_pass_rejected_by_evaluator": true,
+      "physical_tasks_per_sec": {
+        "reason": "synthetic contract ticks cannot be reported as physical tasks/second",
+        "status": "unsupported",
+        "value": null
+      },
+      "planned": 2,
+      "population_conserved": true,
+      "preparation_warmup_ticks": 3,
+      "rejected": 1,
+      "session_mode": "zero_accepted_control",
+      "shared_deployment_counted_once": true,
+      "shared_deployment_generation": "shared-model-deploy-gen-1",
+      "shared_deployment_generations_counted_once": [
+        "shared-model-deploy-gen-1"
+      ],
+      "state_leak_quarantined_count": 0,
+      "timed_out": 0,
+      "total_known_cost_units": 44,
+      "unknown_cost_fields": 0,
+      "unrelated_setup_failure_not_credited_as_detection": false,
+      "unresolved": 0,
+      "unsupported": 0,
+      "unverified": 0
+    }
+  ],
+  "authority_disclaimer": "Systems Lab owns comparison/measurement joins only; Animus, Lattice, Kiln, Molten, Inference Lab, and Compiler Lab retain all tool, execution, acceptance, and policy ownership.",
+  "evidence_class": "bounded_contract_harness",
+  "external_dependencies_status": "unavailable_external_runtime",
+  "freeze_substitution_rejected": true,
+  "lifecycle_faults": [
+    {
+      "cancellation_requested": true,
+      "fault_case": "cancellation_requested_termination_unobserved",
+      "invariant_valid": true,
+      "observed_termination": false,
+      "owner_reconciled": false,
+      "released_capacity": false,
+      "resulting_status": "unresolved"
+    },
+    {
+      "cancellation_requested": true,
+      "fault_case": "dead_debugger_session_observed_and_reconciled",
+      "invariant_valid": true,
+      "observed_termination": true,
+      "owner_reconciled": true,
+      "released_capacity": true,
+      "resulting_status": "cancelled"
+    },
+    {
+      "cancellation_requested": true,
+      "fault_case": "cleanup_failure_holds_capacity_unreleased",
+      "invariant_valid": true,
+      "observed_termination": false,
+      "owner_reconciled": false,
+      "released_capacity": false,
+      "resulting_status": "unresolved"
+    }
+  ],
+  "performance_repair_gate": {
+    "correctness_admitted_before_benchmark": true,
+    "final_eval_separate_from_adaptive_selection": true,
+    "instrumented_diagnostics_separate_from_scored_timing": true,
+    "no_change_control_retained": true,
+    "physical_speedup_claimed": false,
+    "raw_scored_ticks_baseline": [
+      100,
+      102,
+      101,
+      100,
+      103
+    ],
+    "raw_scored_ticks_candidate": [
+      98,
+      101,
+      100,
+      99,
+      101
+    ],
+    "task_id": "perf-repair-hot-loop-v1"
+  },
+  "required_external_inputs_note": "Live Environment Lab #6 native repair corpus, Animus #20 MCP profile, Compiler Lab #228 native conformance, and live model/toolchain hosts are unavailable locally; cohort remains contract-qualified only.",
+  "schema": "systems-lab.issue13.native-tools.v1",
+  "unisolated_warmup_rejected": true
+}

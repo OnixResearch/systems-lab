@@ -8,18 +8,25 @@ use std::io::Write as IoWrite;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use systems_lab::artifact_readiness::run_artifact_readiness_suite;
 use systems_lab::composition::run_composition_pilot;
+use systems_lab::distributed_serving::run_distributed_serving_suite;
+use systems_lab::durable_benchmark::run_durable_benchmark_suite;
 use systems_lab::evidence::{run_manifest_validation_suite, scan_for_forbidden_content};
 use systems_lab::fairness::run_fairness_suite;
 use systems_lab::json::JsonValue;
+use systems_lab::lifecycle_accounting::run_lifecycle_accounting_suite;
+use systems_lab::native_tools::run_native_tools_suite;
+use systems_lab::protected_eval::run_protected_eval_suite;
 use systems_lab::recovery::run_recovery_suite;
 use systems_lab::serving_fixture::run_serving_fixture_suite;
 use systems_lab::sha256::sha256_hex;
 use systems_lab::storage::run_storage_suite;
+use systems_lab::task_allocation::run_task_allocation_suite;
 use systems_lab::throughput::run_throughput_suite;
 use systems_lab::{compare, fixture, ArmResult, Population, Scenario};
 
-const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
+const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1 and Batch 2 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
 
 enum Command {
     Help,
@@ -32,6 +39,14 @@ enum Command {
     Storage(PathBuf),
     ManifestCheck(PathBuf),
     Batch1Suite(PathBuf),
+    DistributedServing(PathBuf),
+    ProtectedEval(PathBuf),
+    LifecycleAccounting(PathBuf),
+    DurableBenchmark(PathBuf),
+    ArtifactReadiness(PathBuf),
+    NativeTools(PathBuf),
+    TaskAllocation(PathBuf),
+    Batch2Suite(PathBuf),
 }
 
 fn parse(args: &[String]) -> Result<Command, String> {
@@ -51,11 +66,19 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 "storage" => Ok(Command::Storage(out)),
                 "manifest-check" => Ok(Command::ManifestCheck(out)),
                 "batch1-suite" => Ok(Command::Batch1Suite(out)),
+                "distributed-serving" => Ok(Command::DistributedServing(out)),
+                "protected-eval" => Ok(Command::ProtectedEval(out)),
+                "lifecycle-accounting" => Ok(Command::LifecycleAccounting(out)),
+                "durable-benchmark" => Ok(Command::DurableBenchmark(out)),
+                "artifact-readiness" => Ok(Command::ArtifactReadiness(out)),
+                "native-tools" => Ok(Command::NativeTools(out)),
+                "task-allocation" => Ok(Command::TaskAllocation(out)),
+                "batch2-suite" => Ok(Command::Batch2Suite(out)),
                 _ => Err(format!("unknown command `{command}`")),
             }
         }
         _ => Err(
-            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite)"
+            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite)"
                 .into(),
         ),
     }
@@ -111,6 +134,49 @@ fn main() -> ExitCode {
             })
         }
         Command::Batch1Suite(path) => publish_batch1_suite(&path),
+        Command::DistributedServing(path) => {
+            publish_single_experiment(&path, "issue8-distributed-serving", || {
+                let r = run_distributed_serving_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::ProtectedEval(path) => {
+            publish_single_experiment(&path, "issue9-protected-eval", || {
+                let r = run_protected_eval_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::LifecycleAccounting(path) => {
+            publish_single_experiment(&path, "issue10-lifecycle-accounting", || {
+                let r = run_lifecycle_accounting_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::DurableBenchmark(path) => {
+            publish_single_experiment(&path, "issue11-durable-benchmark", || {
+                let r = run_durable_benchmark_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::ArtifactReadiness(path) => {
+            publish_single_experiment(&path, "issue12-artifact-readiness", || {
+                let r = run_artifact_readiness_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::NativeTools(path) => {
+            publish_single_experiment(&path, "issue13-native-tools", || {
+                let r = run_native_tools_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::TaskAllocation(path) => {
+            publish_single_experiment(&path, "issue14-task-allocation", || {
+                let r = run_task_allocation_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::Batch2Suite(path) => publish_batch2_suite(&path),
     };
     match result {
         Ok(summary) => {
@@ -287,6 +353,136 @@ fn publish_batch1_suite(path: &Path) -> Result<String, String> {
     let manifest_json = JsonValue::object([
         ("schema", JsonValue::str("systems-lab.batch1-evidence.v1")),
         ("experiment_id", JsonValue::str("batch1-issues-1-through-7")),
+        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
+        (
+            "evidence_class",
+            JsonValue::str("bounded_contract_harness"),
+        ),
+        (
+            "external_physical_runtime",
+            JsonValue::str("unavailable_external_runtime"),
+        ),
+        (
+            "replay_qualification",
+            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
+        ),
+        (
+            "statistical_replication",
+            JsonValue::str("none_deterministic_fixture"),
+        ),
+        (
+            "authority_disclaimer",
+            JsonValue::str(
+                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+            ),
+        ),
+        ("artifact_sha256", JsonValue::Object(digests)),
+        (
+            "complete_marker_sha256",
+            JsonValue::str(sha256_hex(b"")),
+        ),
+    ])
+    .to_pretty_string();
+    scan_for_forbidden_content("manifest.json", &manifest_json)?;
+
+    fs::create_dir(path).map_err(|error| {
+        format!(
+            "cannot create new output directory {}: {error}",
+            path.display()
+        )
+    })?;
+    for (name, content) in &artifacts {
+        write_new_file(&path.join(name), content.as_bytes(), path)?;
+    }
+    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
+    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
+    write_new_file(&path.join("COMPLETE"), b"", path)?;
+    Ok(summary_md)
+}
+
+fn publish_batch2_suite(path: &Path) -> Result<String, String> {
+    let r8 = run_distributed_serving_suite()?;
+    let r9 = run_protected_eval_suite()?;
+    let r10 = run_lifecycle_accounting_suite()?;
+    let r11 = run_durable_benchmark_suite()?;
+    let r12 = run_artifact_readiness_suite()?;
+    let r13 = run_native_tools_suite()?;
+    let r14 = run_task_allocation_suite()?;
+
+    let artifacts: Vec<(&str, String)> = vec![
+        (
+            "issue8-distributed-serving.json",
+            r8.to_json().to_pretty_string(),
+        ),
+        ("issue8-distributed-serving.md", r8.to_markdown()),
+        (
+            "issue9-protected-eval.json",
+            r9.to_json().to_pretty_string(),
+        ),
+        ("issue9-protected-eval.md", r9.to_markdown()),
+        (
+            "issue10-lifecycle-accounting.json",
+            r10.to_json().to_pretty_string(),
+        ),
+        ("issue10-lifecycle-accounting.md", r10.to_markdown()),
+        (
+            "issue11-durable-benchmark.json",
+            r11.to_json().to_pretty_string(),
+        ),
+        ("issue11-durable-benchmark.md", r11.to_markdown()),
+        (
+            "issue12-artifact-readiness.json",
+            r12.to_json().to_pretty_string(),
+        ),
+        ("issue12-artifact-readiness.md", r12.to_markdown()),
+        (
+            "issue13-native-tools.json",
+            r13.to_json().to_pretty_string(),
+        ),
+        ("issue13-native-tools.md", r13.to_markdown()),
+        (
+            "issue14-task-allocation.json",
+            r14.to_json().to_pretty_string(),
+        ),
+        ("issue14-task-allocation.md", r14.to_markdown()),
+    ];
+
+    let summary_md = String::from(
+        "# Systems Lab Batch 2 (`#8`–`#14`) Bounded Contract Evidence\n\n\
+         All artifacts in this directory were generated deterministically in pure dependency-free Rust (`unsafe_code = \"forbid\"`).\n\n\
+         - **Local execution class**: `bounded_contract_harness` / `synthetic_ticks` / `replayed_observations`\n\
+         - **External live runtimes**: `unavailable_external_runtime` (DGX Spark/Strix hosts, RoCE/NCCL fabric, OS/container/VM hypervisors, live Molten/Golem daemons, live Nix/hosted cache tiers, live MCP/shell native toolchains, live Campaign/Mneme/Kiln daemons, and instrumented human-review studies are not attached in this workspace and stay strictly separate from contract evidence)\n\
+         - **Wall-clock throughput**: `unsupported` (logical ticks never convert to `tok/s`, `tasks/second`, `ops/second`, or saved human minutes)\n\
+         - **Authority**: A valid evidence bundle grants no execution, reservation, deletion, promotion, or release authority.\n\n\
+         ## Retained artifacts\n\n\
+         | Issue | JSON artifact | Markdown summary | Scope |\n\
+         | --- | --- | --- | --- |\n\
+         | `#8` | `issue8-distributed-serving.json` | `issue8-distributed-serving.md` | Replicated vs ggml RPC TCP/RDMA-fallback vs TP2, isolated trusted network, Qwen3.8-27B vs 2.4T-A95B byte-unit no-go feasibility, Spark TP2 Edge-LLM vs TP3 Hyperflare preflight, two-Spark topology vs 4-bit attention quantization isolation |\n\
+         | `#9` | `issue9-protected-eval.json` | `issue9-protected-eval.md` | Vulnerable reference harness vs owner-enforced separated evaluation boundary, SHA-256 freeze, descendant quiescence/quarantine, observer hash-chained journal, 11-case adversarial matrix, fresh-scorer re-evaluation |\n\
+         | `#10` | `issue10-lifecycle-accounting.json` | `issue10-lifecycle-accounting.md` | Exclusive priority interval partition (`sum(exclusive) == elapsed`), edge-case traces (duplicates, out-of-order, missing endpoints, clock discontinuity, shared deploy), Inference #11 + Fabric #5 join, RSI #88 low-precision learning-cycle profile, Eunomia default-off semantic folded-stack export |\n\
+         | `#11` | `issue11-durable-benchmark.json` | `issue11-durable-benchmark.md` | Single-host process-restart Molten–Golem durability contract, mid-ack & uncertain-outcome interruption, duplicate op-ID idempotency, volatile & queue-ack negative controls, structural cross-runtime ranking guard |\n\
+         | `#12` | `issue12-artifact-readiness.json` | `issue12-artifact-readiness.md` | 9-phase readiness decomposition (`Unknown` missing phases), `#10` exclusive conservation, elapsed vs CPU separation, small-bytes/many-files + cold/warm + injected-delay controls, integer quantiles/ECDF, honest `no-go` optimization gate |\n\
+         | `#13` | `issue13-native-tools.json` | `issue13-native-tools.md` | Shell vs qualified typed native tools over frozen binaries/evaluator, substitution/warmup rejection, 3 separate cohorts, cancellation vs termination vs capacity release reconciliation, false-success controls, performance-repair gate |\n\
+         | `#14` | `issue14-task-allocation.json` | `issue14-task-allocation.md` | `fifo_with_aging`, `priority_deadline_dep_with_aging`, `estimated_marginal_value_v1` (`wait_stop`) under non-fungible budgets charging allocator overhead, blinding, feedback & equal-cost controls, separated human-review & retrospective metrics, decision-log recomputation, promotion-gate failures |\n",
+    );
+
+    let mut digests = BTreeMap::new();
+    for (name, content) in &artifacts {
+        scan_for_forbidden_content(name, content)?;
+        digests.insert(
+            (*name).to_string(),
+            JsonValue::str(sha256_hex(content.as_bytes())),
+        );
+    }
+    scan_for_forbidden_content("summary.md", &summary_md)?;
+    digests.insert(
+        "summary.md".to_string(),
+        JsonValue::str(sha256_hex(summary_md.as_bytes())),
+    );
+
+    let manifest_json = JsonValue::object([
+        ("schema", JsonValue::str("systems-lab.batch2-evidence.v1")),
+        ("experiment_id", JsonValue::str("batch2-issues-8-through-14")),
         ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
         (
             "evidence_class",

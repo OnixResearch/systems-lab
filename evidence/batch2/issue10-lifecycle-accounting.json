@@ -1,0 +1,1585 @@
+{
+  "authority_disclaimer": "Lifecycle accounting classifies observations only; Kiln, Lattice, Molten, Inference Lab, Fabric Lab, and RSI Lab retain all execution, lifecycle, and promotion authority.",
+  "edge_case_traces": [
+    {
+      "clock_basis": "logical_ticks",
+      "clock_discontinuity_detected": false,
+      "clock_tolerance_ticks": 0,
+      "complete_accounting_claim_allowed": true,
+      "conservation_verified": true,
+      "declared_elapsed_ticks": 20,
+      "duplicate_observations_deduplicated": 1,
+      "entity_id": "worker-1",
+      "entity_kind": "worker",
+      "evidence_class": "bounded_contract_harness",
+      "exclusive_durations_ticks": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 10,
+        "idle_other": 0,
+        "preparation": 10,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 0
+      },
+      "exclusive_sum_ticks": 20,
+      "missing_endpoint_observations": 0,
+      "out_of_order_observations_sorted": 1,
+      "overlapping_event_counts": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 1,
+        "idle_other": 0,
+        "preparation": 2,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 0
+      },
+      "overlapping_raw_span_totals_ticks": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 10,
+        "idle_other": 0,
+        "preparation": 20,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 0
+      },
+      "priority_policy_version": "exclusive-priority-policy.v1",
+      "raw_observation_count": 3,
+      "raw_observations": [
+        {
+          "activity_label": "prep_shared_deploy",
+          "category": "preparation",
+          "deployment_generation": "deploy-shared-9",
+          "end_tick": 10,
+          "entity_id": "worker-1",
+          "observation_id": "e1",
+          "outcome_label": "ok",
+          "retry_or_cancelled": false,
+          "shared_deployment_work": true,
+          "source_owner": "inference-lab",
+          "start_tick": 0
+        },
+        {
+          "activity_label": "prep_shared_deploy_mirror",
+          "category": "preparation",
+          "deployment_generation": "deploy-shared-9",
+          "end_tick": 10,
+          "entity_id": "worker-1",
+          "observation_id": "e3",
+          "outcome_label": "ok",
+          "retry_or_cancelled": false,
+          "shared_deployment_work": true,
+          "source_owner": "inference-lab",
+          "start_tick": 0
+        },
+        {
+          "activity_label": "exec_work",
+          "category": "execution",
+          "deployment_generation": "deploy-shared-9",
+          "end_tick": 20,
+          "entity_id": "worker-1",
+          "observation_id": "e2",
+          "outcome_label": "ok",
+          "retry_or_cancelled": false,
+          "shared_deployment_work": false,
+          "source_owner": "kiln",
+          "start_tick": 10
+        }
+      ],
+      "resource_time_integral_units": 20,
+      "shared_deployment_generations_counted_once": [
+        "deploy-shared-9"
+      ],
+      "trace_id": "edge-duplicate-out-of-order-shared-v1",
+      "window_end_tick": 20,
+      "window_start_tick": 0
+    },
+    {
+      "clock_basis": "logical_ticks",
+      "clock_discontinuity_detected": false,
+      "clock_tolerance_ticks": 0,
+      "complete_accounting_claim_allowed": false,
+      "conservation_verified": true,
+      "declared_elapsed_ticks": 15,
+      "duplicate_observations_deduplicated": 0,
+      "entity_id": "task-interrupted",
+      "entity_kind": "task_attempt",
+      "evidence_class": "bounded_contract_harness",
+      "exclusive_durations_ticks": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 8,
+        "idle_other": 0,
+        "preparation": 0,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 7
+      },
+      "exclusive_sum_ticks": 15,
+      "missing_endpoint_observations": 1,
+      "out_of_order_observations_sorted": 0,
+      "overlapping_event_counts": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 1,
+        "idle_other": 0,
+        "preparation": 0,
+        "queue_wait": 0,
+        "recovery": 1,
+        "unknown_coverage": 0
+      },
+      "overlapping_raw_span_totals_ticks": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 8,
+        "idle_other": 0,
+        "preparation": 0,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 0
+      },
+      "priority_policy_version": "exclusive-priority-policy.v1",
+      "raw_observation_count": 2,
+      "raw_observations": [
+        {
+          "activity_label": "exec_before_drop",
+          "category": "execution",
+          "deployment_generation": "deploy-gen-2",
+          "end_tick": 8,
+          "entity_id": "task-interrupted",
+          "observation_id": "m1",
+          "outcome_label": "interrupted",
+          "retry_or_cancelled": false,
+          "shared_deployment_work": false,
+          "source_owner": "kiln",
+          "start_tick": 0
+        },
+        {
+          "activity_label": "recover_missing_end",
+          "category": "recovery",
+          "deployment_generation": "deploy-gen-2",
+          "end_tick": null,
+          "entity_id": "task-interrupted",
+          "observation_id": "m2",
+          "outcome_label": "unresolved",
+          "retry_or_cancelled": true,
+          "shared_deployment_work": false,
+          "source_owner": "kiln",
+          "start_tick": 8
+        }
+      ],
+      "resource_time_integral_units": 8,
+      "shared_deployment_generations_counted_once": [],
+      "trace_id": "edge-missing-endpoint-unknown-coverage-v1",
+      "window_end_tick": 15,
+      "window_start_tick": 0
+    },
+    {
+      "clock_basis": "logical_ticks",
+      "clock_discontinuity_detected": true,
+      "clock_tolerance_ticks": 0,
+      "complete_accounting_claim_allowed": false,
+      "conservation_verified": true,
+      "declared_elapsed_ticks": 15,
+      "duplicate_observations_deduplicated": 0,
+      "entity_id": "task-clock-jump",
+      "entity_kind": "task_attempt",
+      "evidence_class": "bounded_contract_harness",
+      "exclusive_durations_ticks": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 5,
+        "idle_other": 5,
+        "preparation": 0,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 5
+      },
+      "exclusive_sum_ticks": 15,
+      "missing_endpoint_observations": 0,
+      "out_of_order_observations_sorted": 0,
+      "overlapping_event_counts": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 2,
+        "idle_other": 0,
+        "preparation": 0,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 0
+      },
+      "overlapping_raw_span_totals_ticks": {
+        "checking": 0,
+        "cleanup": 0,
+        "execution": 5,
+        "idle_other": 0,
+        "preparation": 0,
+        "queue_wait": 0,
+        "recovery": 0,
+        "unknown_coverage": 0
+      },
+      "priority_policy_version": "exclusive-priority-policy.v1",
+      "raw_observation_count": 2,
+      "raw_observations": [
+        {
+          "activity_label": "exec_pre_jump",
+          "category": "execution",
+          "deployment_generation": "deploy-gen-3",
+          "end_tick": 5,
+          "entity_id": "task-clock-jump",
+          "observation_id": "c1",
+          "outcome_label": "ok",
+          "retry_or_cancelled": false,
+          "shared_deployment_work": false,
+          "source_owner": "kiln",
+          "start_tick": 0
+        },
+        {
+          "activity_label": "exec_backward_clock",
+          "category": "execution",
+          "deployment_generation": "deploy-gen-3",
+          "end_tick": 7,
+          "entity_id": "task-clock-jump",
+          "observation_id": "c2",
+          "outcome_label": "discontinuous",
+          "retry_or_cancelled": false,
+          "shared_deployment_work": false,
+          "source_owner": "kiln",
+          "start_tick": 12
+        }
+      ],
+      "resource_time_integral_units": 5,
+      "shared_deployment_generations_counted_once": [],
+      "trace_id": "edge-clock-discontinuity-v1",
+      "window_end_tick": 15,
+      "window_start_tick": 0
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "external_live_runtime": "unavailable_external_runtime",
+  "learning_cycle_cohorts": [
+    {
+      "changed_factor": "baseline_precision_bf16",
+      "cohort_id": "rsi88-bf16-baseline",
+      "comparative_outcome": "no_improvement",
+      "data_task_checker_id": "rsi88-frozen-checker-v1",
+      "finite_budget_ticks": 48,
+      "hardware_topology": "single-host-contract-fixture",
+      "optimizer_config": "adamw-lr1e-4-fixed",
+      "physical_time_to_quality_seconds": {
+        "reason": "synthetic contract ticks cannot establish physical time-to-quality",
+        "status": "unsupported",
+        "value": null
+      },
+      "population_conserved": true,
+      "seeds": [
+        {
+          "candidate_generation": "gen-bf16-101",
+          "complete_task_quality_bps": {
+            "status": "derived",
+            "value": 8450
+          },
+          "cycles_completed": 10,
+          "exclusive_partition": {
+            "clock_basis": "logical_ticks",
+            "clock_discontinuity_detected": false,
+            "clock_tolerance_ticks": 0,
+            "complete_accounting_claim_allowed": true,
+            "conservation_verified": true,
+            "declared_elapsed_ticks": 48,
+            "duplicate_observations_deduplicated": 0,
+            "entity_id": "seed-101",
+            "entity_kind": "task_attempt",
+            "evidence_class": "bounded_contract_harness",
+            "exclusive_durations_ticks": {
+              "checking": 4,
+              "cleanup": 4,
+              "execution": 34,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "exclusive_sum_ticks": 48,
+            "missing_endpoint_observations": 0,
+            "out_of_order_observations_sorted": 0,
+            "overlapping_event_counts": {
+              "checking": 1,
+              "cleanup": 1,
+              "execution": 1,
+              "idle_other": 0,
+              "preparation": 1,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "overlapping_raw_span_totals_ticks": {
+              "checking": 4,
+              "cleanup": 4,
+              "execution": 34,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "priority_policy_version": "exclusive-priority-policy.v1",
+            "raw_observation_count": 4,
+            "raw_observations": [
+              {
+                "activity_label": "prep_compile_and_load",
+                "category": "preparation",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 6,
+                "entity_id": "seed-101",
+                "observation_id": "prep",
+                "outcome_label": "ok",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": true,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 0
+              },
+              {
+                "activity_label": "exec_rollout_fwd_bwd_opt_ckpt",
+                "category": "execution",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 40,
+                "entity_id": "seed-101",
+                "observation_id": "rollout-train",
+                "outcome_label": "reached_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 6
+              },
+              {
+                "activity_label": "verify_frozen_quality_retention",
+                "category": "checking",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 44,
+                "entity_id": "seed-101",
+                "observation_id": "eval",
+                "outcome_label": "reached_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 40
+              },
+              {
+                "activity_label": "cleanup_checkpoint_scratch",
+                "category": "cleanup",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 48,
+                "entity_id": "seed-101",
+                "observation_id": "cleanup",
+                "outcome_label": "cleaned",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 44
+              }
+            ],
+            "resource_time_integral_units": 48,
+            "shared_deployment_generations_counted_once": [
+              "train-gen-1"
+            ],
+            "trace_id": "rsi88-bf16-baseline-seed-101",
+            "window_end_tick": 48,
+            "window_start_tick": 0
+          },
+          "final_loss_milli": {
+            "status": "derived",
+            "value": 412
+          },
+          "frozen_quality_target_bps": 8200,
+          "frozen_retention_target_bps": 9000,
+          "low_reward_valid_rollouts_admitted": 34,
+          "numerical_validity_ok": true,
+          "observed_backend_kernel": "contract-ref-bf16",
+          "parent_generation": "gen-parent-0",
+          "precision_recipe": "bf16-baseline",
+          "promotion_eligible": true,
+          "protocol_valid_rollouts": 120,
+          "retention_score_bps": {
+            "status": "derived",
+            "value": 9200
+          },
+          "seed_id": "seed-101",
+          "target_status": "reached_target"
+        },
+        {
+          "candidate_generation": "gen-bf16-102",
+          "complete_task_quality_bps": {
+            "status": "derived",
+            "value": 7900
+          },
+          "cycles_completed": 10,
+          "exclusive_partition": {
+            "clock_basis": "logical_ticks",
+            "clock_discontinuity_detected": false,
+            "clock_tolerance_ticks": 0,
+            "complete_accounting_claim_allowed": true,
+            "conservation_verified": true,
+            "declared_elapsed_ticks": 48,
+            "duplicate_observations_deduplicated": 0,
+            "entity_id": "seed-102",
+            "entity_kind": "task_attempt",
+            "evidence_class": "bounded_contract_harness",
+            "exclusive_durations_ticks": {
+              "checking": 4,
+              "cleanup": 2,
+              "execution": 36,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "exclusive_sum_ticks": 48,
+            "missing_endpoint_observations": 0,
+            "out_of_order_observations_sorted": 0,
+            "overlapping_event_counts": {
+              "checking": 1,
+              "cleanup": 1,
+              "execution": 1,
+              "idle_other": 0,
+              "preparation": 1,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "overlapping_raw_span_totals_ticks": {
+              "checking": 4,
+              "cleanup": 2,
+              "execution": 36,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "priority_policy_version": "exclusive-priority-policy.v1",
+            "raw_observation_count": 4,
+            "raw_observations": [
+              {
+                "activity_label": "prep_compile_and_load",
+                "category": "preparation",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 6,
+                "entity_id": "seed-102",
+                "observation_id": "prep",
+                "outcome_label": "ok",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": true,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 0
+              },
+              {
+                "activity_label": "exec_rollout_fwd_bwd_opt_ckpt",
+                "category": "execution",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 42,
+                "entity_id": "seed-102",
+                "observation_id": "rollout-train",
+                "outcome_label": "budget_exhausted_censored",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 6
+              },
+              {
+                "activity_label": "verify_frozen_quality_retention",
+                "category": "checking",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 46,
+                "entity_id": "seed-102",
+                "observation_id": "eval",
+                "outcome_label": "budget_exhausted_censored",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 42
+              },
+              {
+                "activity_label": "cleanup_checkpoint_scratch",
+                "category": "cleanup",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 48,
+                "entity_id": "seed-102",
+                "observation_id": "cleanup",
+                "outcome_label": "cleaned",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 46
+              }
+            ],
+            "resource_time_integral_units": 48,
+            "shared_deployment_generations_counted_once": [
+              "train-gen-1"
+            ],
+            "trace_id": "rsi88-bf16-baseline-seed-102",
+            "window_end_tick": 48,
+            "window_start_tick": 0
+          },
+          "final_loss_milli": {
+            "status": "derived",
+            "value": 510
+          },
+          "frozen_quality_target_bps": 8200,
+          "frozen_retention_target_bps": 9000,
+          "low_reward_valid_rollouts_admitted": 34,
+          "numerical_validity_ok": true,
+          "observed_backend_kernel": "contract-ref-bf16",
+          "parent_generation": "gen-parent-0",
+          "precision_recipe": "bf16-baseline",
+          "promotion_eligible": false,
+          "protocol_valid_rollouts": 120,
+          "retention_score_bps": {
+            "status": "derived",
+            "value": 9150
+          },
+          "seed_id": "seed-102",
+          "target_status": "budget_exhausted_censored"
+        },
+        {
+          "candidate_generation": "gen-bf16-103",
+          "complete_task_quality_bps": {
+            "status": "derived",
+            "value": 8350
+          },
+          "cycles_completed": 10,
+          "exclusive_partition": {
+            "clock_basis": "logical_ticks",
+            "clock_discontinuity_detected": false,
+            "clock_tolerance_ticks": 0,
+            "complete_accounting_claim_allowed": true,
+            "conservation_verified": true,
+            "declared_elapsed_ticks": 48,
+            "duplicate_observations_deduplicated": 0,
+            "entity_id": "seed-103",
+            "entity_kind": "task_attempt",
+            "evidence_class": "bounded_contract_harness",
+            "exclusive_durations_ticks": {
+              "checking": 4,
+              "cleanup": 4,
+              "execution": 34,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "exclusive_sum_ticks": 48,
+            "missing_endpoint_observations": 0,
+            "out_of_order_observations_sorted": 0,
+            "overlapping_event_counts": {
+              "checking": 1,
+              "cleanup": 1,
+              "execution": 1,
+              "idle_other": 0,
+              "preparation": 1,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "overlapping_raw_span_totals_ticks": {
+              "checking": 4,
+              "cleanup": 4,
+              "execution": 34,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "priority_policy_version": "exclusive-priority-policy.v1",
+            "raw_observation_count": 4,
+            "raw_observations": [
+              {
+                "activity_label": "prep_compile_and_load",
+                "category": "preparation",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 6,
+                "entity_id": "seed-103",
+                "observation_id": "prep",
+                "outcome_label": "ok",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": true,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 0
+              },
+              {
+                "activity_label": "exec_rollout_fwd_bwd_opt_ckpt",
+                "category": "execution",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 40,
+                "entity_id": "seed-103",
+                "observation_id": "rollout-train",
+                "outcome_label": "reached_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 6
+              },
+              {
+                "activity_label": "verify_frozen_quality_retention",
+                "category": "checking",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 44,
+                "entity_id": "seed-103",
+                "observation_id": "eval",
+                "outcome_label": "reached_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 40
+              },
+              {
+                "activity_label": "cleanup_checkpoint_scratch",
+                "category": "cleanup",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 48,
+                "entity_id": "seed-103",
+                "observation_id": "cleanup",
+                "outcome_label": "cleaned",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 44
+              }
+            ],
+            "resource_time_integral_units": 48,
+            "shared_deployment_generations_counted_once": [
+              "train-gen-1"
+            ],
+            "trace_id": "rsi88-bf16-baseline-seed-103",
+            "window_end_tick": 48,
+            "window_start_tick": 0
+          },
+          "final_loss_milli": {
+            "status": "derived",
+            "value": 420
+          },
+          "frozen_quality_target_bps": 8200,
+          "frozen_retention_target_bps": 9000,
+          "low_reward_valid_rollouts_admitted": 34,
+          "numerical_validity_ok": true,
+          "observed_backend_kernel": "contract-ref-bf16",
+          "parent_generation": "gen-parent-0",
+          "precision_recipe": "bf16-baseline",
+          "promotion_eligible": true,
+          "protocol_valid_rollouts": 120,
+          "retention_score_bps": {
+            "status": "derived",
+            "value": 9120
+          },
+          "seed_id": "seed-103",
+          "target_status": "reached_target"
+        }
+      ],
+      "seeds_censored": 1,
+      "seeds_failed_to_target": 0,
+      "seeds_failed_update_or_restore": 0,
+      "seeds_planned": 3,
+      "seeds_reached_target": 2,
+      "trainable_params_label": "lora-rank-16-frozen"
+    },
+    {
+      "changed_factor": "precision_recipe_fp4_only",
+      "cohort_id": "rsi88-fp4-mixed-precision",
+      "comparative_outcome": "inconclusive",
+      "data_task_checker_id": "rsi88-frozen-checker-v1",
+      "finite_budget_ticks": 48,
+      "hardware_topology": "single-host-contract-fixture",
+      "optimizer_config": "adamw-lr1e-4-fixed",
+      "physical_time_to_quality_seconds": {
+        "reason": "synthetic contract ticks cannot establish physical time-to-quality",
+        "status": "unsupported",
+        "value": null
+      },
+      "population_conserved": true,
+      "seeds": [
+        {
+          "candidate_generation": "gen-fp4-101",
+          "complete_task_quality_bps": {
+            "status": "derived",
+            "value": 8300
+          },
+          "cycles_completed": 10,
+          "exclusive_partition": {
+            "clock_basis": "logical_ticks",
+            "clock_discontinuity_detected": false,
+            "clock_tolerance_ticks": 0,
+            "complete_accounting_claim_allowed": true,
+            "conservation_verified": true,
+            "declared_elapsed_ticks": 48,
+            "duplicate_observations_deduplicated": 0,
+            "entity_id": "seed-101",
+            "entity_kind": "task_attempt",
+            "evidence_class": "bounded_contract_harness",
+            "exclusive_durations_ticks": {
+              "checking": 4,
+              "cleanup": 14,
+              "execution": 24,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "exclusive_sum_ticks": 48,
+            "missing_endpoint_observations": 0,
+            "out_of_order_observations_sorted": 0,
+            "overlapping_event_counts": {
+              "checking": 1,
+              "cleanup": 1,
+              "execution": 1,
+              "idle_other": 0,
+              "preparation": 1,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "overlapping_raw_span_totals_ticks": {
+              "checking": 4,
+              "cleanup": 14,
+              "execution": 24,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "priority_policy_version": "exclusive-priority-policy.v1",
+            "raw_observation_count": 4,
+            "raw_observations": [
+              {
+                "activity_label": "prep_compile_and_load",
+                "category": "preparation",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 6,
+                "entity_id": "seed-101",
+                "observation_id": "prep",
+                "outcome_label": "ok",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": true,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 0
+              },
+              {
+                "activity_label": "exec_rollout_fwd_bwd_opt_ckpt",
+                "category": "execution",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 30,
+                "entity_id": "seed-101",
+                "observation_id": "rollout-train",
+                "outcome_label": "reached_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 6
+              },
+              {
+                "activity_label": "verify_frozen_quality_retention",
+                "category": "checking",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 34,
+                "entity_id": "seed-101",
+                "observation_id": "eval",
+                "outcome_label": "reached_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 30
+              },
+              {
+                "activity_label": "cleanup_checkpoint_scratch",
+                "category": "cleanup",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 48,
+                "entity_id": "seed-101",
+                "observation_id": "cleanup",
+                "outcome_label": "cleaned",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 34
+              }
+            ],
+            "resource_time_integral_units": 48,
+            "shared_deployment_generations_counted_once": [
+              "train-gen-1"
+            ],
+            "trace_id": "rsi88-fp4-mixed-precision-seed-101",
+            "window_end_tick": 48,
+            "window_start_tick": 0
+          },
+          "final_loss_milli": {
+            "status": "derived",
+            "value": 425
+          },
+          "frozen_quality_target_bps": 8200,
+          "frozen_retention_target_bps": 9000,
+          "low_reward_valid_rollouts_admitted": 34,
+          "numerical_validity_ok": true,
+          "observed_backend_kernel": "contract-ref-fp4",
+          "parent_generation": "gen-parent-0",
+          "precision_recipe": "fp4-mixed-precision",
+          "promotion_eligible": true,
+          "protocol_valid_rollouts": 120,
+          "retention_score_bps": {
+            "status": "derived",
+            "value": 9050
+          },
+          "seed_id": "seed-101",
+          "target_status": "reached_target"
+        },
+        {
+          "candidate_generation": "gen-fp4-102",
+          "complete_task_quality_bps": {
+            "status": "derived",
+            "value": 7400
+          },
+          "cycles_completed": 10,
+          "exclusive_partition": {
+            "clock_basis": "logical_ticks",
+            "clock_discontinuity_detected": false,
+            "clock_tolerance_ticks": 0,
+            "complete_accounting_claim_allowed": true,
+            "conservation_verified": true,
+            "declared_elapsed_ticks": 48,
+            "duplicate_observations_deduplicated": 0,
+            "entity_id": "seed-102",
+            "entity_kind": "task_attempt",
+            "evidence_class": "bounded_contract_harness",
+            "exclusive_durations_ticks": {
+              "checking": 4,
+              "cleanup": 14,
+              "execution": 24,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "exclusive_sum_ticks": 48,
+            "missing_endpoint_observations": 0,
+            "out_of_order_observations_sorted": 0,
+            "overlapping_event_counts": {
+              "checking": 1,
+              "cleanup": 1,
+              "execution": 1,
+              "idle_other": 0,
+              "preparation": 1,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "overlapping_raw_span_totals_ticks": {
+              "checking": 4,
+              "cleanup": 14,
+              "execution": 24,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "priority_policy_version": "exclusive-priority-policy.v1",
+            "raw_observation_count": 4,
+            "raw_observations": [
+              {
+                "activity_label": "prep_compile_and_load",
+                "category": "preparation",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 6,
+                "entity_id": "seed-102",
+                "observation_id": "prep",
+                "outcome_label": "ok",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": true,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 0
+              },
+              {
+                "activity_label": "exec_rollout_fwd_bwd_opt_ckpt",
+                "category": "execution",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 30,
+                "entity_id": "seed-102",
+                "observation_id": "rollout-train",
+                "outcome_label": "failed_to_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 6
+              },
+              {
+                "activity_label": "verify_frozen_quality_retention",
+                "category": "checking",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 34,
+                "entity_id": "seed-102",
+                "observation_id": "eval",
+                "outcome_label": "failed_to_target",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 30
+              },
+              {
+                "activity_label": "cleanup_checkpoint_scratch",
+                "category": "cleanup",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 48,
+                "entity_id": "seed-102",
+                "observation_id": "cleanup",
+                "outcome_label": "cleaned",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 34
+              }
+            ],
+            "resource_time_integral_units": 48,
+            "shared_deployment_generations_counted_once": [
+              "train-gen-1"
+            ],
+            "trace_id": "rsi88-fp4-mixed-precision-seed-102",
+            "window_end_tick": 48,
+            "window_start_tick": 0
+          },
+          "final_loss_milli": {
+            "status": "derived",
+            "value": 690
+          },
+          "frozen_quality_target_bps": 8200,
+          "frozen_retention_target_bps": 9000,
+          "low_reward_valid_rollouts_admitted": 34,
+          "numerical_validity_ok": true,
+          "observed_backend_kernel": "contract-ref-fp4",
+          "parent_generation": "gen-parent-0",
+          "precision_recipe": "fp4-mixed-precision",
+          "promotion_eligible": false,
+          "protocol_valid_rollouts": 120,
+          "retention_score_bps": {
+            "status": "derived",
+            "value": 8400
+          },
+          "seed_id": "seed-102",
+          "target_status": "failed_to_target"
+        },
+        {
+          "candidate_generation": "gen-fp4-103",
+          "complete_task_quality_bps": {
+            "reason": "aborted update never reached quality evaluation; Unknown != 0",
+            "status": "unknown",
+            "value": null
+          },
+          "cycles_completed": 4,
+          "exclusive_partition": {
+            "clock_basis": "logical_ticks",
+            "clock_discontinuity_detected": false,
+            "clock_tolerance_ticks": 0,
+            "complete_accounting_claim_allowed": true,
+            "conservation_verified": true,
+            "declared_elapsed_ticks": 48,
+            "duplicate_observations_deduplicated": 0,
+            "entity_id": "seed-103",
+            "entity_kind": "task_attempt",
+            "evidence_class": "bounded_contract_harness",
+            "exclusive_durations_ticks": {
+              "checking": 4,
+              "cleanup": 26,
+              "execution": 12,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "exclusive_sum_ticks": 48,
+            "missing_endpoint_observations": 0,
+            "out_of_order_observations_sorted": 0,
+            "overlapping_event_counts": {
+              "checking": 1,
+              "cleanup": 1,
+              "execution": 1,
+              "idle_other": 0,
+              "preparation": 1,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "overlapping_raw_span_totals_ticks": {
+              "checking": 4,
+              "cleanup": 26,
+              "execution": 12,
+              "idle_other": 0,
+              "preparation": 6,
+              "queue_wait": 0,
+              "recovery": 0,
+              "unknown_coverage": 0
+            },
+            "priority_policy_version": "exclusive-priority-policy.v1",
+            "raw_observation_count": 4,
+            "raw_observations": [
+              {
+                "activity_label": "prep_compile_and_load",
+                "category": "preparation",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 6,
+                "entity_id": "seed-103",
+                "observation_id": "prep",
+                "outcome_label": "ok",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": true,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 0
+              },
+              {
+                "activity_label": "exec_rollout_fwd_bwd_opt_ckpt",
+                "category": "execution",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 18,
+                "entity_id": "seed-103",
+                "observation_id": "rollout-train",
+                "outcome_label": "failed_update_or_restore",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 6
+              },
+              {
+                "activity_label": "verify_frozen_quality_retention",
+                "category": "checking",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 22,
+                "entity_id": "seed-103",
+                "observation_id": "eval",
+                "outcome_label": "failed_update_or_restore",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 18
+              },
+              {
+                "activity_label": "cleanup_checkpoint_scratch",
+                "category": "cleanup",
+                "deployment_generation": "train-gen-1",
+                "end_tick": 48,
+                "entity_id": "seed-103",
+                "observation_id": "cleanup",
+                "outcome_label": "cleaned",
+                "retry_or_cancelled": false,
+                "shared_deployment_work": false,
+                "source_owner": "rsi-lab#88",
+                "start_tick": 22
+              }
+            ],
+            "resource_time_integral_units": 48,
+            "shared_deployment_generations_counted_once": [
+              "train-gen-1"
+            ],
+            "trace_id": "rsi88-fp4-mixed-precision-seed-103",
+            "window_end_tick": 48,
+            "window_start_tick": 0
+          },
+          "final_loss_milli": {
+            "reason": "non-finite gradient aborted update; checkpoint refused",
+            "status": "unknown",
+            "value": null
+          },
+          "frozen_quality_target_bps": 8200,
+          "frozen_retention_target_bps": 9000,
+          "low_reward_valid_rollouts_admitted": 34,
+          "numerical_validity_ok": false,
+          "observed_backend_kernel": "contract-ref-fp4",
+          "parent_generation": "gen-parent-0",
+          "precision_recipe": "fp4-mixed-precision",
+          "promotion_eligible": false,
+          "protocol_valid_rollouts": 120,
+          "retention_score_bps": {
+            "reason": "aborted update never reached retention evaluation; Unknown != 0",
+            "status": "unknown",
+            "value": null
+          },
+          "seed_id": "seed-103",
+          "target_status": "failed_update_or_restore"
+        }
+      ],
+      "seeds_censored": 0,
+      "seeds_failed_to_target": 1,
+      "seeds_failed_update_or_restore": 1,
+      "seeds_planned": 3,
+      "seeds_reached_target": 1,
+      "trainable_params_label": "lora-rank-16-frozen"
+    }
+  ],
+  "owner_adapter_joined_trace": {
+    "clock_basis": "replayed_adapter_logical_ticks",
+    "clock_discontinuity_detected": false,
+    "clock_tolerance_ticks": 0,
+    "complete_accounting_claim_allowed": true,
+    "conservation_verified": true,
+    "declared_elapsed_ticks": 30,
+    "duplicate_observations_deduplicated": 0,
+    "entity_id": "deploy-spark-a",
+    "entity_kind": "deployment",
+    "evidence_class": "replayed_observations",
+    "exclusive_durations_ticks": {
+      "checking": 4,
+      "cleanup": 2,
+      "execution": 14,
+      "idle_other": 0,
+      "preparation": 10,
+      "queue_wait": 0,
+      "recovery": 0,
+      "unknown_coverage": 0
+    },
+    "exclusive_sum_ticks": 30,
+    "missing_endpoint_observations": 0,
+    "out_of_order_observations_sorted": 0,
+    "overlapping_event_counts": {
+      "checking": 1,
+      "cleanup": 1,
+      "execution": 1,
+      "idle_other": 0,
+      "preparation": 2,
+      "queue_wait": 0,
+      "recovery": 0,
+      "unknown_coverage": 0
+    },
+    "overlapping_raw_span_totals_ticks": {
+      "checking": 4,
+      "cleanup": 2,
+      "execution": 14,
+      "idle_other": 0,
+      "preparation": 19,
+      "queue_wait": 0,
+      "recovery": 0,
+      "unknown_coverage": 0
+    },
+    "priority_policy_version": "exclusive-priority-policy.v1",
+    "raw_observation_count": 5,
+    "raw_observations": [
+      {
+        "activity_label": "prep_model_load_readiness",
+        "category": "preparation",
+        "deployment_generation": "deploy-gen-7",
+        "end_tick": 12,
+        "entity_id": "deploy-spark-a",
+        "observation_id": "inf11-load",
+        "outcome_label": "ready",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": true,
+        "source_owner": "inference-lab#11",
+        "start_tick": 0
+      },
+      {
+        "activity_label": "transfer_weights_over_link",
+        "category": "preparation",
+        "deployment_generation": "deploy-gen-7",
+        "end_tick": 9,
+        "entity_id": "deploy-spark-a",
+        "observation_id": "fab5-xfer",
+        "outcome_label": "landed",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": true,
+        "source_owner": "fabric-lab#5",
+        "start_tick": 2
+      },
+      {
+        "activity_label": "exec_inference_request",
+        "category": "execution",
+        "deployment_generation": "deploy-gen-7",
+        "end_tick": 24,
+        "entity_id": "deploy-spark-a",
+        "observation_id": "kiln56-req",
+        "outcome_label": "completed",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "kiln#56",
+        "start_tick": 10
+      },
+      {
+        "activity_label": "verify_task_output",
+        "category": "checking",
+        "deployment_generation": "deploy-gen-7",
+        "end_tick": 28,
+        "entity_id": "deploy-spark-a",
+        "observation_id": "kiln56-chk",
+        "outcome_label": "accepted",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "kiln#56",
+        "start_tick": 24
+      },
+      {
+        "activity_label": "cleanup_temp_alloc",
+        "category": "cleanup",
+        "deployment_generation": "deploy-gen-7",
+        "end_tick": 30,
+        "entity_id": "deploy-spark-a",
+        "observation_id": "molten-cln",
+        "outcome_label": "released",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "molten-adapter",
+        "start_tick": 28
+      }
+    ],
+    "resource_time_integral_units": 32,
+    "shared_deployment_generations_counted_once": [
+      "deploy-gen-7"
+    ],
+    "trace_id": "replayed-owner-adapter-join-inf11-fab5-v1",
+    "window_end_tick": 30,
+    "window_start_tick": 0
+  },
+  "schema": "systems-lab.issue10.lifecycle-accounting.v1",
+  "semantic_exports": [
+    {
+      "advisory_label_disclaimer": "Inferred semantic intent is a deterministic advisory label, not verified task semantics; a wider bar does not establish that removing an activity improves accepted work.",
+      "cache_read_tokens": {
+        "reason": "synthetic fixture carries no cache token counter",
+        "status": "unknown",
+        "value": null
+      },
+      "currency_cost_microusd": {
+        "reason": "no currency price basis in synthetic fixture",
+        "status": "unknown",
+        "value": null
+      },
+      "currency_price_basis": null,
+      "enabled_by_default": false,
+      "folded_total_ticks": 32,
+      "input_tokens": {
+        "reason": "synthetic fixture carries no model token counter",
+        "status": "unknown",
+        "value": null
+      },
+      "mutates_source_or_authority": false,
+      "optional_model_tagger_used": false,
+      "output_tokens": {
+        "reason": "synthetic fixture carries no model token counter",
+        "status": "unknown",
+        "value": null
+      },
+      "overlapping_span_total_ticks_separate": 32,
+      "reconciles_with_exclusive_partition": true,
+      "rows": [
+        {
+          "activity": "verify_independent_check",
+          "advisory_intent_label": "verification_advisory",
+          "exclusive_ticks": 4,
+          "outcome": "accepted",
+          "phase": "checking",
+          "stack_key": "task-1;checking;verify_independent_check;accepted",
+          "task_attempt": "task-1"
+        },
+        {
+          "activity": "cleanup_sandbox",
+          "advisory_intent_label": "recovery_cleanup_advisory",
+          "exclusive_ticks": 3,
+          "outcome": "cleaned",
+          "phase": "cleanup",
+          "stack_key": "task-1;cleanup;cleanup_sandbox;cleaned",
+          "task_attempt": "task-1"
+        },
+        {
+          "activity": "repair_patch_exec",
+          "advisory_intent_label": "repair_execution_advisory",
+          "exclusive_ticks": 6,
+          "outcome": "failed_retry",
+          "phase": "execution",
+          "stack_key": "task-1;execution;repair_patch_exec;failed_retry",
+          "task_attempt": "task-1"
+        },
+        {
+          "activity": "repair_patch_exec",
+          "advisory_intent_label": "repair_execution_advisory",
+          "exclusive_ticks": 6,
+          "outcome": "ok",
+          "phase": "execution",
+          "stack_key": "task-1;execution;repair_patch_exec;ok",
+          "task_attempt": "task-1"
+        },
+        {
+          "activity": "idle_unattributed",
+          "advisory_intent_label": "unclassified",
+          "exclusive_ticks": 2,
+          "outcome": "idle",
+          "phase": "idle_other",
+          "stack_key": "task-1;idle_other;idle_unattributed;idle",
+          "task_attempt": "task-1"
+        },
+        {
+          "activity": "prep_workspace",
+          "advisory_intent_label": "preparation_hydration_advisory",
+          "exclusive_ticks": 4,
+          "outcome": "ok",
+          "phase": "preparation",
+          "stack_key": "task-1;preparation;prep_workspace;ok",
+          "task_attempt": "task-1"
+        },
+        {
+          "activity": "queue_admission_wait",
+          "advisory_intent_label": "unclassified",
+          "exclusive_ticks": 3,
+          "outcome": "ok",
+          "phase": "queue_wait",
+          "stack_key": "task-1;queue_wait;queue_admission_wait;ok",
+          "task_attempt": "task-1"
+        },
+        {
+          "activity": "recover_failed_attempt",
+          "advisory_intent_label": "recovery_cleanup_advisory",
+          "exclusive_ticks": 4,
+          "outcome": "retried",
+          "phase": "recovery",
+          "stack_key": "task-1;recovery;recover_failed_attempt;retried",
+          "task_attempt": "task-1"
+        }
+      ],
+      "rules_version": "eunomia-semantic-rules.v1",
+      "source_exclusive_total_ticks": 32,
+      "source_trace_id": "synthetic-task-lifecycle-v1",
+      "unclassified_ticks": 5
+    },
+    {
+      "advisory_label_disclaimer": "Inferred semantic intent is a deterministic advisory label, not verified task semantics; a wider bar does not establish that removing an activity improves accepted work.",
+      "cache_read_tokens": {
+        "status": "measured",
+        "value": 1024
+      },
+      "currency_cost_microusd": {
+        "reason": "local self-hosted adapter has no declared currency price basis",
+        "status": "unknown",
+        "value": null
+      },
+      "currency_price_basis": null,
+      "enabled_by_default": false,
+      "folded_total_ticks": 30,
+      "input_tokens": {
+        "status": "measured",
+        "value": 2048
+      },
+      "mutates_source_or_authority": false,
+      "optional_model_tagger_used": false,
+      "output_tokens": {
+        "status": "measured",
+        "value": 512
+      },
+      "overlapping_span_total_ticks_separate": 39,
+      "reconciles_with_exclusive_partition": true,
+      "rows": [
+        {
+          "activity": "verify_task_output",
+          "advisory_intent_label": "verification_advisory",
+          "exclusive_ticks": 4,
+          "outcome": "accepted",
+          "phase": "checking",
+          "stack_key": "deploy-spark-a;checking;verify_task_output;accepted",
+          "task_attempt": "deploy-spark-a"
+        },
+        {
+          "activity": "cleanup_temp_alloc",
+          "advisory_intent_label": "recovery_cleanup_advisory",
+          "exclusive_ticks": 2,
+          "outcome": "released",
+          "phase": "cleanup",
+          "stack_key": "deploy-spark-a;cleanup;cleanup_temp_alloc;released",
+          "task_attempt": "deploy-spark-a"
+        },
+        {
+          "activity": "exec_inference_request",
+          "advisory_intent_label": "repair_execution_advisory",
+          "exclusive_ticks": 14,
+          "outcome": "completed",
+          "phase": "execution",
+          "stack_key": "deploy-spark-a;execution;exec_inference_request;completed",
+          "task_attempt": "deploy-spark-a"
+        },
+        {
+          "activity": "prep_model_load_readiness",
+          "advisory_intent_label": "preparation_hydration_advisory",
+          "exclusive_ticks": 3,
+          "outcome": "ready",
+          "phase": "preparation",
+          "stack_key": "deploy-spark-a;preparation;prep_model_load_readiness;ready",
+          "task_attempt": "deploy-spark-a"
+        },
+        {
+          "activity": "transfer_weights_over_link",
+          "advisory_intent_label": "preparation_hydration_advisory",
+          "exclusive_ticks": 7,
+          "outcome": "landed",
+          "phase": "preparation",
+          "stack_key": "deploy-spark-a;preparation;transfer_weights_over_link;landed",
+          "task_attempt": "deploy-spark-a"
+        }
+      ],
+      "rules_version": "eunomia-semantic-rules.v1",
+      "source_exclusive_total_ticks": 30,
+      "source_trace_id": "replayed-owner-adapter-join-inf11-fab5-v1",
+      "unclassified_ticks": 0
+    }
+  ],
+  "synthetic_fixture_trace": {
+    "clock_basis": "logical_ticks",
+    "clock_discontinuity_detected": false,
+    "clock_tolerance_ticks": 0,
+    "complete_accounting_claim_allowed": true,
+    "conservation_verified": true,
+    "declared_elapsed_ticks": 32,
+    "duplicate_observations_deduplicated": 0,
+    "entity_id": "task-1",
+    "entity_kind": "task_attempt",
+    "evidence_class": "synthetic_ticks",
+    "exclusive_durations_ticks": {
+      "checking": 4,
+      "cleanup": 3,
+      "execution": 12,
+      "idle_other": 2,
+      "preparation": 4,
+      "queue_wait": 3,
+      "recovery": 4,
+      "unknown_coverage": 0
+    },
+    "exclusive_sum_ticks": 32,
+    "missing_endpoint_observations": 0,
+    "out_of_order_observations_sorted": 0,
+    "overlapping_event_counts": {
+      "checking": 1,
+      "cleanup": 1,
+      "execution": 2,
+      "idle_other": 0,
+      "preparation": 1,
+      "queue_wait": 1,
+      "recovery": 1,
+      "unknown_coverage": 0
+    },
+    "overlapping_raw_span_totals_ticks": {
+      "checking": 4,
+      "cleanup": 3,
+      "execution": 14,
+      "idle_other": 0,
+      "preparation": 4,
+      "queue_wait": 3,
+      "recovery": 4,
+      "unknown_coverage": 0
+    },
+    "priority_policy_version": "exclusive-priority-policy.v1",
+    "raw_observation_count": 7,
+    "raw_observations": [
+      {
+        "activity_label": "prep_workspace",
+        "category": "preparation",
+        "deployment_generation": "deploy-gen-1",
+        "end_tick": 4,
+        "entity_id": "task-1/attempt-1",
+        "observation_id": "syn-01",
+        "outcome_label": "ok",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": true,
+        "source_owner": "synthetic-harness",
+        "start_tick": 0
+      },
+      {
+        "activity_label": "queue_admission_wait",
+        "category": "queue_wait",
+        "deployment_generation": "deploy-gen-1",
+        "end_tick": 7,
+        "entity_id": "task-1/attempt-1",
+        "observation_id": "syn-02",
+        "outcome_label": "ok",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "synthetic-harness",
+        "start_tick": 4
+      },
+      {
+        "activity_label": "repair_patch_exec",
+        "category": "execution",
+        "deployment_generation": "deploy-gen-1",
+        "end_tick": 15,
+        "entity_id": "task-1/attempt-1",
+        "observation_id": "syn-03",
+        "outcome_label": "failed_retry",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "synthetic-harness",
+        "start_tick": 7
+      },
+      {
+        "activity_label": "recover_failed_attempt",
+        "category": "recovery",
+        "deployment_generation": "deploy-gen-1",
+        "end_tick": 17,
+        "entity_id": "task-1/attempt-1",
+        "observation_id": "syn-04",
+        "outcome_label": "retried",
+        "retry_or_cancelled": true,
+        "shared_deployment_work": false,
+        "source_owner": "synthetic-harness",
+        "start_tick": 13
+      },
+      {
+        "activity_label": "repair_patch_exec",
+        "category": "execution",
+        "deployment_generation": "deploy-gen-1",
+        "end_tick": 23,
+        "entity_id": "task-1/attempt-2",
+        "observation_id": "syn-05",
+        "outcome_label": "ok",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "synthetic-harness",
+        "start_tick": 17
+      },
+      {
+        "activity_label": "verify_independent_check",
+        "category": "checking",
+        "deployment_generation": "deploy-gen-1",
+        "end_tick": 27,
+        "entity_id": "task-1/attempt-2",
+        "observation_id": "syn-06",
+        "outcome_label": "accepted",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "synthetic-harness",
+        "start_tick": 23
+      },
+      {
+        "activity_label": "cleanup_sandbox",
+        "category": "cleanup",
+        "deployment_generation": "deploy-gen-1",
+        "end_tick": 30,
+        "entity_id": "task-1/attempt-2",
+        "observation_id": "syn-07",
+        "outcome_label": "cleaned",
+        "retry_or_cancelled": false,
+        "shared_deployment_work": false,
+        "source_owner": "synthetic-harness",
+        "start_tick": 27
+      }
+    ],
+    "resource_time_integral_units": 32,
+    "shared_deployment_generations_counted_once": [
+      "deploy-gen-1"
+    ],
+    "trace_id": "synthetic-task-lifecycle-v1",
+    "window_end_tick": 32,
+    "window_start_tick": 0
+  },
+  "wall_clock_throughput_tasks_per_sec": {
+    "reason": "logical ticks never convert to physical seconds or accepted task throughput",
+    "status": "unsupported",
+    "value": null
+  }
+}

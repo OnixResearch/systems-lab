@@ -1,0 +1,589 @@
+{
+  "adapter_evaluations": [
+    {
+      "acknowledged_survived_restart": true,
+      "client_latency_ms": {
+        "reason": "local contract harness reports logical ticks; live Molten/Golem daemons unavailable",
+        "status": "unsupported",
+        "value": null
+      },
+      "comparability_rejection_reasons": [],
+      "comparable_for_timing": true,
+      "completed_ops_per_sec": {
+        "reason": "wall-clock throughput requires live matched single-host execution",
+        "status": "unsupported",
+        "value": null
+      },
+      "duplicate_ops_idempotent_ok": true,
+      "evidence_class": "bounded_contract_harness",
+      "fault_events": [
+        {
+          "fault": "restart_mid_batch",
+          "op_id": "op-02",
+          "outcome_note": "restarted process recovered committed state from durable store",
+          "seq": 1
+        },
+        {
+          "fault": "restart_after_durable_commit_before_ack",
+          "op_id": "op-03",
+          "outcome_note": "uncertain outcome committed before crash; subsequent retry deduplicated cleanly",
+          "seq": 2
+        },
+        {
+          "fault": "restart_after_receipt_before_commit",
+          "op_id": "op-04",
+          "outcome_note": "pre-commit restart left durable store clean; retry commits once",
+          "seq": 3
+        }
+      ],
+      "final_readback_matches_authoritative": true,
+      "host_resource_bytes": {
+        "reason": "device-free harness has no live host storage/RSS probe",
+        "status": "unknown",
+        "value": null
+      },
+      "pin": {
+        "ack_boundary": "post_durable_commit",
+        "adapter_config": "molten-single-host-fsync-v1",
+        "adapter_id": "molten-fsync-cold",
+        "artifact_digest_expected": "a46397b7746e43526c71038a41220fb5bfe827b740f96a82508236315d7b5fb7",
+        "artifact_digest_observed": "a46397b7746e43526c71038a41220fb5bfe827b740f96a82508236315d7b5fb7",
+        "concurrency": 1,
+        "fault_schedule_id": "mid-batch+post-commit-pre-ack+pre-commit-restart-v1",
+        "hidden_warm_state_detected": false,
+        "measurement_limits": "max_ops=64,max_restarts=4,horizon_ticks=256",
+        "persistence_mode": "fsync_durable",
+        "preparation": "cold",
+        "repetitions": 3,
+        "retry_idempotency_policy": "client-op-id-dedup-exact-once-v1",
+        "source_revision": "bc8c75292821d4aa2a3c5de183a38f2de82ffae5",
+        "storage_cohort_id": "single-host-local-nvme-cohort-v1",
+        "system_name": "molten",
+        "workload_id": "keyed-state-durable-ops-v1"
+      },
+      "planned_op_invocations": 7,
+      "raw_op_latency_ticks": [
+        5,
+        6,
+        7,
+        5,
+        6,
+        7,
+        5
+      ],
+      "recovery_ticks": [
+        8,
+        10,
+        9
+      ],
+      "semantic_contract_passed": true,
+      "uncertain_outcome_reconciled_ok": true,
+      "unique_acknowledged_ops": 4,
+      "unique_planned_ops": 4
+    },
+    {
+      "acknowledged_survived_restart": true,
+      "client_latency_ms": {
+        "reason": "local contract harness reports logical ticks; live Molten/Golem daemons unavailable",
+        "status": "unsupported",
+        "value": null
+      },
+      "comparability_rejection_reasons": [],
+      "comparable_for_timing": true,
+      "completed_ops_per_sec": {
+        "reason": "wall-clock throughput requires live matched single-host execution",
+        "status": "unsupported",
+        "value": null
+      },
+      "duplicate_ops_idempotent_ok": true,
+      "evidence_class": "bounded_contract_harness",
+      "fault_events": [
+        {
+          "fault": "restart_mid_batch",
+          "op_id": "op-02",
+          "outcome_note": "restarted process recovered committed state from durable store",
+          "seq": 1
+        },
+        {
+          "fault": "restart_after_durable_commit_before_ack",
+          "op_id": "op-03",
+          "outcome_note": "uncertain outcome committed before crash; subsequent retry deduplicated cleanly",
+          "seq": 2
+        },
+        {
+          "fault": "restart_after_receipt_before_commit",
+          "op_id": "op-04",
+          "outcome_note": "pre-commit restart left durable store clean; retry commits once",
+          "seq": 3
+        }
+      ],
+      "final_readback_matches_authoritative": true,
+      "host_resource_bytes": {
+        "reason": "device-free harness has no live host storage/RSS probe",
+        "status": "unknown",
+        "value": null
+      },
+      "pin": {
+        "ack_boundary": "post_durable_commit",
+        "adapter_config": "golem-v1.6-single-host-wal-v1",
+        "adapter_id": "golem-wal-cold",
+        "artifact_digest_expected": "8e696b2ea53308919f03ea3f90f2cc3cc783f40668afa5bf7d1827cbc022a642",
+        "artifact_digest_observed": "8e696b2ea53308919f03ea3f90f2cc3cc783f40668afa5bf7d1827cbc022a642",
+        "concurrency": 1,
+        "fault_schedule_id": "mid-batch+post-commit-pre-ack+pre-commit-restart-v1",
+        "hidden_warm_state_detected": false,
+        "measurement_limits": "max_ops=64,max_restarts=4,horizon_ticks=256",
+        "persistence_mode": "write_ahead_log_durable",
+        "preparation": "cold",
+        "repetitions": 3,
+        "retry_idempotency_policy": "client-op-id-dedup-exact-once-v1",
+        "source_revision": "golem-v1.6-durable-execution-pinned-contract",
+        "storage_cohort_id": "single-host-local-nvme-cohort-v1",
+        "system_name": "golem-v1.6-ref",
+        "workload_id": "keyed-state-durable-ops-v1"
+      },
+      "planned_op_invocations": 7,
+      "raw_op_latency_ticks": [
+        6,
+        7,
+        8,
+        6,
+        7,
+        8,
+        6
+      ],
+      "recovery_ticks": [
+        9,
+        11,
+        10
+      ],
+      "semantic_contract_passed": true,
+      "uncertain_outcome_reconciled_ok": true,
+      "unique_acknowledged_ops": 4,
+      "unique_planned_ops": 4
+    },
+    {
+      "acknowledged_survived_restart": true,
+      "client_latency_ms": {
+        "reason": "local contract harness reports logical ticks; live Molten/Golem daemons unavailable",
+        "status": "unsupported",
+        "value": null
+      },
+      "comparability_rejection_reasons": [],
+      "comparable_for_timing": true,
+      "completed_ops_per_sec": {
+        "reason": "wall-clock throughput requires live matched single-host execution",
+        "status": "unsupported",
+        "value": null
+      },
+      "duplicate_ops_idempotent_ok": true,
+      "evidence_class": "bounded_contract_harness",
+      "fault_events": [
+        {
+          "fault": "restart_mid_batch",
+          "op_id": "op-02",
+          "outcome_note": "restarted process recovered committed state from durable store",
+          "seq": 1
+        },
+        {
+          "fault": "restart_after_durable_commit_before_ack",
+          "op_id": "op-03",
+          "outcome_note": "uncertain outcome committed before crash; subsequent retry deduplicated cleanly",
+          "seq": 2
+        },
+        {
+          "fault": "restart_after_receipt_before_commit",
+          "op_id": "op-04",
+          "outcome_note": "pre-commit restart left durable store clean; retry commits once",
+          "seq": 3
+        }
+      ],
+      "final_readback_matches_authoritative": true,
+      "host_resource_bytes": {
+        "reason": "device-free harness has no live host storage/RSS probe",
+        "status": "unknown",
+        "value": null
+      },
+      "pin": {
+        "ack_boundary": "post_durable_commit",
+        "adapter_config": "molten-single-host-fsync-warm-v1",
+        "adapter_id": "molten-fsync-declared-warm",
+        "artifact_digest_expected": "a46397b7746e43526c71038a41220fb5bfe827b740f96a82508236315d7b5fb7",
+        "artifact_digest_observed": "a46397b7746e43526c71038a41220fb5bfe827b740f96a82508236315d7b5fb7",
+        "concurrency": 1,
+        "fault_schedule_id": "mid-batch+post-commit-pre-ack+pre-commit-restart-v1",
+        "hidden_warm_state_detected": false,
+        "measurement_limits": "max_ops=64,max_restarts=4,horizon_ticks=256",
+        "persistence_mode": "fsync_durable",
+        "preparation": "declared_warm",
+        "repetitions": 3,
+        "retry_idempotency_policy": "client-op-id-dedup-exact-once-v1",
+        "source_revision": "bc8c75292821d4aa2a3c5de183a38f2de82ffae5",
+        "storage_cohort_id": "single-host-local-nvme-cohort-v1",
+        "system_name": "molten",
+        "workload_id": "keyed-state-durable-ops-v1"
+      },
+      "planned_op_invocations": 7,
+      "raw_op_latency_ticks": [
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4
+      ],
+      "recovery_ticks": [
+        7,
+        9,
+        8
+      ],
+      "semantic_contract_passed": true,
+      "uncertain_outcome_reconciled_ok": true,
+      "unique_acknowledged_ops": 4,
+      "unique_planned_ops": 4
+    },
+    {
+      "acknowledged_survived_restart": false,
+      "client_latency_ms": {
+        "reason": "local contract harness reports logical ticks; live Molten/Golem daemons unavailable",
+        "status": "unsupported",
+        "value": null
+      },
+      "comparability_rejection_reasons": [
+        "weaker_or_unknown_durability:in_memory_volatile"
+      ],
+      "comparable_for_timing": false,
+      "completed_ops_per_sec": {
+        "reason": "wall-clock throughput requires live matched single-host execution",
+        "status": "unsupported",
+        "value": null
+      },
+      "duplicate_ops_idempotent_ok": true,
+      "evidence_class": "bounded_contract_harness",
+      "fault_events": [
+        {
+          "fault": "restart_mid_batch",
+          "op_id": "op-02",
+          "outcome_note": "in-memory volatile state lost acknowledged update across restart",
+          "seq": 1
+        },
+        {
+          "fault": "restart_after_durable_commit_before_ack",
+          "op_id": "op-03",
+          "outcome_note": "non-durable or queue-ack adapter lost state across pre-ack crash",
+          "seq": 2
+        },
+        {
+          "fault": "restart_after_receipt_before_commit",
+          "op_id": "op-04",
+          "outcome_note": "pre-commit restart left durable store clean; retry commits once",
+          "seq": 3
+        }
+      ],
+      "final_readback_matches_authoritative": false,
+      "host_resource_bytes": {
+        "reason": "device-free harness has no live host storage/RSS probe",
+        "status": "unknown",
+        "value": null
+      },
+      "pin": {
+        "ack_boundary": "post_durable_commit",
+        "adapter_config": "volatile-ram-only-control-v1",
+        "adapter_id": "neg-control-in-memory-volatile",
+        "artifact_digest_expected": "1c420369f87bae372e0dff225c8f9f427684c0462ae47649ec8a840de0983f27",
+        "artifact_digest_observed": "1c420369f87bae372e0dff225c8f9f427684c0462ae47649ec8a840de0983f27",
+        "concurrency": 1,
+        "fault_schedule_id": "mid-batch+post-commit-pre-ack+pre-commit-restart-v1",
+        "hidden_warm_state_detected": false,
+        "measurement_limits": "max_ops=64,max_restarts=4,horizon_ticks=256",
+        "persistence_mode": "in_memory_volatile",
+        "preparation": "cold",
+        "repetitions": 3,
+        "retry_idempotency_policy": "client-op-id-dedup-exact-once-v1",
+        "source_revision": "control-volatile-v1",
+        "storage_cohort_id": "single-host-local-nvme-cohort-v1",
+        "system_name": "volatile-control",
+        "workload_id": "keyed-state-durable-ops-v1"
+      },
+      "planned_op_invocations": 7,
+      "raw_op_latency_ticks": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1
+      ],
+      "recovery_ticks": [
+        1,
+        3,
+        2
+      ],
+      "semantic_contract_passed": false,
+      "uncertain_outcome_reconciled_ok": true,
+      "unique_acknowledged_ops": 4,
+      "unique_planned_ops": 4
+    },
+    {
+      "acknowledged_survived_restart": false,
+      "client_latency_ms": {
+        "reason": "local contract harness reports logical ticks; live Molten/Golem daemons unavailable",
+        "status": "unsupported",
+        "value": null
+      },
+      "comparability_rejection_reasons": [
+        "incompatible_ack_boundary:queue_acceptance_only"
+      ],
+      "comparable_for_timing": false,
+      "completed_ops_per_sec": {
+        "reason": "wall-clock throughput requires live matched single-host execution",
+        "status": "unsupported",
+        "value": null
+      },
+      "duplicate_ops_idempotent_ok": true,
+      "evidence_class": "bounded_contract_harness",
+      "fault_events": [
+        {
+          "fault": "restart_mid_batch",
+          "op_id": "op-02",
+          "outcome_note": "restarted process recovered committed state from durable store",
+          "seq": 1
+        },
+        {
+          "fault": "restart_after_durable_commit_before_ack",
+          "op_id": "op-03",
+          "outcome_note": "non-durable or queue-ack adapter lost state across pre-ack crash",
+          "seq": 2
+        },
+        {
+          "fault": "restart_after_receipt_before_commit",
+          "op_id": "op-04",
+          "outcome_note": "pre-commit restart left durable store clean; retry commits once",
+          "seq": 3
+        }
+      ],
+      "final_readback_matches_authoritative": true,
+      "host_resource_bytes": {
+        "reason": "device-free harness has no live host storage/RSS probe",
+        "status": "unknown",
+        "value": null
+      },
+      "pin": {
+        "ack_boundary": "queue_acceptance_only",
+        "adapter_config": "queue-accept-ack-control-v1",
+        "adapter_id": "neg-control-queue-acceptance-ack",
+        "artifact_digest_expected": "55a54ce7fa4bffd96c155358a32e4415ff1407d35b4d0c3f52494be8b9198f5e",
+        "artifact_digest_observed": "55a54ce7fa4bffd96c155358a32e4415ff1407d35b4d0c3f52494be8b9198f5e",
+        "concurrency": 1,
+        "fault_schedule_id": "mid-batch+post-commit-pre-ack+pre-commit-restart-v1",
+        "hidden_warm_state_detected": false,
+        "measurement_limits": "max_ops=64,max_restarts=4,horizon_ticks=256",
+        "persistence_mode": "fsync_durable",
+        "preparation": "cold",
+        "repetitions": 3,
+        "retry_idempotency_policy": "client-op-id-dedup-exact-once-v1",
+        "source_revision": "control-queue-ack-v1",
+        "storage_cohort_id": "single-host-local-nvme-cohort-v1",
+        "system_name": "queue-ack-control",
+        "workload_id": "keyed-state-durable-ops-v1"
+      },
+      "planned_op_invocations": 7,
+      "raw_op_latency_ticks": [
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2
+      ],
+      "recovery_ticks": [
+        2,
+        4,
+        3
+      ],
+      "semantic_contract_passed": false,
+      "uncertain_outcome_reconciled_ok": false,
+      "unique_acknowledged_ops": 4,
+      "unique_planned_ops": 4
+    },
+    {
+      "acknowledged_survived_restart": true,
+      "client_latency_ms": {
+        "reason": "local contract harness reports logical ticks; live Molten/Golem daemons unavailable",
+        "status": "unsupported",
+        "value": null
+      },
+      "comparability_rejection_reasons": [
+        "substituted_artifact_digest_mismatch"
+      ],
+      "comparable_for_timing": false,
+      "completed_ops_per_sec": {
+        "reason": "wall-clock throughput requires live matched single-host execution",
+        "status": "unsupported",
+        "value": null
+      },
+      "duplicate_ops_idempotent_ok": true,
+      "evidence_class": "bounded_contract_harness",
+      "fault_events": [
+        {
+          "fault": "restart_mid_batch",
+          "op_id": "op-02",
+          "outcome_note": "restarted process recovered committed state from durable store",
+          "seq": 1
+        },
+        {
+          "fault": "restart_after_durable_commit_before_ack",
+          "op_id": "op-03",
+          "outcome_note": "uncertain outcome committed before crash; subsequent retry deduplicated cleanly",
+          "seq": 2
+        },
+        {
+          "fault": "restart_after_receipt_before_commit",
+          "op_id": "op-04",
+          "outcome_note": "pre-commit restart left durable store clean; retry commits once",
+          "seq": 3
+        }
+      ],
+      "final_readback_matches_authoritative": true,
+      "host_resource_bytes": {
+        "reason": "device-free harness has no live host storage/RSS probe",
+        "status": "unknown",
+        "value": null
+      },
+      "pin": {
+        "ack_boundary": "post_durable_commit",
+        "adapter_config": "golem-v1.6-single-host-wal-v1",
+        "adapter_id": "neg-control-substituted-artifact",
+        "artifact_digest_expected": "8e696b2ea53308919f03ea3f90f2cc3cc783f40668afa5bf7d1827cbc022a642",
+        "artifact_digest_observed": "cfe406a67355d431914d4306b7c07c059910d602b5809a23ca6be6702fc460d9",
+        "concurrency": 1,
+        "fault_schedule_id": "mid-batch+post-commit-pre-ack+pre-commit-restart-v1",
+        "hidden_warm_state_detected": false,
+        "measurement_limits": "max_ops=64,max_restarts=4,horizon_ticks=256",
+        "persistence_mode": "write_ahead_log_durable",
+        "preparation": "cold",
+        "repetitions": 3,
+        "retry_idempotency_policy": "client-op-id-dedup-exact-once-v1",
+        "source_revision": "golem-v1.6-durable-execution-pinned-contract",
+        "storage_cohort_id": "single-host-local-nvme-cohort-v1",
+        "system_name": "golem-v1.6-ref",
+        "workload_id": "keyed-state-durable-ops-v1"
+      },
+      "planned_op_invocations": 7,
+      "raw_op_latency_ticks": [
+        6,
+        7,
+        8,
+        6,
+        7,
+        8,
+        6
+      ],
+      "recovery_ticks": [
+        9,
+        11,
+        10
+      ],
+      "semantic_contract_passed": true,
+      "uncertain_outcome_reconciled_ok": true,
+      "unique_acknowledged_ops": 4,
+      "unique_planned_ops": 4
+    },
+    {
+      "acknowledged_survived_restart": true,
+      "client_latency_ms": {
+        "reason": "local contract harness reports logical ticks; live Molten/Golem daemons unavailable",
+        "status": "unsupported",
+        "value": null
+      },
+      "comparability_rejection_reasons": [
+        "hidden_warm_state_detected"
+      ],
+      "comparable_for_timing": false,
+      "completed_ops_per_sec": {
+        "reason": "wall-clock throughput requires live matched single-host execution",
+        "status": "unsupported",
+        "value": null
+      },
+      "duplicate_ops_idempotent_ok": true,
+      "evidence_class": "bounded_contract_harness",
+      "fault_events": [
+        {
+          "fault": "restart_mid_batch",
+          "op_id": "op-02",
+          "outcome_note": "restarted process recovered committed state from durable store",
+          "seq": 1
+        },
+        {
+          "fault": "restart_after_durable_commit_before_ack",
+          "op_id": "op-03",
+          "outcome_note": "uncertain outcome committed before crash; subsequent retry deduplicated cleanly",
+          "seq": 2
+        },
+        {
+          "fault": "restart_after_receipt_before_commit",
+          "op_id": "op-04",
+          "outcome_note": "pre-commit restart left durable store clean; retry commits once",
+          "seq": 3
+        }
+      ],
+      "final_readback_matches_authoritative": true,
+      "host_resource_bytes": {
+        "reason": "device-free harness has no live host storage/RSS probe",
+        "status": "unknown",
+        "value": null
+      },
+      "pin": {
+        "ack_boundary": "post_durable_commit",
+        "adapter_config": "molten-single-host-fsync-v1",
+        "adapter_id": "neg-control-hidden-warm-state",
+        "artifact_digest_expected": "a46397b7746e43526c71038a41220fb5bfe827b740f96a82508236315d7b5fb7",
+        "artifact_digest_observed": "a46397b7746e43526c71038a41220fb5bfe827b740f96a82508236315d7b5fb7",
+        "concurrency": 1,
+        "fault_schedule_id": "mid-batch+post-commit-pre-ack+pre-commit-restart-v1",
+        "hidden_warm_state_detected": true,
+        "measurement_limits": "max_ops=64,max_restarts=4,horizon_ticks=256",
+        "persistence_mode": "fsync_durable",
+        "preparation": "cold",
+        "repetitions": 3,
+        "retry_idempotency_policy": "client-op-id-dedup-exact-once-v1",
+        "source_revision": "bc8c75292821d4aa2a3c5de183a38f2de82ffae5",
+        "storage_cohort_id": "single-host-local-nvme-cohort-v1",
+        "system_name": "molten",
+        "workload_id": "keyed-state-durable-ops-v1"
+      },
+      "planned_op_invocations": 7,
+      "raw_op_latency_ticks": [
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3
+      ],
+      "recovery_ticks": [
+        5,
+        7,
+        6
+      ],
+      "semantic_contract_passed": true,
+      "uncertain_outcome_reconciled_ok": true,
+      "unique_acknowledged_ops": 4,
+      "unique_planned_ops": 4
+    }
+  ],
+  "authority_disclaimer": "Benchmark success grants no execution, release admission, universal correctness, or general performance claim; Molten retains execution, durability, recovery, and acceptance authority.",
+  "cross_runtime_ranking_guard_enforced": true,
+  "evidence_class": "bounded_contract_harness",
+  "external_live_runtime": "unavailable_external_runtime",
+  "failure_model_scope": "Single-host process-restart durability scope ONLY. Process-restart evidence does NOT establish power-loss durability, disk-controller flush safety, or cross-host failover (Aspen #20 prerequisite for cross-host).",
+  "hidden_warm_state_rejected": true,
+  "later_comparator_pointer_note": "Rivet + Pi Durable is noted only as a later-comparator pointer (systems-lab#28, two-worker scope) and is explicitly NOT added as a third arm to this single-host Molten–Golem contract.",
+  "negative_controls_rejected": true,
+  "schema": "systems-lab.issue11.durable-benchmark.v1",
+  "substituted_artifact_rejected": true
+}

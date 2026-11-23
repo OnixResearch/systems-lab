@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": {
+    "issue10-lifecycle-accounting.json": "b56db360230035ee558d7f2223211b637874fca8976e22adac29fd9d7b347bcf",
+    "issue10-lifecycle-accounting.md": "ce9450371a49f2876b2d4f67d2bd34c7a339a954592ea43cc145d55755d4ee97",
+    "issue11-durable-benchmark.json": "eb210f7ee29848cfccc2a72d00a417dae12a118b755173edda5ebeae6bd9c885",
+    "issue11-durable-benchmark.md": "411eb7ae2dce8b41d811cbd960b99ec38f738203e29aa74d2d773b8b10a023c7",
+    "issue12-artifact-readiness.json": "06a7bb52ee4a57f9cf2024d1229956c946acfd0f17cc9e486a8b77e60d9db538",
+    "issue12-artifact-readiness.md": "b5e3af4212b81ac34600b4f72ad1d99445b081d5d01a288375003a1d55b2116d",
+    "issue13-native-tools.json": "2acc9635fde930c1c48492fd476b015ba128da8c50b45f2c8b8ec6a04802a43c",
+    "issue13-native-tools.md": "5211edce60bcafd3f051e871c382a5033ed5f28ff9226929df2ced388e86425e",
+    "issue14-task-allocation.json": "5166bd7fc9fa5aed238596068b104bd166c0c53eb0bb735c4b0f8ae43bff58ff",
+    "issue14-task-allocation.md": "05b9da9d3c7608028221a600bdf90a73a2eb740cd7b425aa95862e3d07d72ec0",
+    "issue8-distributed-serving.json": "db78a5038d19f6fc7928fa8492741d3b994a4684c24eca830498d728e8b70588",
+    "issue8-distributed-serving.md": "a80c36725d6e0a02cce9d349eb122d0136652be4b49403773fd206a2bb5365ad",
+    "issue9-protected-eval.json": "9d2b6d9e853c6480dbe706d21c1136856e83202a32ad46d5b62ce830e24fd116",
+    "issue9-protected-eval.md": "2cca13b89f9bac492808c8fcd3da4e998cc13628b654249cc52409002633704b",
+    "summary.md": "992477d60c995b9c30aed9d57ab81d1aaa755bed9842423b16297f190e823662"
+  },
+  "authority_disclaimer": "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+  "complete_marker_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence_class": "bounded_contract_harness",
+  "experiment_id": "batch2-issues-8-through-14",
+  "external_physical_runtime": "unavailable_external_runtime",
+  "package_version": "0.1.0",
+  "replay_qualification": "contract_harness_trace_replay_and_deterministic_rerun_only",
+  "schema": "systems-lab.batch2-evidence.v1",
+  "statistical_replication": "none_deterministic_fixture"
+}

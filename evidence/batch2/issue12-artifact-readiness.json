@@ -1,0 +1,1906 @@
+{
+  "authority_disclaimer": "Readiness measurement does not mutate cache keys, admission, retry/fencing, teardown ordering, or publication semantics; Kiln retains cache and build authority.",
+  "cohorts": [
+    {
+      "cohort": {
+        "archive_bytes": 2097152,
+        "cache_tier": "cold_local",
+        "cohort_id": "small-bytes-many-files-cold-local",
+        "dependency_sharing_ratio_bps": 3500,
+        "injected_delay_phase": null,
+        "injected_delay_ticks": 0,
+        "output_digest": "2e7dc87f733f44487a347e40e5733e783a28332d949214d159f61f8c88a5ca5d",
+        "regular_file_count": 4000,
+        "revision_pin": "kiln-40a0ffc5-readiness-contract-v1",
+        "runner_cpu_storage_id": "runner-linux-x86_64-nvme-pinned-v1",
+        "semantic_work_units": 100,
+        "source_input_digest": "63f0d975614a5109a37499eba1ac3ee72f3572f122b1ec73d4e7755034a0a6b7",
+        "symlink_count": 1500
+      },
+      "elapsed_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 4,
+            "value_ticks": 55
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 4,
+            "value_ticks": 57
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 4,
+            "value_ticks": 59
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 4,
+            "value_ticks": 63
+          }
+        ],
+        "max_ticks": 63,
+        "median_ticks": 57,
+        "min_ticks": 55,
+        "p90_ticks": 59,
+        "p95_ticks": 59,
+        "sample_count": 4
+      },
+      "evidence_class": "bounded_contract_harness",
+      "execution_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 4,
+            "value_ticks": 10
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 4,
+            "value_ticks": 11
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 4,
+            "value_ticks": 12
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 4,
+            "value_ticks": 14
+          }
+        ],
+        "max_ticks": 14,
+        "median_ticks": 11,
+        "min_ticks": 10,
+        "p90_ticks": 12,
+        "p95_ticks": 12,
+        "sample_count": 4
+      },
+      "population_conserved": true,
+      "queue_delay_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 4,
+            "denominator": 4,
+            "value_ticks": 2
+          }
+        ],
+        "max_ticks": 2,
+        "median_ticks": 2,
+        "min_ticks": 2,
+        "p90_ticks": 2,
+        "p95_ticks": 2,
+        "sample_count": 4
+      },
+      "samples": [
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 10
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 26
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-cold-local-s1",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 55,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 11
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 27
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-cold-local-s2",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 57,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 9
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 12
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 28
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-cold-local-s3",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 59,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 10
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 14
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 30
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-cold-local-s4",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 63,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 12
+          }
+        },
+        {
+          "completed": false,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "attempt timed out before execution/publication completed",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "reason": "attempt timed out before execution/publication completed",
+              "status": "unknown",
+              "value": null
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 35
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-cold-local-s5",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 54,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 17
+          }
+        }
+      ],
+      "samples_completed": 4,
+      "samples_failed_or_incomplete": 1,
+      "samples_planned": 5,
+      "unsupported_tier": false
+    },
+    {
+      "cohort": {
+        "archive_bytes": 2097152,
+        "cache_tier": "warm_local",
+        "cohort_id": "small-bytes-many-files-warm-local",
+        "dependency_sharing_ratio_bps": 3500,
+        "injected_delay_phase": null,
+        "injected_delay_ticks": 0,
+        "output_digest": "2e7dc87f733f44487a347e40e5733e783a28332d949214d159f61f8c88a5ca5d",
+        "regular_file_count": 4000,
+        "revision_pin": "kiln-40a0ffc5-readiness-contract-v1",
+        "runner_cpu_storage_id": "runner-linux-x86_64-nvme-pinned-v1",
+        "semantic_work_units": 100,
+        "source_input_digest": "63f0d975614a5109a37499eba1ac3ee72f3572f122b1ec73d4e7755034a0a6b7",
+        "symlink_count": 1500
+      },
+      "elapsed_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 2,
+            "denominator": 5,
+            "value_ticks": 17
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 5,
+            "value_ticks": 19
+          },
+          {
+            "cumulative_count": 5,
+            "denominator": 5,
+            "value_ticks": 21
+          }
+        ],
+        "max_ticks": 21,
+        "median_ticks": 19,
+        "min_ticks": 17,
+        "p90_ticks": 19,
+        "p95_ticks": 19,
+        "sample_count": 5
+      },
+      "evidence_class": "bounded_contract_harness",
+      "execution_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 2,
+            "denominator": 5,
+            "value_ticks": 10
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 5,
+            "value_ticks": 11
+          },
+          {
+            "cumulative_count": 5,
+            "denominator": 5,
+            "value_ticks": 12
+          }
+        ],
+        "max_ticks": 12,
+        "median_ticks": 11,
+        "min_ticks": 10,
+        "p90_ticks": 11,
+        "p95_ticks": 11,
+        "sample_count": 5
+      },
+      "population_conserved": true,
+      "queue_delay_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 5,
+            "denominator": 5,
+            "value_ticks": 2
+          }
+        ],
+        "max_ticks": 2,
+        "median_ticks": 2,
+        "min_ticks": 2,
+        "p90_ticks": 2,
+        "p95_ticks": 2,
+        "sample_count": 5
+      },
+      "samples": [
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 1
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 2
+            },
+            "execution": {
+              "status": "measured",
+              "value": 10
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 1
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 1
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-warm-local-s1",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 17,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 1
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 2
+            },
+            "execution": {
+              "status": "measured",
+              "value": 10
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 1
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 1
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-warm-local-s2",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 17,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 1
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 2
+            },
+            "execution": {
+              "status": "measured",
+              "value": 11
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 2
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 1
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-warm-local-s3",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 19,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 9
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 1
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 2
+            },
+            "execution": {
+              "status": "measured",
+              "value": 11
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 2
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 1
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-warm-local-s4",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 19,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 9
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 1
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 2
+            },
+            "execution": {
+              "status": "measured",
+              "value": 12
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 3
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 1
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "small-bytes-many-files-warm-local-s5",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 21,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 10
+          }
+        }
+      ],
+      "samples_completed": 5,
+      "samples_failed_or_incomplete": 0,
+      "samples_planned": 5,
+      "unsupported_tier": false
+    },
+    {
+      "cohort": {
+        "archive_bytes": 536870912,
+        "cache_tier": "admitted_remote_object_tier",
+        "cohort_id": "large-bytes-few-files-admitted-remote",
+        "dependency_sharing_ratio_bps": 8000,
+        "injected_delay_phase": null,
+        "injected_delay_ticks": 0,
+        "output_digest": "4917037e961a2f9fb90151c8e803a874c53c84c7938120479c61410bc51996a4",
+        "regular_file_count": 12,
+        "revision_pin": "kiln-40a0ffc5-readiness-contract-v1",
+        "runner_cpu_storage_id": "runner-linux-x86_64-nvme-pinned-v1",
+        "semantic_work_units": 100,
+        "source_input_digest": "bc6f3f2025ca5eb328847102117d37f691715663a5bcfa9b772060aba569cfce",
+        "symlink_count": 4
+      },
+      "elapsed_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 5,
+            "value_ticks": 70
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 5,
+            "value_ticks": 72
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 5,
+            "value_ticks": 74
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 5,
+            "value_ticks": 76
+          },
+          {
+            "cumulative_count": 5,
+            "denominator": 5,
+            "value_ticks": 80
+          }
+        ],
+        "max_ticks": 80,
+        "median_ticks": 74,
+        "min_ticks": 70,
+        "p90_ticks": 76,
+        "p95_ticks": 76,
+        "sample_count": 5
+      },
+      "evidence_class": "bounded_contract_harness",
+      "execution_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 5,
+            "value_ticks": 10
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 5,
+            "value_ticks": 11
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 5,
+            "value_ticks": 12
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 5,
+            "value_ticks": 13
+          },
+          {
+            "cumulative_count": 5,
+            "denominator": 5,
+            "value_ticks": 15
+          }
+        ],
+        "max_ticks": 15,
+        "median_ticks": 12,
+        "min_ticks": 10,
+        "p90_ticks": 13,
+        "p95_ticks": 13,
+        "sample_count": 5
+      },
+      "population_conserved": true,
+      "queue_delay_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 5,
+            "denominator": 5,
+            "value_ticks": 2
+          }
+        ],
+        "max_ticks": 2,
+        "median_ticks": 2,
+        "min_ticks": 2,
+        "p90_ticks": 2,
+        "p95_ticks": 2,
+        "sample_count": 5
+      },
+      "samples": [
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 4
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 14
+            },
+            "download": {
+              "status": "measured",
+              "value": 28
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 3
+            },
+            "execution": {
+              "status": "measured",
+              "value": 10
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 3
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 4
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "large-bytes-few-files-admitted-remote-s1",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "total_elapsed_ticks": 70,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 4
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 14
+            },
+            "download": {
+              "status": "measured",
+              "value": 28
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 3
+            },
+            "execution": {
+              "status": "measured",
+              "value": 11
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 4
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 4
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "large-bytes-few-files-admitted-remote-s2",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "total_elapsed_ticks": 72,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 9
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 4
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 14
+            },
+            "download": {
+              "status": "measured",
+              "value": 28
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 3
+            },
+            "execution": {
+              "status": "measured",
+              "value": 12
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 5
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 4
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "large-bytes-few-files-admitted-remote-s3",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "total_elapsed_ticks": 74,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 10
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 4
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 14
+            },
+            "download": {
+              "status": "measured",
+              "value": 28
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 3
+            },
+            "execution": {
+              "status": "measured",
+              "value": 13
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 6
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 4
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "large-bytes-few-files-admitted-remote-s4",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "total_elapsed_ticks": 76,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 11
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 4
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 14
+            },
+            "download": {
+              "status": "measured",
+              "value": 28
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 3
+            },
+            "execution": {
+              "status": "measured",
+              "value": 15
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 8
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 4
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "large-bytes-few-files-admitted-remote-s5",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 3
+          },
+          "total_elapsed_ticks": 80,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 13
+          }
+        }
+      ],
+      "samples_completed": 5,
+      "samples_failed_or_incomplete": 0,
+      "samples_planned": 5,
+      "unsupported_tier": false
+    },
+    {
+      "cohort": {
+        "archive_bytes": 2097152,
+        "cache_tier": "cold_local",
+        "cohort_id": "injected-materialization-delay-control",
+        "dependency_sharing_ratio_bps": 3500,
+        "injected_delay_phase": "materialization_guest_hydration",
+        "injected_delay_ticks": 20,
+        "output_digest": "2e7dc87f733f44487a347e40e5733e783a28332d949214d159f61f8c88a5ca5d",
+        "regular_file_count": 4000,
+        "revision_pin": "kiln-40a0ffc5-readiness-contract-v1",
+        "runner_cpu_storage_id": "runner-linux-x86_64-nvme-pinned-v1",
+        "semantic_work_units": 100,
+        "source_input_digest": "63f0d975614a5109a37499eba1ac3ee72f3572f122b1ec73d4e7755034a0a6b7",
+        "symlink_count": 1500
+      },
+      "elapsed_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 4,
+            "value_ticks": 75
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 4,
+            "value_ticks": 77
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 4,
+            "value_ticks": 79
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 4,
+            "value_ticks": 83
+          }
+        ],
+        "max_ticks": 83,
+        "median_ticks": 77,
+        "min_ticks": 75,
+        "p90_ticks": 79,
+        "p95_ticks": 79,
+        "sample_count": 4
+      },
+      "evidence_class": "bounded_contract_harness",
+      "execution_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 4,
+            "value_ticks": 10
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 4,
+            "value_ticks": 11
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 4,
+            "value_ticks": 12
+          },
+          {
+            "cumulative_count": 4,
+            "denominator": 4,
+            "value_ticks": 14
+          }
+        ],
+        "max_ticks": 14,
+        "median_ticks": 11,
+        "min_ticks": 10,
+        "p90_ticks": 12,
+        "p95_ticks": 12,
+        "sample_count": 4
+      },
+      "population_conserved": true,
+      "queue_delay_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 4,
+            "denominator": 4,
+            "value_ticks": 2
+          }
+        ],
+        "max_ticks": 2,
+        "median_ticks": 2,
+        "min_ticks": 2,
+        "p90_ticks": 2,
+        "p95_ticks": 2,
+        "sample_count": 4
+      },
+      "samples": [
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 10
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 46
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "injected-materialization-delay-control-s1",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 75,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 11
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 47
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "injected-materialization-delay-control-s2",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 77,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 9
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 12
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 48
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "injected-materialization-delay-control-s3",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 79,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 10
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "phase counter absent on this path; never coerced to 0",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 14
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 50
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "injected-materialization-delay-control-s4",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 83,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 12
+          }
+        },
+        {
+          "completed": false,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 3
+            },
+            "cache_save_publication": {
+              "reason": "attempt timed out before execution/publication completed",
+              "status": "unknown",
+              "value": null
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 5
+            },
+            "download": {
+              "status": "measured",
+              "value": 2
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "reason": "attempt timed out before execution/publication completed",
+              "status": "unknown",
+              "value": null
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 55
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 3
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "injected-materialization-delay-control-s5",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 74,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 17
+          }
+        }
+      ],
+      "samples_completed": 4,
+      "samples_failed_or_incomplete": 1,
+      "samples_planned": 5,
+      "unsupported_tier": false
+    },
+    {
+      "cohort": {
+        "archive_bytes": 2097152,
+        "cache_tier": "cache_miss_full_build",
+        "cohort_id": "cache-miss-full-build",
+        "dependency_sharing_ratio_bps": 0,
+        "injected_delay_phase": null,
+        "injected_delay_ticks": 0,
+        "output_digest": "2e7dc87f733f44487a347e40e5733e783a28332d949214d159f61f8c88a5ca5d",
+        "regular_file_count": 4000,
+        "revision_pin": "kiln-40a0ffc5-readiness-contract-v1",
+        "runner_cpu_storage_id": "runner-linux-x86_64-nvme-pinned-v1",
+        "semantic_work_units": 100,
+        "source_input_digest": "63f0d975614a5109a37499eba1ac3ee72f3572f122b1ec73d4e7755034a0a6b7",
+        "symlink_count": 1500
+      },
+      "elapsed_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 3,
+            "value_ticks": 65
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 3,
+            "value_ticks": 69
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 3,
+            "value_ticks": 71
+          }
+        ],
+        "max_ticks": 71,
+        "median_ticks": 69,
+        "min_ticks": 65,
+        "p90_ticks": 69,
+        "p95_ticks": 69,
+        "sample_count": 3
+      },
+      "evidence_class": "bounded_contract_harness",
+      "execution_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 1,
+            "denominator": 3,
+            "value_ticks": 45
+          },
+          {
+            "cumulative_count": 2,
+            "denominator": 3,
+            "value_ticks": 47
+          },
+          {
+            "cumulative_count": 3,
+            "denominator": 3,
+            "value_ticks": 48
+          }
+        ],
+        "max_ticks": 48,
+        "median_ticks": 47,
+        "min_ticks": 45,
+        "p90_ticks": 47,
+        "p95_ticks": 47,
+        "sample_count": 3
+      },
+      "population_conserved": true,
+      "queue_delay_quantiles": {
+        "ecdf_points": [
+          {
+            "cumulative_count": 3,
+            "denominator": 3,
+            "value_ticks": 2
+          }
+        ],
+        "max_ticks": 2,
+        "median_ticks": 2,
+        "min_ticks": 2,
+        "p90_ticks": 2,
+        "p95_ticks": 2,
+        "sample_count": 3
+      },
+      "samples": [
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 6
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 45
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 4
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 2
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "cache-miss-full-build-s1",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 65,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 6
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 47
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 6
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 2
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "cache-miss-full-build-s2",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 69,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 10
+          }
+        },
+        {
+          "completed": true,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "status": "measured",
+              "value": 2
+            },
+            "cache_save_publication": {
+              "status": "measured",
+              "value": 6
+            },
+            "decompression_import": {
+              "status": "measured",
+              "value": 0
+            },
+            "download": {
+              "status": "measured",
+              "value": 0
+            },
+            "evaluation_preflight": {
+              "status": "measured",
+              "value": 4
+            },
+            "execution": {
+              "status": "measured",
+              "value": 48
+            },
+            "materialization_guest_hydration": {
+              "status": "measured",
+              "value": 7
+            },
+            "metadata_lookup": {
+              "status": "measured",
+              "value": 2
+            },
+            "queue_admission": {
+              "status": "measured",
+              "value": 2
+            }
+          },
+          "sample_id": "cache-miss-full-build-s3",
+          "system_cpu_ticks": {
+            "status": "measured",
+            "value": 8
+          },
+          "total_elapsed_ticks": 71,
+          "user_cpu_ticks": {
+            "status": "measured",
+            "value": 11
+          }
+        }
+      ],
+      "samples_completed": 3,
+      "samples_failed_or_incomplete": 0,
+      "samples_planned": 3,
+      "unsupported_tier": false
+    },
+    {
+      "cohort": {
+        "archive_bytes": 2097152,
+        "cache_tier": "unimplemented_remote_tier",
+        "cohort_id": "unimplemented-tier-explicit-unsupported",
+        "dependency_sharing_ratio_bps": 3500,
+        "injected_delay_phase": null,
+        "injected_delay_ticks": 0,
+        "output_digest": "2e7dc87f733f44487a347e40e5733e783a28332d949214d159f61f8c88a5ca5d",
+        "regular_file_count": 4000,
+        "revision_pin": "kiln-40a0ffc5-readiness-contract-v1",
+        "runner_cpu_storage_id": "runner-linux-x86_64-nvme-pinned-v1",
+        "semantic_work_units": 100,
+        "source_input_digest": "63f0d975614a5109a37499eba1ac3ee72f3572f122b1ec73d4e7755034a0a6b7",
+        "symlink_count": 1500
+      },
+      "elapsed_quantiles": {
+        "ecdf_points": [],
+        "max_ticks": null,
+        "median_ticks": null,
+        "min_ticks": null,
+        "p90_ticks": null,
+        "p95_ticks": null,
+        "sample_count": 0
+      },
+      "evidence_class": "unavailable_external_runtime",
+      "execution_quantiles": {
+        "ecdf_points": [],
+        "max_ticks": null,
+        "median_ticks": null,
+        "min_ticks": null,
+        "p90_ticks": null,
+        "p95_ticks": null,
+        "sample_count": 0
+      },
+      "population_conserved": true,
+      "queue_delay_quantiles": {
+        "ecdf_points": [],
+        "max_ticks": null,
+        "median_ticks": null,
+        "min_ticks": null,
+        "p90_ticks": null,
+        "p95_ticks": null,
+        "sample_count": 0
+      },
+      "samples": [
+        {
+          "completed": false,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "cache_save_publication": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "decompression_import": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "download": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "evaluation_preflight": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "execution": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "materialization_guest_hydration": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "metadata_lookup": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "queue_admission": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            }
+          },
+          "sample_id": "unimplemented-tier-explicit-unsupported-s1",
+          "system_cpu_ticks": {
+            "reason": "unimplemented tier",
+            "status": "unsupported",
+            "value": null
+          },
+          "total_elapsed_ticks": 0,
+          "user_cpu_ticks": {
+            "reason": "unimplemented tier",
+            "status": "unsupported",
+            "value": null
+          }
+        },
+        {
+          "completed": false,
+          "exclusive_partition_conserved": true,
+          "phase_elapsed_ticks": {
+            "boot_or_command_readiness": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "cache_save_publication": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "decompression_import": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "download": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "evaluation_preflight": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "execution": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "materialization_guest_hydration": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "metadata_lookup": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            },
+            "queue_admission": {
+              "reason": "remote cache tier is unimplemented; parity not inferred",
+              "status": "unsupported",
+              "value": null
+            }
+          },
+          "sample_id": "unimplemented-tier-explicit-unsupported-s2",
+          "system_cpu_ticks": {
+            "reason": "unimplemented tier",
+            "status": "unsupported",
+            "value": null
+          },
+          "total_elapsed_ticks": 0,
+          "user_cpu_ticks": {
+            "reason": "unimplemented tier",
+            "status": "unsupported",
+            "value": null
+          }
+        }
+      ],
+      "samples_completed": 0,
+      "samples_failed_or_incomplete": 2,
+      "samples_planned": 2,
+      "unsupported_tier": true
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "external_live_runtime": "unavailable_external_runtime",
+  "non_interference_preserved": true,
+  "optimization_gate": {
+    "complexity_and_retention_overhead_exceeds_gain": true,
+    "decision": "no_go_negligible_or_cost_dominated",
+    "observed_median_saving_bps": 340,
+    "predeclared_min_median_saving_bps": 1500,
+    "proposal_id": "prefetch-metadata-index-v1",
+    "rationale": "Observed 3.4% median saving falls far short of predeclared 15.0% threshold while adding cache-index retention/invalidation complexity; publish honest no-go."
+  },
+  "phase_delay_attributed_exclusively_to_target_phase": true,
+  "physical_wall_seconds": {
+    "reason": "live Nix/Kiln hosted cache paths are not mounted in device-free contract harness",
+    "status": "unsupported",
+    "value": null
+  },
+  "reduced_semantic_work_rejected": true,
+  "runner_mix_mismatch_rejected": true,
+  "schema": "systems-lab.issue12.artifact-readiness.v1"
+}

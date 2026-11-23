@@ -1,0 +1,7 @@
+# Requirement Spec: Shell vs Qualified Typed Native Tools (`#13`)
+
+## Requirement: frozen interface comparison and separate composition cohorts
+The comparison SHALL hold underlying binaries, permissions, environment, frozen native repair task population, model/policy, aggregate budgets, and independent evaluator constant between `shell_surface` and `typed_native_tools_surface`, rejecting silent model/executable/toolchain/policy/task substitution or unattributed build warmup. Single-worker fresh-session, two-worker shared-service (counting shared deployment residency once), and cold-vs-retained-session cohorts SHALL remain separately labeled with strict cross-task state-leakage prevention.
+
+### Scenario: independent acceptance, false-success controls, and cancellation reconciliation
+Tool PASS, MCP success, and process exit 0 SHALL remain separate from independent evaluator acceptance; misleading tool-PASS controls SHALL fail acceptance and unrelated setup failures SHALL NOT be credited as defect detection. Retries and duplicate callbacks/acknowledgements SHALL be deduplicated without erasing failed costs, complete planned populations SHALL be preserved (`UndefinedZeroAccepted` when zero accepted), and lifecycle faults SHALL keep `cancellation_requested`, `observed_termination`, and `released_capacity` distinct. Performance-repair tasks SHALL gate benchmarking behind correctness admission and separate instrumented diagnostics from scored timings.

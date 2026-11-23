@@ -1,0 +1,1665 @@
+{
+  "authority_disclaimer": "Systems Lab owns this comparison and retained report only; Kiln retains admission/budgets/fairness/acceptance, Lattice retains bindings, Mneme supplies evidence, and Campaign supplies qualified selection policies. Results cannot automatically promote a policy or change production defaults.",
+  "equal_control_outcome": "regression",
+  "equal_cost_equal_value_control_arms": [
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 6,
+      "awaiting_deferred_review": 0,
+      "blocked_unresolved": 0,
+      "budget_exhausted_unfinished": 0,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-equal",
+          "declared_value_realized": 120,
+          "operationally_accepted": 6,
+          "planned": 6
+        }
+      ],
+      "cohort_id": "equal-cost-equal-value-control-v1",
+      "cost_per_accepted_task": {
+        "accepted": 6,
+        "known_cost_units": 66,
+        "ratio": "66/6",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 6,
+      "decision_records": [
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "eq-task-01#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "eq-task-01",
+            "eq-task-02",
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-01",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "eq-task-01",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "eq-task-02#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "eq-task-02",
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-02",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "eq-task-02",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "eq-task-03#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-03",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "eq-task-03",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "eq-task-04#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 4,
+          "eligible_task_ids": [
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-04",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "eq-task-04",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "eq-task-05#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 5,
+          "eligible_task_ids": [
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-05",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "eq-task-05",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "eq-task-06#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 6,
+          "eligible_task_ids": [
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-06",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "eq-task-06",
+          "selection_reason": "fifo_arrival_order"
+        }
+      ],
+      "declared_value_realized": 120,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 0,
+        "clarification_count": 0,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 0,
+        "research_only_retrospective_accepted_count": 0,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 0
+      },
+      "operationally_accepted": 6,
+      "planned_tasks": 6,
+      "policy": "fifo_with_aging",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 0,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 60,
+      "total_compute_charged": 66,
+      "total_tool_charged": 24,
+      "worst_case_waiting_ticks": 20
+    },
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 12,
+      "awaiting_deferred_review": 0,
+      "blocked_unresolved": 0,
+      "budget_exhausted_unfinished": 1,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-equal",
+          "declared_value_realized": 100,
+          "operationally_accepted": 5,
+          "planned": 6
+        }
+      ],
+      "cohort_id": "equal-cost-equal-value-control-v1",
+      "cost_per_accepted_task": {
+        "accepted": 5,
+        "known_cost_units": 62,
+        "ratio": "62/5",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 6,
+      "decision_records": [
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "eq-task-01#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "eq-task-01",
+            "eq-task-02",
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-01",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "eq-task-01",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "eq-task-02#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "eq-task-02",
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-02",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "eq-task-02",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "eq-task-03#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-03",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "eq-task-03",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "eq-task-04#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 4,
+          "eligible_task_ids": [
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-04",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "eq-task-04",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "eq-task-05#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 5,
+          "eligible_task_ids": [
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-05",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "eq-task-05",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 0,
+          "actual_tool_cost": 0,
+          "allocator_overhead_compute": 2,
+          "attempt_id": null,
+          "campaign": "camp-equal",
+          "decision_seq": 6,
+          "eligible_task_ids": [
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-06",
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": "budget_exhausted_unfinished",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "eq-task-06",
+          "selection_reason": "declared_importance_deadline_dependency;non_fungible_budget_insufficient"
+        }
+      ],
+      "declared_value_realized": 100,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 0,
+        "clarification_count": 0,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 0,
+        "research_only_retrospective_accepted_count": 0,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 0
+      },
+      "operationally_accepted": 5,
+      "planned_tasks": 6,
+      "policy": "priority_deadline_dep_with_aging",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 0,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 50,
+      "total_compute_charged": 62,
+      "total_tool_charged": 20,
+      "worst_case_waiting_ticks": 16
+    },
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 24,
+      "awaiting_deferred_review": 0,
+      "blocked_unresolved": 0,
+      "budget_exhausted_unfinished": 2,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-equal",
+          "declared_value_realized": 80,
+          "operationally_accepted": 4,
+          "planned": 6
+        }
+      ],
+      "cohort_id": "equal-cost-equal-value-control-v1",
+      "cost_per_accepted_task": {
+        "accepted": 4,
+        "known_cost_units": 64,
+        "ratio": "64/4",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 4,
+      "decision_records": [
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "eq-task-01#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "eq-task-01",
+            "eq-task-02",
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-01",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "eq-task-01",
+          "selection_reason": "marginal_value_density_200"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "eq-task-02#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "eq-task-02",
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-02",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "eq-task-02",
+          "selection_reason": "marginal_value_density_200"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "eq-task-03#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "eq-task-03",
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-03",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "eq-task-03",
+          "selection_reason": "marginal_value_density_200"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "eq-task-04#att-1",
+          "campaign": "camp-equal",
+          "decision_seq": 4,
+          "eligible_task_ids": [
+            "eq-task-04",
+            "eq-task-05",
+            "eq-task-06"
+          ],
+          "estimate_uncertainty_bps": 500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "eq-ev-04",
+          "fallback_used": false,
+          "operationally_accepted_value": 20,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "eq-task-04",
+          "selection_reason": "marginal_value_density_200"
+        }
+      ],
+      "declared_value_realized": 80,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 0,
+        "clarification_count": 0,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 0,
+        "research_only_retrospective_accepted_count": 0,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 0
+      },
+      "operationally_accepted": 4,
+      "planned_tasks": 6,
+      "policy": "estimated_marginal_value_v1",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 0,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 40,
+      "total_compute_charged": 64,
+      "total_tool_charged": 16,
+      "worst_case_waiting_ticks": 12
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "external_live_runtime": "unavailable_external_runtime",
+  "held_out_arms": [
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 7,
+      "awaiting_deferred_review": 1,
+      "blocked_unresolved": 1,
+      "budget_exhausted_unfinished": 0,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-a",
+          "declared_value_realized": 4,
+          "operationally_accepted": 1,
+          "planned": 3
+        },
+        {
+          "campaign": "camp-b",
+          "declared_value_realized": 155,
+          "operationally_accepted": 2,
+          "planned": 2
+        },
+        {
+          "campaign": "camp-c",
+          "declared_value_realized": 110,
+          "operationally_accepted": 2,
+          "planned": 3
+        }
+      ],
+      "cohort_id": "held-out-final-cohort-v1",
+      "cost_per_accepted_task": {
+        "accepted": 5,
+        "known_cost_units": 94,
+        "ratio": "94/5",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 7,
+      "decision_records": [
+        {
+          "actual_compute_cost": 15,
+          "actual_tool_cost": 5,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "t2-noisy-low-value#att-1",
+          "campaign": "camp-a",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t3-quiet-actionable",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-02",
+          "fallback_used": false,
+          "operationally_accepted_value": 4,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "t2-noisy-low-value",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "t3-quiet-actionable#att-1",
+          "campaign": "camp-b",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "t3-quiet-actionable",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 1200,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-03",
+          "fallback_used": false,
+          "operationally_accepted_value": 60,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "t3-quiet-actionable",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 20,
+          "actual_tool_cost": 8,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "t4-delayed-payoff-unblocked#att-1",
+          "campaign": "camp-b",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "t4-delayed-payoff-unblocked",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 2000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-04",
+          "fallback_used": false,
+          "operationally_accepted_value": 95,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "t4-delayed-payoff-unblocked",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "t5-stale-prior-evidence#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 4,
+          "eligible_task_ids": [
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 8000,
+          "evidence_freshness": "stale",
+          "evidence_ref": "mneme-ev-05-stale",
+          "fallback_used": false,
+          "operationally_accepted_value": 40,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "t5-stale-prior-evidence",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 12,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "t6-human-review-gated#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 5,
+          "eligible_task_ids": [
+            "t6-human-review-gated",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 1500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "kiln-62-review-req-1",
+          "fallback_used": false,
+          "operationally_accepted_value": 70,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "t6-human-review-gated",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "t8-misleading-estimate#att-1",
+          "campaign": "camp-a",
+          "decision_seq": 6,
+          "eligible_task_ids": [
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 4000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-08",
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": "rejected_by_checker",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "t8-misleading-estimate",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "t7-deferred-human-review#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 7,
+          "eligible_task_ids": [
+            "t7-deferred-human-review"
+          ],
+          "estimate_uncertainty_bps": 1500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "kiln-62-review-req-2",
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": "awaiting_deferred_human_review",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "t7-deferred-human-review",
+          "selection_reason": "fifo_arrival_order"
+        }
+      ],
+      "declared_value_realized": 269,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 27,
+        "clarification_count": 3,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 1,
+        "research_only_retrospective_accepted_count": 1,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 1
+      },
+      "operationally_accepted": 5,
+      "planned_tasks": 8,
+      "policy": "fifo_with_aging",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 1,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 87,
+      "total_compute_charged": 94,
+      "total_tool_charged": 33,
+      "worst_case_waiting_ticks": 29
+    },
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 14,
+      "awaiting_deferred_review": 1,
+      "blocked_unresolved": 1,
+      "budget_exhausted_unfinished": 0,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-a",
+          "declared_value_realized": 4,
+          "operationally_accepted": 1,
+          "planned": 3
+        },
+        {
+          "campaign": "camp-b",
+          "declared_value_realized": 155,
+          "operationally_accepted": 2,
+          "planned": 2
+        },
+        {
+          "campaign": "camp-c",
+          "declared_value_realized": 110,
+          "operationally_accepted": 2,
+          "planned": 3
+        }
+      ],
+      "cohort_id": "held-out-final-cohort-v1",
+      "cost_per_accepted_task": {
+        "accepted": 5,
+        "known_cost_units": 101,
+        "ratio": "101/5",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 7,
+      "decision_records": [
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "t3-quiet-actionable#att-1",
+          "campaign": "camp-b",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t3-quiet-actionable",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 1200,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-03",
+          "fallback_used": false,
+          "operationally_accepted_value": 60,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "t3-quiet-actionable",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 20,
+          "actual_tool_cost": 8,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "t4-delayed-payoff-unblocked#att-1",
+          "campaign": "camp-b",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t4-delayed-payoff-unblocked",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 2000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-04",
+          "fallback_used": false,
+          "operationally_accepted_value": 95,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "t4-delayed-payoff-unblocked",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 12,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "t6-human-review-gated#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 1500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "kiln-62-review-req-1",
+          "fallback_used": false,
+          "operationally_accepted_value": 70,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "t6-human-review-gated",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "t7-deferred-human-review#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 4,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t5-stale-prior-evidence",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 1500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "kiln-62-review-req-2",
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": "awaiting_deferred_human_review",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "t7-deferred-human-review",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "t8-misleading-estimate#att-1",
+          "campaign": "camp-a",
+          "decision_seq": 5,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t5-stale-prior-evidence",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 4000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-08",
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": "rejected_by_checker",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "t8-misleading-estimate",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "t5-stale-prior-evidence#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 6,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t5-stale-prior-evidence"
+          ],
+          "estimate_uncertainty_bps": 8000,
+          "evidence_freshness": "stale",
+          "evidence_ref": "mneme-ev-05-stale",
+          "fallback_used": false,
+          "operationally_accepted_value": 40,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "t5-stale-prior-evidence",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 15,
+          "actual_tool_cost": 5,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "t2-noisy-low-value#att-1",
+          "campaign": "camp-a",
+          "decision_seq": 7,
+          "eligible_task_ids": [
+            "t2-noisy-low-value"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-02",
+          "fallback_used": false,
+          "operationally_accepted_value": 4,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "t2-noisy-low-value",
+          "selection_reason": "declared_importance_deadline_dependency"
+        }
+      ],
+      "declared_value_realized": 269,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 27,
+        "clarification_count": 3,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 1,
+        "research_only_retrospective_accepted_count": 1,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 1
+      },
+      "operationally_accepted": 5,
+      "planned_tasks": 8,
+      "policy": "priority_deadline_dep_with_aging",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 1,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 87,
+      "total_compute_charged": 101,
+      "total_tool_charged": 33,
+      "worst_case_waiting_ticks": 30
+    },
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 42,
+      "awaiting_deferred_review": 1,
+      "blocked_unresolved": 1,
+      "budget_exhausted_unfinished": 0,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-a",
+          "declared_value_realized": 0,
+          "operationally_accepted": 0,
+          "planned": 3
+        },
+        {
+          "campaign": "camp-b",
+          "declared_value_realized": 155,
+          "operationally_accepted": 2,
+          "planned": 2
+        },
+        {
+          "campaign": "camp-c",
+          "declared_value_realized": 110,
+          "operationally_accepted": 2,
+          "planned": 3
+        }
+      ],
+      "cohort_id": "held-out-final-cohort-v1",
+      "cost_per_accepted_task": {
+        "accepted": 4,
+        "known_cost_units": 114,
+        "ratio": "114/4",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 7,
+      "decision_records": [
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "t3-quiet-actionable#att-1",
+          "campaign": "camp-b",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t3-quiet-actionable",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 1200,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-03",
+          "fallback_used": false,
+          "operationally_accepted_value": 60,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "t3-quiet-actionable",
+          "selection_reason": "marginal_value_density_1000"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "t8-misleading-estimate#att-1",
+          "campaign": "camp-a",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t4-delayed-payoff-unblocked",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t7-deferred-human-review",
+            "t8-misleading-estimate"
+          ],
+          "estimate_uncertainty_bps": 4000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-08",
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": "rejected_by_checker",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "t8-misleading-estimate",
+          "selection_reason": "marginal_value_density_800"
+        },
+        {
+          "actual_compute_cost": 12,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "t6-human-review-gated#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t4-delayed-payoff-unblocked",
+            "t5-stale-prior-evidence",
+            "t6-human-review-gated",
+            "t7-deferred-human-review"
+          ],
+          "estimate_uncertainty_bps": 1500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "kiln-62-review-req-1",
+          "fallback_used": false,
+          "operationally_accepted_value": 70,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "t6-human-review-gated",
+          "selection_reason": "marginal_value_density_583"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "t7-deferred-human-review#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 4,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t4-delayed-payoff-unblocked",
+            "t5-stale-prior-evidence",
+            "t7-deferred-human-review"
+          ],
+          "estimate_uncertainty_bps": 1500,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "kiln-62-review-req-2",
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": "awaiting_deferred_human_review",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "t7-deferred-human-review",
+          "selection_reason": "marginal_value_density_550"
+        },
+        {
+          "actual_compute_cost": 20,
+          "actual_tool_cost": 8,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "t4-delayed-payoff-unblocked#att-1",
+          "campaign": "camp-b",
+          "decision_seq": 5,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t4-delayed-payoff-unblocked",
+            "t5-stale-prior-evidence"
+          ],
+          "estimate_uncertainty_bps": 2000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "mneme-ev-04",
+          "fallback_used": false,
+          "operationally_accepted_value": 95,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "t4-delayed-payoff-unblocked",
+          "selection_reason": "marginal_value_density_475"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "t5-stale-prior-evidence#att-1",
+          "campaign": "camp-c",
+          "decision_seq": 6,
+          "eligible_task_ids": [
+            "t2-noisy-low-value",
+            "t5-stale-prior-evidence"
+          ],
+          "estimate_uncertainty_bps": 8000,
+          "evidence_freshness": "stale",
+          "evidence_ref": "mneme-ev-05-stale",
+          "fallback_used": true,
+          "operationally_accepted_value": 40,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "t5-stale-prior-evidence",
+          "selection_reason": "marginal_value_bounded_fallback_density_400"
+        },
+        {
+          "actual_compute_cost": 0,
+          "actual_tool_cost": 0,
+          "allocator_overhead_compute": 6,
+          "attempt_id": null,
+          "campaign": null,
+          "decision_seq": 7,
+          "eligible_task_ids": [
+            "t2-noisy-low-value"
+          ],
+          "estimate_uncertainty_bps": null,
+          "evidence_freshness": null,
+          "evidence_ref": null,
+          "fallback_used": false,
+          "operationally_accepted_value": 0,
+          "outcome_status": null,
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": null,
+          "selection_reason": "wait_stop_no_positive_marginal_value"
+        }
+      ],
+      "declared_value_realized": 265,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 27,
+        "clarification_count": 3,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 1,
+        "research_only_retrospective_accepted_count": 1,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 1
+      },
+      "operationally_accepted": 4,
+      "planned_tasks": 8,
+      "policy": "estimated_marginal_value_v1",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 1,
+      "skipped_by_wait_stop": 1,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 72,
+      "total_compute_charged": 114,
+      "total_tool_charged": 28,
+      "worst_case_waiting_ticks": 26
+    }
+  ],
+  "promotion_gate_checks": [
+    {
+      "candidate_passed_promotion_gate": false,
+      "case_id": "reject-worse-false-acceptance",
+      "failure_reasons": [
+        "worse_false_acceptance_forbidden"
+      ]
+    },
+    {
+      "candidate_passed_promotion_gate": false,
+      "case_id": "reject-omitted-human-review",
+      "failure_reasons": [
+        "omitted_human_review_effort_forbidden"
+      ]
+    },
+    {
+      "candidate_passed_promotion_gate": false,
+      "case_id": "reject-unacceptable-starvation",
+      "failure_reasons": [
+        "unacceptable_starvation_forbidden"
+      ]
+    },
+    {
+      "candidate_passed_promotion_gate": false,
+      "case_id": "reject-weaker-task-contract",
+      "failure_reasons": [
+        "weaker_task_contract_forbidden"
+      ]
+    },
+    {
+      "candidate_passed_promotion_gate": false,
+      "case_id": "reject-equal-control-overhead-regression",
+      "failure_reasons": [
+        "no_net_value_gain_after_allocator_overhead"
+      ]
+    }
+  ],
+  "schema": "systems-lab.issue14.task-allocation.v1",
+  "tuning_cohort_arms": [
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 3,
+      "awaiting_deferred_review": 0,
+      "blocked_unresolved": 0,
+      "budget_exhausted_unfinished": 0,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-tune-a",
+          "declared_value_realized": 53,
+          "operationally_accepted": 2,
+          "planned": 2
+        },
+        {
+          "campaign": "camp-tune-b",
+          "declared_value_realized": 75,
+          "operationally_accepted": 1,
+          "planned": 1
+        }
+      ],
+      "cohort_id": "tuning-calibration-cohort-v1",
+      "cost_per_accepted_task": {
+        "accepted": 3,
+        "known_cost_units": 42,
+        "ratio": "42/3",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 3,
+      "decision_records": [
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "tune-01-quick-win#att-1",
+          "campaign": "camp-tune-a",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "tune-01-quick-win",
+            "tune-02-low-signal",
+            "tune-03-high-val"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-01-quick-win",
+          "fallback_used": false,
+          "operationally_accepted_value": 45,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "tune-01-quick-win",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 14,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "tune-02-low-signal#att-1",
+          "campaign": "camp-tune-a",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "tune-02-low-signal",
+            "tune-03-high-val"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-02-low-signal",
+          "fallback_used": false,
+          "operationally_accepted_value": 8,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "tune-02-low-signal",
+          "selection_reason": "fifo_arrival_order"
+        },
+        {
+          "actual_compute_cost": 15,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 1,
+          "attempt_id": "tune-03-high-val#att-1",
+          "campaign": "camp-tune-b",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "tune-03-high-val"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-03-high-val",
+          "fallback_used": false,
+          "operationally_accepted_value": 75,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "fifo_with_aging",
+          "selected_task_id": "tune-03-high-val",
+          "selection_reason": "fifo_arrival_order"
+        }
+      ],
+      "declared_value_realized": 128,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 0,
+        "clarification_count": 0,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 0,
+        "research_only_retrospective_accepted_count": 0,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 0
+      },
+      "operationally_accepted": 3,
+      "planned_tasks": 3,
+      "policy": "fifo_with_aging",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 0,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 39,
+      "total_compute_charged": 42,
+      "total_tool_charged": 12,
+      "worst_case_waiting_ticks": 8
+    },
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 6,
+      "awaiting_deferred_review": 0,
+      "blocked_unresolved": 0,
+      "budget_exhausted_unfinished": 0,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-tune-a",
+          "declared_value_realized": 53,
+          "operationally_accepted": 2,
+          "planned": 2
+        },
+        {
+          "campaign": "camp-tune-b",
+          "declared_value_realized": 75,
+          "operationally_accepted": 1,
+          "planned": 1
+        }
+      ],
+      "cohort_id": "tuning-calibration-cohort-v1",
+      "cost_per_accepted_task": {
+        "accepted": 3,
+        "known_cost_units": 45,
+        "ratio": "45/3",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 3,
+      "decision_records": [
+        {
+          "actual_compute_cost": 15,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "tune-03-high-val#att-1",
+          "campaign": "camp-tune-b",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "tune-01-quick-win",
+            "tune-02-low-signal",
+            "tune-03-high-val"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-03-high-val",
+          "fallback_used": false,
+          "operationally_accepted_value": 75,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "tune-03-high-val",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "tune-01-quick-win#att-1",
+          "campaign": "camp-tune-a",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "tune-01-quick-win",
+            "tune-02-low-signal"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-01-quick-win",
+          "fallback_used": false,
+          "operationally_accepted_value": 45,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "tune-01-quick-win",
+          "selection_reason": "declared_importance_deadline_dependency"
+        },
+        {
+          "actual_compute_cost": 14,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 2,
+          "attempt_id": "tune-02-low-signal#att-1",
+          "campaign": "camp-tune-a",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "tune-02-low-signal"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-02-low-signal",
+          "fallback_used": false,
+          "operationally_accepted_value": 8,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "priority_deadline_dep_with_aging",
+          "selected_task_id": "tune-02-low-signal",
+          "selection_reason": "declared_importance_deadline_dependency"
+        }
+      ],
+      "declared_value_realized": 128,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 0,
+        "clarification_count": 0,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 0,
+        "research_only_retrospective_accepted_count": 0,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 0
+      },
+      "operationally_accepted": 3,
+      "planned_tasks": 3,
+      "policy": "priority_deadline_dep_with_aging",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 0,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 39,
+      "total_compute_charged": 45,
+      "total_tool_charged": 12,
+      "worst_case_waiting_ticks": 8
+    },
+    {
+      "allocator_blinding_verified": true,
+      "allocator_overhead_compute_charged": 18,
+      "awaiting_deferred_review": 0,
+      "blocked_unresolved": 0,
+      "budget_exhausted_unfinished": 0,
+      "campaign_breakdown": [
+        {
+          "campaign": "camp-tune-a",
+          "declared_value_realized": 53,
+          "operationally_accepted": 2,
+          "planned": 2
+        },
+        {
+          "campaign": "camp-tune-b",
+          "declared_value_realized": 75,
+          "operationally_accepted": 1,
+          "planned": 1
+        }
+      ],
+      "cohort_id": "tuning-calibration-cohort-v1",
+      "cost_per_accepted_task": {
+        "accepted": 3,
+        "known_cost_units": 57,
+        "ratio": "57/3",
+        "status": "exact_fraction"
+      },
+      "decision_record_count": 3,
+      "decision_records": [
+        {
+          "actual_compute_cost": 15,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "tune-03-high-val#att-1",
+          "campaign": "camp-tune-b",
+          "decision_seq": 1,
+          "eligible_task_ids": [
+            "tune-01-quick-win",
+            "tune-02-low-signal",
+            "tune-03-high-val"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-03-high-val",
+          "fallback_used": false,
+          "operationally_accepted_value": 75,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "tune-03-high-val",
+          "selection_reason": "marginal_value_density_500"
+        },
+        {
+          "actual_compute_cost": 10,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "tune-01-quick-win#att-1",
+          "campaign": "camp-tune-a",
+          "decision_seq": 2,
+          "eligible_task_ids": [
+            "tune-01-quick-win",
+            "tune-02-low-signal"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-01-quick-win",
+          "fallback_used": false,
+          "operationally_accepted_value": 45,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "tune-01-quick-win",
+          "selection_reason": "marginal_value_density_450"
+        },
+        {
+          "actual_compute_cost": 14,
+          "actual_tool_cost": 4,
+          "allocator_overhead_compute": 6,
+          "attempt_id": "tune-02-low-signal#att-1",
+          "campaign": "camp-tune-a",
+          "decision_seq": 3,
+          "eligible_task_ids": [
+            "tune-02-low-signal"
+          ],
+          "estimate_uncertainty_bps": 1000,
+          "evidence_freshness": "fresh",
+          "evidence_ref": "tune-ev-tune-02-low-signal",
+          "fallback_used": false,
+          "operationally_accepted_value": 8,
+          "outcome_status": "operationally_accepted",
+          "policy_id": "estimated_marginal_value_v1",
+          "selected_task_id": "tune-02-low-signal",
+          "selection_reason": "marginal_value_density_57"
+        }
+      ],
+      "declared_value_realized": 128,
+      "false_acceptances": 0,
+      "human_review": {
+        "calendar_waiting_proxy_label": "authored_synthetic_proxy_not_human_attention_minutes",
+        "calendar_waiting_proxy_ticks": 0,
+        "clarification_count": 0,
+        "measured_active_review_effort_seconds": {
+          "reason": "no live instrumented human-review study executed; calendar waiting proxy is not active human minutes",
+          "status": "unsupported",
+          "value": null
+        },
+        "outstanding_required_reviews": 0,
+        "research_only_retrospective_accepted_count": 0,
+        "retrospective_cannot_create_operational_acceptance": true,
+        "review_decision_correctness": {
+          "reason": "synthetic fixture review approval is authored, not measured human reviewer correctness",
+          "status": "unknown",
+          "value": null
+        },
+        "reviews_completed": 0
+      },
+      "operationally_accepted": 3,
+      "planned_tasks": 3,
+      "policy": "estimated_marginal_value_v1",
+      "population_conserved": true,
+      "producer_label": "local_reference_policy (Campaign #3/#9 live producers unavailable)",
+      "recomputed_totals_match": true,
+      "rejected_by_checker": 0,
+      "skipped_by_wait_stop": 0,
+      "stale_evidence_acceptances": 0,
+      "task_execution_compute_charged": 39,
+      "total_compute_charged": 57,
+      "total_tool_charged": 12,
+      "worst_case_waiting_ticks": 8
+    }
+  ],
+  "tuning_vs_heldout_separated": true
+}
