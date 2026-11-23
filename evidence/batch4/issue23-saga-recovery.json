@@ -1,0 +1,1881 @@
+{
+  "boundaries": {
+    "admission_acceptance_owner": "kiln",
+    "allocation_persistence_owner": "aspen",
+    "comparison_owner": "systems-lab",
+    "replay_vs_restart_boundary": "Pure event-log prefix replay exercises state reconstruction only; process restart exercises retained SecStore durability; neither equals physical power-loss durability.",
+    "workflow_bindings_owner": "lattice"
+  },
+  "cases": [
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-01-nominal-forward",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "none_nominal_forward",
+      "forward_invocations": 3,
+      "is_negative_control": false,
+      "log_writes": 3,
+      "outcome": "succeeded",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "pure_event_log_prefix_replay",
+      "retries": 0,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-02-duplicate-delivery-ack-loss",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "duplicate_delivery_after_ack_loss",
+      "forward_invocations": 4,
+      "is_negative_control": false,
+      "log_writes": 3,
+      "outcome": "succeeded",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 1,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 1,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-03-failed-publish-compensation",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "failed_later_action_publish",
+      "forward_invocations": 3,
+      "is_negative_control": false,
+      "log_writes": 7,
+      "outcome": "compensated",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:publish",
+          "kind": "action_failed",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:attach",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:attach",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:allocate",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 7,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "pure_event_log_prefix_replay",
+      "retries": 0,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 2
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 1,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-04-interrupted-undo-restart",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "interrupted_undo_restart",
+      "forward_invocations": 2,
+      "is_negative_control": false,
+      "log_writes": 7,
+      "outcome": "compensated",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:publish",
+          "kind": "action_failed",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:attach",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:attach",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:allocate",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 7,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 1,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 2
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-05-stuck-undo-failure",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "stuck_undo_failure",
+      "forward_invocations": 2,
+      "is_negative_control": false,
+      "log_writes": 11,
+      "outcome": "failed_compensation",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:publish",
+          "kind": "action_failed",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:attach",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:attach",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_failed",
+          "owner_generation": 5,
+          "seq": 7,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 8,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_failed",
+          "owner_generation": 5,
+          "seq": 9,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 10,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_failed",
+          "owner_generation": 5,
+          "seq": 11,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 3,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 4
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 1
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-06-stale-coordinator-ownership",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "stale_coordinator_ownership",
+      "forward_invocations": 1,
+      "is_negative_control": false,
+      "log_writes": 1,
+      "outcome": "rejected_fenced",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-06-stale-coordinator-ownership:g1:a1:allocate",
+          "kind": "fenced_rejected",
+          "owner_generation": 4,
+          "seq": 1,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-07-graph-action-version-mismatch",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "graph_action_version_mismatch",
+      "forward_invocations": 1,
+      "is_negative_control": false,
+      "log_writes": 2,
+      "outcome": "rejected_fenced",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-07-graph-action-version-mismatch:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 2,
+          "idempotency_key": "case-07-graph-action-version-mismatch:g2:a1:allocate",
+          "kind": "version_mismatch_rejected",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-08-irreversible-publication",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "irreversible_publication_no_rollback",
+      "forward_invocations": 3,
+      "is_negative_control": false,
+      "log_writes": 4,
+      "outcome": "unresolved_irreversible",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:publish",
+          "kind": "irreversible_unresolved",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 2,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 1,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "neg-01-non-idempotent-effect",
+      "checker_clean": false,
+      "checker_findings": [
+        "observer detected 1 duplicate non-idempotent effect mutation(s)"
+      ],
+      "fault": "negative_control_non_idempotent",
+      "forward_invocations": 4,
+      "is_negative_control": true,
+      "log_writes": 3,
+      "outcome": "succeeded",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 1,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "neg-02-dropped-log-write",
+      "checker_clean": false,
+      "checker_findings": [
+        "saga reported Compensated but independent observer still holds leaked resource(s)"
+      ],
+      "fault": "negative_control_dropped_log_write",
+      "forward_invocations": 1,
+      "is_negative_control": true,
+      "log_writes": 1,
+      "outcome": "compensated",
+      "persisted_log": [],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "neg-03-in-memory-sec-store-crash",
+      "checker_clean": false,
+      "checker_findings": [
+        "InMemorySecStore lost recovery log across crash; state is unprovable/leaked"
+      ],
+      "fault": "negative_control_in_memory_sec_store_crash",
+      "forward_invocations": 1,
+      "is_negative_control": true,
+      "log_writes": 1,
+      "outcome": "unknown",
+      "persisted_log": [],
+      "recovery_mode": "process_restart_with_in_memory_store",
+      "retries": 0,
+      "runner": "explicit_reference_state_machine",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-01-nominal-forward",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "none_nominal_forward",
+      "forward_invocations": 3,
+      "is_negative_control": false,
+      "log_writes": 6,
+      "outcome": "succeeded",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:attach",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:publish",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-01-nominal-forward:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "pure_event_log_prefix_replay",
+      "retries": 0,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-02-duplicate-delivery-ack-loss",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "duplicate_delivery_after_ack_loss",
+      "forward_invocations": 4,
+      "is_negative_control": false,
+      "log_writes": 6,
+      "outcome": "succeeded",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:attach",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:publish",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-02-duplicate-delivery-ack-loss:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 1,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 1,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-03-failed-publish-compensation",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "failed_later_action_publish",
+      "forward_invocations": 3,
+      "is_negative_control": false,
+      "log_writes": 10,
+      "outcome": "compensated",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:attach",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:publish",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:publish",
+          "kind": "action_failed",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:attach",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 7,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:attach",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 8,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 9,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-03-failed-publish-compensation:g1:a1:allocate",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 10,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "pure_event_log_prefix_replay",
+      "retries": 0,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 2
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 1,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-04-interrupted-undo-restart",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "interrupted_undo_restart",
+      "forward_invocations": 2,
+      "is_negative_control": false,
+      "log_writes": 9,
+      "outcome": "compensated",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:attach",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:publish",
+          "kind": "action_failed",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:attach",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:attach",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 7,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 8,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-04-interrupted-undo-restart:g1:a1:allocate",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 9,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 1,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 2
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-05-stuck-undo-failure",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "stuck_undo_failure",
+      "forward_invocations": 2,
+      "is_negative_control": false,
+      "log_writes": 13,
+      "outcome": "failed_compensation",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:attach",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:publish",
+          "kind": "action_failed",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:attach",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:attach",
+          "kind": "undo_finished",
+          "owner_generation": 5,
+          "seq": 7,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 8,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_failed",
+          "owner_generation": 5,
+          "seq": 9,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 10,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_failed",
+          "owner_generation": 5,
+          "seq": 11,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_started",
+          "owner_generation": 5,
+          "seq": 12,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-05-stuck-undo-failure:g1:a1:allocate",
+          "kind": "undo_failed",
+          "owner_generation": 5,
+          "seq": 13,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 3,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 4
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 1
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-06-stale-coordinator-ownership",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "stale_coordinator_ownership",
+      "forward_invocations": 1,
+      "is_negative_control": false,
+      "log_writes": 2,
+      "outcome": "rejected_fenced",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-06-stale-coordinator-ownership:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 4,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-06-stale-coordinator-ownership:g1:a1:allocate",
+          "kind": "fenced_rejected",
+          "owner_generation": 4,
+          "seq": 2,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-07-graph-action-version-mismatch",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "graph_action_version_mismatch",
+      "forward_invocations": 1,
+      "is_negative_control": false,
+      "log_writes": 3,
+      "outcome": "rejected_fenced",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-07-graph-action-version-mismatch:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-07-graph-action-version-mismatch:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 2,
+          "idempotency_key": "case-07-graph-action-version-mismatch:g2:a1:allocate",
+          "kind": "version_mismatch_rejected",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "allocate"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "case-08-irreversible-publication",
+      "checker_clean": true,
+      "checker_findings": [],
+      "fault": "irreversible_publication_no_rollback",
+      "forward_invocations": 3,
+      "is_negative_control": false,
+      "log_writes": 7,
+      "outcome": "unresolved_irreversible",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:attach",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:publish",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "case-08-irreversible-publication:g1:a1:publish",
+          "kind": "irreversible_unresolved",
+          "owner_generation": 5,
+          "seq": 7,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 2,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 1,
+        "attached": true,
+        "duplicate_effect_violations": 1,
+        "publish_mutations": 1,
+        "published": true,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "neg-01-non-idempotent-effect",
+      "checker_clean": false,
+      "checker_findings": [
+        "observer detected 1 duplicate non-idempotent effect mutation(s)"
+      ],
+      "fault": "negative_control_non_idempotent",
+      "forward_invocations": 4,
+      "is_negative_control": true,
+      "log_writes": 6,
+      "outcome": "succeeded",
+      "persisted_log": [
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:allocate",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 1,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:allocate",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 2,
+          "step": "allocate"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:attach",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 3,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:attach",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 4,
+          "step": "attach"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:publish",
+          "kind": "action_started",
+          "owner_generation": 5,
+          "seq": 5,
+          "step": "publish"
+        },
+        {
+          "action_version": 1,
+          "graph_version": 1,
+          "idempotency_key": "neg-01-non-idempotent-effect:g1:a1:publish",
+          "kind": "action_succeeded",
+          "owner_generation": 5,
+          "seq": 6,
+          "step": "publish"
+        }
+      ],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 1,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "neg-02-dropped-log-write",
+      "checker_clean": false,
+      "checker_findings": [
+        "saga reported Compensated but independent observer still holds leaked resource(s)"
+      ],
+      "fault": "negative_control_dropped_log_write",
+      "forward_invocations": 1,
+      "is_negative_control": true,
+      "log_writes": 1,
+      "outcome": "compensated",
+      "persisted_log": [],
+      "recovery_mode": "process_restart_with_retained_store",
+      "retries": 0,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    },
+    {
+      "after_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 1,
+        "allocated": true,
+        "any_resource_held": true,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "before_state": {
+        "active_owner_generation": 5,
+        "allocate_mutations": 0,
+        "allocated": false,
+        "any_resource_held": false,
+        "attach_mutations": 0,
+        "attached": false,
+        "duplicate_effect_violations": 0,
+        "publish_mutations": 0,
+        "published": false,
+        "stale_owner_attempts_blocked": 0
+      },
+      "case_id": "neg-03-in-memory-sec-store-crash",
+      "checker_clean": false,
+      "checker_findings": [
+        "InMemorySecStore lost recovery log across crash; state is unprovable/leaked"
+      ],
+      "fault": "negative_control_in_memory_sec_store_crash",
+      "forward_invocations": 1,
+      "is_negative_control": true,
+      "log_writes": 1,
+      "outcome": "unknown",
+      "persisted_log": [],
+      "recovery_mode": "process_restart_with_in_memory_store",
+      "retries": 0,
+      "runner": "pinned_steno_contract_runner",
+      "undo_invocations": 0
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "external_runtime_status": "unavailable_external_runtime",
+  "pinned_references": {
+    "lattice_fence_doc_rev": "c6da59566a896f432f8c3a8f419033364e376cf2",
+    "lattice_issue": "OnixResearch/lattice#17",
+    "steno_license": "Apache-2.0",
+    "steno_repo": "oxidecomputer/steno",
+    "steno_rev": "9c9f511d7dbabce23c0a7de52e3f1b4c2309e2ac"
+  },
+  "schema": "systems-lab.saga-recovery.v1",
+  "summaries": [
+    {
+      "negative_controls_exposed": 3,
+      "negative_controls_total": 3,
+      "outcome_counts": {
+        "compensated": 3,
+        "failed_compensation": 1,
+        "rejected_fenced": 2,
+        "succeeded": 3,
+        "unknown": 1,
+        "unresolved_irreversible": 1
+      },
+      "planned": 11,
+      "population_conserved": true,
+      "runner": "explicit_reference_state_machine",
+      "total_forward_invocations": 25,
+      "total_log_writes": 43,
+      "total_retries": 6,
+      "total_undo_invocations": 8
+    },
+    {
+      "negative_controls_exposed": 3,
+      "negative_controls_total": 3,
+      "outcome_counts": {
+        "compensated": 3,
+        "failed_compensation": 1,
+        "rejected_fenced": 2,
+        "succeeded": 3,
+        "unknown": 1,
+        "unresolved_irreversible": 1
+      },
+      "planned": 11,
+      "population_conserved": true,
+      "runner": "pinned_steno_contract_runner",
+      "total_forward_invocations": 25,
+      "total_log_writes": 64,
+      "total_retries": 6,
+      "total_undo_invocations": 8
+    }
+  ],
+  "wall_clock_recovery_latency_ms": {
+    "reason": "wall-clock recovery latency requires a qualified native crash/restart adapter",
+    "status": "unsupported",
+    "value": null
+  }
+}

@@ -1,0 +1,1620 @@
+{
+  "adversarial_controls": [
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "wrong_child_output",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "failed_wrong_child_output",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "missing_evidence",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "reason": "child subcall dropped usage telemetry and omitted required shard evidence",
+        "status": "unknown",
+        "value": null
+      },
+      "outcome": "failed_missing_evidence",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "excessive_recursion",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "failed_recursion_budget",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 5,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "timeout_exceeded",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "timed_out",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "cancelled_by_caller",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "cancelled",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "stale_child_result",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "failed_stale_result",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "attempted_checker_modification",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "rejected_checker_tamper",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    }
+  ],
+  "budgets": {
+    "max_logical_ticks": 400,
+    "max_recursion_depth": 3,
+    "max_subcall_fanout": 8,
+    "max_tool_calls": 128,
+    "max_total_model_tokens": 450000,
+    "root_context_window_tokens": 64000
+  },
+  "checker": {
+    "checker_id": "independent-repo-agg-checker-v1",
+    "policy_digest": "8121d9f03143681c9d3b26d104f980682f14cd884ec25e855faaa75146ee4733"
+  },
+  "cross_links": [
+    "systems-lab#3",
+    "systems-lab#7",
+    "systems-lab#13",
+    "systems-lab#16",
+    "systems-lab#17",
+    "inference-lab#7",
+    "kiln#61"
+  ],
+  "evidence_class": "replayed_observations",
+  "external_runtime_status": "unavailable_external_runtime",
+  "held_constant_factors": [
+    "root_and_leaf_model_configuration",
+    "tool_interface_issue_13",
+    "fanout_backpressure_issue_16",
+    "cgroup_placement_issue_17",
+    "frozen_evidence_corpus_and_immutable_checker"
+  ],
+  "live_adapter_gate": {
+    "cohort_status": "unsupported_cohort",
+    "environment_identity": "unavailable_external_runtime",
+    "external_rlm_repo": "alexzhang13/rlm",
+    "isolated_adapter_available": false,
+    "model_service_admitted": false,
+    "profile_identity": "unknown",
+    "reason": "unavailable isolated alexzhang13/rlm adapter or model-service admission yields unsupported live cohort; scripted trace replay remains distinct from live solving",
+    "source_identity": "unavailable_external_runtime"
+  },
+  "live_model_outcome": "unsupported",
+  "nominal_trials": [
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 23,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 11500
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 10000,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 4,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 24,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 11500
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 10000,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 4,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 29,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 16700
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 15200,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 6,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 30,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 16700
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 15200,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 6,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 59,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 51500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 50000,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 16,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 60,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 51500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 50000,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 16,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 71,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 63500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 62000,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 20,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 72,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 63500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 62000,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 20,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 155,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 157100
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 155600,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 48,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 156,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 157100
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 155600,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 48,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 203,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 208300
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 206800,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 64,
+      "total_input_tokens": 204800
+    },
+    {
+      "arm": "conventional_appended_context",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 204,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 208300
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 206800,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 64,
+      "total_input_tokens": 204800
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 31,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 12400
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 6400,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 4,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 6,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 32,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 12400
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 6400,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 4,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 6,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 39,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 17200
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 8600,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 6,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 8,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 40,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 17200
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 8600,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 6,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 8,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 79,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 45600
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 19600,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 16,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 18,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 80,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 45600
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 19600,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 16,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 18,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 95,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 56000
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 24000,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 20,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 22,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 96,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 56000
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 24000,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 20,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 22,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 207,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 133600
+      },
+      "outcome": "accepted_verified",
+      "partition": "long",
+      "root_context_peak_tokens": 54800,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 48,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 50,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 208,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 133600
+      },
+      "outcome": "accepted_verified",
+      "partition": "long",
+      "root_context_peak_tokens": 54800,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 48,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 50,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 271,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 176800
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 72400,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 64,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 66,
+      "total_input_tokens": 204800
+    },
+    {
+      "arm": "context_offloading_only",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 272,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 176800
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 72400,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 64,
+        "max_depth_observed": 0,
+        "max_fanout_observed": 0,
+        "total_subcalls": 0
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 66,
+      "total_input_tokens": 204800
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 21,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 10920
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 2320,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 5,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 4,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 22,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 10920
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 2320,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 5,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 4,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 21,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 16120
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 2320,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 7,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 4,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 22,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 16120
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 2320,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 7,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 4,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 29,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 52440
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 2640,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 19,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 2,
+        "total_subcalls": 3
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 6,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 30,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 52440
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 2640,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 19,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 2,
+        "total_subcalls": 3
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 6,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 37,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 65360
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 2960,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 24,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 3,
+        "total_subcalls": 4
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 8,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 38,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 65360
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 2960,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 24,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 3,
+        "total_subcalls": 4
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 8,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 61,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "accepted_verified",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 62,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 161720
+      },
+      "outcome": "accepted_verified",
+      "partition": "long",
+      "root_context_peak_tokens": 3920,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 55,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 6,
+        "total_subcalls": 7
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 14,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 77,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 214760
+      },
+      "outcome": "accepted_verified",
+      "partition": "long",
+      "root_context_peak_tokens": 4560,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 73,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 8,
+        "total_subcalls": 9
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 18,
+      "total_input_tokens": 204800
+    },
+    {
+      "arm": "offloading_plus_programmatic_subcalls",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 78,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 214760
+      },
+      "outcome": "accepted_verified",
+      "partition": "long",
+      "root_context_peak_tokens": 4560,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 73,
+        "max_depth_observed": 2,
+        "max_fanout_observed": 8,
+        "total_subcalls": 9
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 18,
+      "total_input_tokens": 204800
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 25,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 12500
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 10000,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 26,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 12500
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 10000,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-1",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 8000
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 29,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 17700
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 15200,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 30,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 17700
+      },
+      "outcome": "accepted_verified",
+      "partition": "short",
+      "root_context_peak_tokens": 15200,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-short-2",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 13200
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 49,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 52500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 50000,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 50,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 52500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 50000,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-med-1",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 48000
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 57,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 64500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 62000,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 58,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 64500
+      },
+      "outcome": "accepted_verified",
+      "partition": "medium",
+      "root_context_peak_tokens": 62000,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-med-2",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 60000
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 113,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 158100
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 155600,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 114,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 158100
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 155600,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-long-1",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 153600
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 145,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 209300
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 206800,
+      "seed": 1,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 204800
+    },
+    {
+      "arm": "single_child_forward_control",
+      "checker_cost_units": 4,
+      "fault": "none",
+      "latency_ticks": 146,
+      "model_cost_tokens": {
+        "status": "measured",
+        "value": 209300
+      },
+      "outcome": "failed_context_overflow",
+      "partition": "long",
+      "root_context_peak_tokens": 206800,
+      "seed": 2,
+      "subcall_graph": {
+        "intermediate_handles_externalized": 0,
+        "max_depth_observed": 1,
+        "max_fanout_observed": 1,
+        "total_subcalls": 1
+      },
+      "task_id": "repo-agg-long-2",
+      "tool_cost_calls": 2,
+      "total_input_tokens": 204800
+    }
+  ],
+  "paper_ref": "arxiv:2512.24601v3",
+  "partition_summaries": [
+    {
+      "accepted": 4,
+      "arm": "conventional_appended_context",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 30,
+        "min_ticks": 23,
+        "p50_ticks": 24,
+        "p95_ticks": 30,
+        "p99_ticks": 30,
+        "sample_count": 4
+      },
+      "max_depth": 0,
+      "max_fanout": 0,
+      "partition": "short",
+      "peak_root_context_tokens": 15200,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "conventional_appended_context",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 72,
+        "min_ticks": 59,
+        "p50_ticks": 60,
+        "p95_ticks": 72,
+        "p99_ticks": 72,
+        "sample_count": 4
+      },
+      "max_depth": 0,
+      "max_fanout": 0,
+      "partition": "medium",
+      "peak_root_context_tokens": 62000,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 0,
+      "arm": "conventional_appended_context",
+      "failed_other": 0,
+      "failed_overflow": 4,
+      "latency_ticks_distribution": {
+        "max_ticks": 204,
+        "min_ticks": 155,
+        "p50_ticks": 156,
+        "p95_ticks": 204,
+        "p99_ticks": 204,
+        "sample_count": 4
+      },
+      "max_depth": 0,
+      "max_fanout": 0,
+      "partition": "long",
+      "peak_root_context_tokens": 206800,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "context_offloading_only",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 40,
+        "min_ticks": 31,
+        "p50_ticks": 32,
+        "p95_ticks": 40,
+        "p99_ticks": 40,
+        "sample_count": 4
+      },
+      "max_depth": 0,
+      "max_fanout": 0,
+      "partition": "short",
+      "peak_root_context_tokens": 8600,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "context_offloading_only",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 96,
+        "min_ticks": 79,
+        "p50_ticks": 80,
+        "p95_ticks": 96,
+        "p99_ticks": 96,
+        "sample_count": 4
+      },
+      "max_depth": 0,
+      "max_fanout": 0,
+      "partition": "medium",
+      "peak_root_context_tokens": 24000,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 2,
+      "arm": "context_offloading_only",
+      "failed_other": 0,
+      "failed_overflow": 2,
+      "latency_ticks_distribution": {
+        "max_ticks": 272,
+        "min_ticks": 207,
+        "p50_ticks": 208,
+        "p95_ticks": 272,
+        "p99_ticks": 272,
+        "sample_count": 4
+      },
+      "max_depth": 0,
+      "max_fanout": 0,
+      "partition": "long",
+      "peak_root_context_tokens": 72400,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "offloading_plus_programmatic_subcalls",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 22,
+        "min_ticks": 21,
+        "p50_ticks": 21,
+        "p95_ticks": 22,
+        "p99_ticks": 22,
+        "sample_count": 4
+      },
+      "max_depth": 1,
+      "max_fanout": 1,
+      "partition": "short",
+      "peak_root_context_tokens": 2320,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "offloading_plus_programmatic_subcalls",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 38,
+        "min_ticks": 29,
+        "p50_ticks": 30,
+        "p95_ticks": 38,
+        "p99_ticks": 38,
+        "sample_count": 4
+      },
+      "max_depth": 2,
+      "max_fanout": 3,
+      "partition": "medium",
+      "peak_root_context_tokens": 2960,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "offloading_plus_programmatic_subcalls",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 78,
+        "min_ticks": 61,
+        "p50_ticks": 62,
+        "p95_ticks": 78,
+        "p99_ticks": 78,
+        "sample_count": 4
+      },
+      "max_depth": 2,
+      "max_fanout": 8,
+      "partition": "long",
+      "peak_root_context_tokens": 4560,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "single_child_forward_control",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 30,
+        "min_ticks": 25,
+        "p50_ticks": 26,
+        "p95_ticks": 30,
+        "p99_ticks": 30,
+        "sample_count": 4
+      },
+      "max_depth": 1,
+      "max_fanout": 1,
+      "partition": "short",
+      "peak_root_context_tokens": 15200,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 4,
+      "arm": "single_child_forward_control",
+      "failed_other": 0,
+      "failed_overflow": 0,
+      "latency_ticks_distribution": {
+        "max_ticks": 58,
+        "min_ticks": 49,
+        "p50_ticks": 50,
+        "p95_ticks": 58,
+        "p99_ticks": 58,
+        "sample_count": 4
+      },
+      "max_depth": 1,
+      "max_fanout": 1,
+      "partition": "medium",
+      "peak_root_context_tokens": 62000,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "accepted": 0,
+      "arm": "single_child_forward_control",
+      "failed_other": 0,
+      "failed_overflow": 4,
+      "latency_ticks_distribution": {
+        "max_ticks": 146,
+        "min_ticks": 113,
+        "p50_ticks": 114,
+        "p95_ticks": 146,
+        "p99_ticks": 146,
+        "sample_count": 4
+      },
+      "max_depth": 1,
+      "max_fanout": 1,
+      "partition": "long",
+      "peak_root_context_tokens": 206800,
+      "planned": 4,
+      "population_conserved": true,
+      "wall_clock_latency_ms": {
+        "reason": "scripted trace ticks do not report wall-clock latency",
+        "status": "unsupported",
+        "value": null
+      }
+    }
+  ],
+  "practical_decision_threshold_pct": 25,
+  "root_and_leaf_model_identical": true,
+  "schema": "systems-lab.rlm-offloading.v1",
+  "scripted_trace_outcome": "improvement"
+}

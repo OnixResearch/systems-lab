@@ -1,0 +1,324 @@
+{
+  "default_off_unless_enabled": true,
+  "evidence_class": "bounded_contract_harness",
+  "external_runtime_status": "unavailable_external_runtime",
+  "fixture_db_label": "local-chatty-bot-fixture.sqlite",
+  "fixture_endpoint": "local-fixture://127.0.0.1:11999",
+  "local_retrieval_comparison": {
+    "article_batch_size": 20,
+    "gossip_notify_plus_pull_logical_ticks": 41,
+    "gossip_notify_plus_pull_round_trips": 20,
+    "over_plus_article_logical_ticks": 42,
+    "over_plus_article_round_trips": 21,
+    "scope_note": "Local retrieval path timing comparison only; not a re-run of systems-lab#26.",
+    "wall_clock_retrieval_ms": {
+      "reason": "wall-clock local retrieval timing requires live local renews process",
+      "status": "unsupported",
+      "value": null
+    }
+  },
+  "negative_control_broken_post_fix": {
+    "final_leftover_overview_rows": 41,
+    "leftover_overview_verdict": "failed_check",
+    "mode": "negative_control_broken_post_fix",
+    "posts_submitted": 60,
+    "reinjection_probes": [
+      {
+        "body_stored_again": true,
+        "command": "CHECK",
+        "message_id": "<chatty-005@local.fixture>",
+        "verdict": "failed_check"
+      },
+      {
+        "body_stored_again": true,
+        "command": "IHAVE",
+        "message_id": "<chatty-010@local.fixture>",
+        "verdict": "failed_check"
+      },
+      {
+        "body_stored_again": true,
+        "command": "POST",
+        "message_id": "<chatty-025@local.fixture>",
+        "verdict": "failed_check"
+      }
+    ],
+    "snapshots": [
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 20,
+        "leftover_overview_rows": 0,
+        "messages_rows": 20,
+        "overview_rows": 20,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_1_20_posts",
+        "synthetic_model_bytes": 44864
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 40,
+        "leftover_overview_rows": 0,
+        "messages_rows": 40,
+        "overview_rows": 40,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_2_40_posts",
+        "synthetic_model_bytes": 73344
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 20,
+        "leftover_overview_rows": 20,
+        "messages_rows": 20,
+        "overview_rows": 40,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_purge_cycle_1",
+        "synthetic_model_bytes": 49664
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 39,
+        "leftover_overview_rows": 21,
+        "messages_rows": 39,
+        "overview_rows": 60,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_3_60_posts_and_cancel",
+        "synthetic_model_bytes": 76960
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 19,
+        "leftover_overview_rows": 41,
+        "messages_rows": 19,
+        "overview_rows": 60,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_purge_cycle_2",
+        "synthetic_model_bytes": 53280
+      }
+    ]
+  },
+  "pinned_references": {
+    "implements_server_gc_in_systems_lab": false,
+    "modifies_issue_26_acceptance": false,
+    "renews_gc_issue": "brittonr/renews#2",
+    "renews_repo": "brittonr/renews",
+    "renews_rev": "0b1478173d7732d8dbf17944bd23f5c1bfe1ecae",
+    "systems_lab_26_cross_link": "OnixResearch/systems-lab#26"
+  },
+  "post_fix_gc_contract": {
+    "final_leftover_overview_rows": 0,
+    "leftover_overview_verdict": "passed",
+    "mode": "post_fix_gc_contract",
+    "posts_submitted": 60,
+    "reinjection_probes": [
+      {
+        "body_stored_again": false,
+        "command": "CHECK",
+        "message_id": "<chatty-005@local.fixture>",
+        "verdict": "passed"
+      },
+      {
+        "body_stored_again": false,
+        "command": "IHAVE",
+        "message_id": "<chatty-010@local.fixture>",
+        "verdict": "passed"
+      },
+      {
+        "body_stored_again": false,
+        "command": "POST",
+        "message_id": "<chatty-025@local.fixture>",
+        "verdict": "passed"
+      }
+    ],
+    "snapshots": [
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 20,
+        "leftover_overview_rows": 0,
+        "messages_rows": 20,
+        "overview_rows": 20,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_1_20_posts",
+        "synthetic_model_bytes": 44864
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 40,
+        "leftover_overview_rows": 0,
+        "messages_rows": 40,
+        "overview_rows": 40,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_2_40_posts",
+        "synthetic_model_bytes": 73344
+      },
+      {
+        "expired_history_rows": 20,
+        "group_articles_rows": 20,
+        "leftover_overview_rows": 0,
+        "messages_rows": 20,
+        "overview_rows": 20,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_purge_cycle_1",
+        "synthetic_model_bytes": 45824
+      },
+      {
+        "expired_history_rows": 21,
+        "group_articles_rows": 39,
+        "leftover_overview_rows": 0,
+        "messages_rows": 39,
+        "overview_rows": 39,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_3_60_posts_and_cancel",
+        "synthetic_model_bytes": 72928
+      },
+      {
+        "expired_history_rows": 41,
+        "group_articles_rows": 19,
+        "leftover_overview_rows": 0,
+        "messages_rows": 19,
+        "overview_rows": 19,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_purge_cycle_2",
+        "synthetic_model_bytes": 45408
+      }
+    ]
+  },
+  "pre_fix_baseline": {
+    "final_leftover_overview_rows": 41,
+    "leftover_overview_verdict": "baseline_observation",
+    "mode": "pre_fix_baseline_0b147817",
+    "posts_submitted": 60,
+    "reinjection_probes": [
+      {
+        "body_stored_again": true,
+        "command": "CHECK",
+        "message_id": "<chatty-005@local.fixture>",
+        "verdict": "baseline_observation"
+      },
+      {
+        "body_stored_again": true,
+        "command": "IHAVE",
+        "message_id": "<chatty-010@local.fixture>",
+        "verdict": "baseline_observation"
+      },
+      {
+        "body_stored_again": true,
+        "command": "POST",
+        "message_id": "<chatty-025@local.fixture>",
+        "verdict": "baseline_observation"
+      }
+    ],
+    "snapshots": [
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 20,
+        "leftover_overview_rows": 0,
+        "messages_rows": 20,
+        "overview_rows": 20,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_1_20_posts",
+        "synthetic_model_bytes": 44864
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 40,
+        "leftover_overview_rows": 0,
+        "messages_rows": 40,
+        "overview_rows": 40,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_2_40_posts",
+        "synthetic_model_bytes": 73344
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 20,
+        "leftover_overview_rows": 20,
+        "messages_rows": 20,
+        "overview_rows": 40,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_purge_cycle_1",
+        "synthetic_model_bytes": 49664
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 39,
+        "leftover_overview_rows": 21,
+        "messages_rows": 39,
+        "overview_rows": 60,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_burst_3_60_posts_and_cancel",
+        "synthetic_model_bytes": 76960
+      },
+      {
+        "expired_history_rows": 0,
+        "group_articles_rows": 19,
+        "leftover_overview_rows": 41,
+        "messages_rows": 19,
+        "overview_rows": 60,
+        "physical_sqlite_file_bytes": {
+          "reason": "physical SQLite file size requires live local renews SQLite run",
+          "status": "unsupported",
+          "value": null
+        },
+        "stage": "after_purge_cycle_2",
+        "synthetic_model_bytes": 53280
+      }
+    ]
+  },
+  "production_slime_guard_rejected": true,
+  "schema": "systems-lab.renews-sqlite-gc.v1"
+}

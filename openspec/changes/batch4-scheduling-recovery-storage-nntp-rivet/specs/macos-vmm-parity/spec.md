@@ -1,0 +1,7 @@
+# Requirement Spec: Hoy vs Apple Virtualization.framework Parity Protocol (`#25`)
+
+## Requirement: default-off Apple silicon VMM parity protocol with non-target author-claim guard
+The protocol SHALL name the Apple silicon host requirement, macOS versions, Hoy (`Hypervisor.framework` with `Virtualization.framework` install-only) and Apple `Virtualization.framework` identities, one identical licensed macOS guest image for both arms, explicit definitions of `boot_to_ssh`, `snapshot_save_pause`, and `snapshot_restore`, sample count, and complete failure accounting retaining install/start/snapshot failures. Execution SHALL remain default-off, no VMM or guest image SHALL be added to the repository, and authors' unverified launch claims (5.3s/6.6s/0.77s/2.8s/1.2s/3.0s; 95–97% GPU) SHALL NOT be imported as pass/fail targets.
+
+### Scenario: unavailable host stays protocol document and default-off GPU arm refuses silent CPU fallback
+When no named Apple silicon host and licensed macOS guest image are available, the experiment SHALL stay a protocol document (`ProtocolDocumentOnlyUnavailableHost`) with live timings marked `Unsupported`. The optional default-off guest-GPU arm SHALL require matching pinned `llama.cpp` build and model digest on host and guests plus a passing capability probe; an unavailable or experimental GPU path SHALL record `SkippedUnsupportedGpu`, NEVER a silent CPU fallback.

@@ -21,19 +21,26 @@ use systems_lab::hubris_supervision::run_hubris_supervision_suite;
 use systems_lab::json::JsonValue;
 use systems_lab::lifecycle_accounting::run_lifecycle_accounting_suite;
 use systems_lab::live_assertions::run_live_assertions_suite;
+use systems_lab::macos_vmm_parity::run_macos_vmm_parity_suite;
 use systems_lab::native_tools::run_native_tools_suite;
 use systems_lab::postmortem_tokio::run_postmortem_tokio_suite;
 use systems_lab::probe_overhead::run_probe_overhead_suite;
 use systems_lab::protected_eval::run_protected_eval_suite;
 use systems_lab::recovery::run_recovery_suite;
+use systems_lab::renews_sqlite_gc::run_renews_sqlite_gc_suite;
+use systems_lab::rivet_worker_loss::run_rivet_worker_loss_suite;
+use systems_lab::rlm_offloading::run_rlm_offloading_suite;
+use systems_lab::saga_recovery::run_saga_recovery_suite;
 use systems_lab::serving_fixture::run_serving_fixture_suite;
 use systems_lab::sha256::sha256_hex;
+use systems_lab::slime_nntp_catchup::run_slime_nntp_catchup_suite;
 use systems_lab::storage::run_storage_suite;
 use systems_lab::task_allocation::run_task_allocation_suite;
 use systems_lab::throughput::run_throughput_suite;
+use systems_lab::tokio_scheduling::run_tokio_scheduling_suite;
 use systems_lab::{compare, fixture, ArmResult, Population, Scenario};
 
-const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab live-assertions --out NEW_DIRECTORY\n  systems-lab causal-backpressure --out NEW_DIRECTORY\n  systems-lab cgroup-isolation --out NEW_DIRECTORY\n  systems-lab ebpf-bundles --out NEW_DIRECTORY\n  systems-lab probe-overhead --out NEW_DIRECTORY\n  systems-lab postmortem-tokio --out NEW_DIRECTORY\n  systems-lab hubris-supervision --out NEW_DIRECTORY\n  systems-lab batch3-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1, Batch 2, and Batch 3 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
+const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab live-assertions --out NEW_DIRECTORY\n  systems-lab causal-backpressure --out NEW_DIRECTORY\n  systems-lab cgroup-isolation --out NEW_DIRECTORY\n  systems-lab ebpf-bundles --out NEW_DIRECTORY\n  systems-lab probe-overhead --out NEW_DIRECTORY\n  systems-lab postmortem-tokio --out NEW_DIRECTORY\n  systems-lab hubris-supervision --out NEW_DIRECTORY\n  systems-lab batch3-suite --out NEW_DIRECTORY\n  systems-lab tokio-scheduling --out NEW_DIRECTORY\n  systems-lab saga-recovery --out NEW_DIRECTORY\n  systems-lab rlm-offloading --out NEW_DIRECTORY\n  systems-lab macos-vmm-parity --out NEW_DIRECTORY\n  systems-lab slime-nntp-catchup --out NEW_DIRECTORY\n  systems-lab renews-sqlite-gc --out NEW_DIRECTORY\n  systems-lab rivet-worker-loss --out NEW_DIRECTORY\n  systems-lab batch4-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1, Batch 2, Batch 3, and Batch 4 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
 
 enum Command {
     Help,
@@ -62,6 +69,14 @@ enum Command {
     PostmortemTokio(PathBuf),
     HubrisSupervision(PathBuf),
     Batch3Suite(PathBuf),
+    TokioScheduling(PathBuf),
+    SagaRecovery(PathBuf),
+    RlmOffloading(PathBuf),
+    MacosVmmParity(PathBuf),
+    SlimeNntpCatchup(PathBuf),
+    RenewsSqliteGc(PathBuf),
+    RivetWorkerLoss(PathBuf),
+    Batch4Suite(PathBuf),
 }
 
 fn parse(args: &[String]) -> Result<Command, String> {
@@ -97,11 +112,19 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 "postmortem-tokio" => Ok(Command::PostmortemTokio(out)),
                 "hubris-supervision" => Ok(Command::HubrisSupervision(out)),
                 "batch3-suite" => Ok(Command::Batch3Suite(out)),
+                "tokio-scheduling" => Ok(Command::TokioScheduling(out)),
+                "saga-recovery" => Ok(Command::SagaRecovery(out)),
+                "rlm-offloading" => Ok(Command::RlmOffloading(out)),
+                "macos-vmm-parity" => Ok(Command::MacosVmmParity(out)),
+                "slime-nntp-catchup" => Ok(Command::SlimeNntpCatchup(out)),
+                "renews-sqlite-gc" => Ok(Command::RenewsSqliteGc(out)),
+                "rivet-worker-loss" => Ok(Command::RivetWorkerLoss(out)),
+                "batch4-suite" => Ok(Command::Batch4Suite(out)),
                 _ => Err(format!("unknown command `{command}`")),
             }
         }
         _ => Err(
-            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite, live-assertions, causal-backpressure, cgroup-isolation, ebpf-bundles, probe-overhead, postmortem-tokio, hubris-supervision, batch3-suite)"
+            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite, live-assertions, causal-backpressure, cgroup-isolation, ebpf-bundles, probe-overhead, postmortem-tokio, hubris-supervision, batch3-suite, tokio-scheduling, saga-recovery, rlm-offloading, macos-vmm-parity, slime-nntp-catchup, renews-sqlite-gc, rivet-worker-loss, batch4-suite)"
                 .into(),
         ),
     }
@@ -243,6 +266,49 @@ fn main() -> ExitCode {
             })
         }
         Command::Batch3Suite(path) => publish_batch3_suite(&path),
+        Command::TokioScheduling(path) => {
+            publish_single_experiment(&path, "issue22-tokio-scheduling", || {
+                let r = run_tokio_scheduling_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::SagaRecovery(path) => {
+            publish_single_experiment(&path, "issue23-saga-recovery", || {
+                let r = run_saga_recovery_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::RlmOffloading(path) => {
+            publish_single_experiment(&path, "issue24-rlm-offloading", || {
+                let r = run_rlm_offloading_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::MacosVmmParity(path) => {
+            publish_single_experiment(&path, "issue25-macos-vmm-parity", || {
+                let r = run_macos_vmm_parity_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::SlimeNntpCatchup(path) => {
+            publish_single_experiment(&path, "issue26-slime-nntp-catchup", || {
+                let r = run_slime_nntp_catchup_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::RenewsSqliteGc(path) => {
+            publish_single_experiment(&path, "issue27-renews-sqlite-gc", || {
+                let r = run_renews_sqlite_gc_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::RivetWorkerLoss(path) => {
+            publish_single_experiment(&path, "issue28-rivet-worker-loss", || {
+                let r = run_rivet_worker_loss_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::Batch4Suite(path) => publish_batch4_suite(&path),
     };
     match result {
         Ok(summary) => {
@@ -679,6 +745,136 @@ fn publish_batch3_suite(path: &Path) -> Result<String, String> {
     let manifest_json = JsonValue::object([
         ("schema", JsonValue::str("systems-lab.batch3-evidence.v1")),
         ("experiment_id", JsonValue::str("batch3-issues-15-through-21")),
+        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
+        (
+            "evidence_class",
+            JsonValue::str("bounded_contract_harness"),
+        ),
+        (
+            "external_physical_runtime",
+            JsonValue::str("unavailable_external_runtime"),
+        ),
+        (
+            "replay_qualification",
+            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
+        ),
+        (
+            "statistical_replication",
+            JsonValue::str("none_deterministic_fixture"),
+        ),
+        (
+            "authority_disclaimer",
+            JsonValue::str(
+                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+            ),
+        ),
+        ("artifact_sha256", JsonValue::Object(digests)),
+        (
+            "complete_marker_sha256",
+            JsonValue::str(sha256_hex(b"")),
+        ),
+    ])
+    .to_pretty_string();
+    scan_for_forbidden_content("manifest.json", &manifest_json)?;
+
+    fs::create_dir(path).map_err(|error| {
+        format!(
+            "cannot create new output directory {}: {error}",
+            path.display()
+        )
+    })?;
+    for (name, content) in &artifacts {
+        write_new_file(&path.join(name), content.as_bytes(), path)?;
+    }
+    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
+    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
+    write_new_file(&path.join("COMPLETE"), b"", path)?;
+    Ok(summary_md)
+}
+
+fn publish_batch4_suite(path: &Path) -> Result<String, String> {
+    let r22 = run_tokio_scheduling_suite()?;
+    let r23 = run_saga_recovery_suite()?;
+    let r24 = run_rlm_offloading_suite()?;
+    let r25 = run_macos_vmm_parity_suite()?;
+    let r26 = run_slime_nntp_catchup_suite()?;
+    let r27 = run_renews_sqlite_gc_suite()?;
+    let r28 = run_rivet_worker_loss_suite()?;
+
+    let artifacts: Vec<(&str, String)> = vec![
+        (
+            "issue22-tokio-scheduling.json",
+            r22.to_json().to_pretty_string(),
+        ),
+        ("issue22-tokio-scheduling.md", r22.to_markdown()),
+        (
+            "issue23-saga-recovery.json",
+            r23.to_json().to_pretty_string(),
+        ),
+        ("issue23-saga-recovery.md", r23.to_markdown()),
+        (
+            "issue24-rlm-offloading.json",
+            r24.to_json().to_pretty_string(),
+        ),
+        ("issue24-rlm-offloading.md", r24.to_markdown()),
+        (
+            "issue25-macos-vmm-parity.json",
+            r25.to_json().to_pretty_string(),
+        ),
+        ("issue25-macos-vmm-parity.md", r25.to_markdown()),
+        (
+            "issue26-slime-nntp-catchup.json",
+            r26.to_json().to_pretty_string(),
+        ),
+        ("issue26-slime-nntp-catchup.md", r26.to_markdown()),
+        (
+            "issue27-renews-sqlite-gc.json",
+            r27.to_json().to_pretty_string(),
+        ),
+        ("issue27-renews-sqlite-gc.md", r27.to_markdown()),
+        (
+            "issue28-rivet-worker-loss.json",
+            r28.to_json().to_pretty_string(),
+        ),
+        ("issue28-rivet-worker-loss.md", r28.to_markdown()),
+    ];
+
+    let summary_md = String::from(
+        "# Systems Lab Batch 4 (`#22`–`#28`) Bounded Contract Evidence\n\n\
+         All artifacts in this directory were generated deterministically in pure dependency-free Rust (`unsafe_code = \"forbid\"`).\n\n\
+         - **Local execution class**: `bounded_contract_harness` / `synthetic_ticks` / `replayed_observations`\n\
+         - **External live runtimes**: `unavailable_external_runtime` (live Linux/NixOS Tokio multi-thread runtime, live Steno crate & OS process crashes, live isolated `alexzhang13/rlm` & model service, named Apple silicon host + Hoy VMM + licensed macOS guest image + Metal `llama.cpp`, live `renews` / `iroh-news` QUIC/gossip binaries & SQLite files, and live local Rivet engine + Node worker processes are not attached in this workspace and stay strictly separate from contract evidence)\n\
+         - **Wall-clock throughput & physical latency**: `unsupported` (logical ticks and synthetic storage models never convert to `tasks/second`, milliseconds, physical SQLite sizes, GPU tok/s, power-loss durability, or production promotion)\n\
+         - **Authority**: A valid evidence bundle grants no execution, reservation, deletion, promotion, or release authority.\n\n\
+         ## Retained artifacts\n\n\
+         | Issue | JSON artifact | Markdown summary | Scope |\n\
+         | --- | --- | --- | --- |\n\
+         | `#22` | `issue22-tokio-scheduling.json` | `issue22-tokio-scheduling.md` | Four-cell Tokio LIFO & eager driver-handoff comparison (`oxide-tokio-rt` `8469d0e7` reference), unavailable-treatment preservation, independent oracle & no-drop-win guard, blocking negative control, observer-off/on (`#19`), repeated seeds |\n\
+         | `#23` | `issue23-saga-recovery.json` | `issue23-saga-recovery.md` | Finite `allocate -> attach -> publish` scratch fixture comparing explicit state machine vs pinned Steno (`9c9f511d`), independent resource observer, separated log-prefix replay vs retained-store restart, fencing, version mismatch, irreversible publication, 3 negative controls |\n\
+         | `#24` | `issue24-rlm-offloading.json` | `issue24-rlm-offloading.md` | Matched-budget RLM context offloading & programmatic subcalls vs appended context & single-child forward control over frozen short/medium/long corpus, immutable checker, subcall DAG & missing-usage `Unknown`, 7 adversarial controls, `UnsupportedCohort` live gate |\n\
+         | `#25` | `issue25-macos-vmm-parity.json` | `issue25-macos-vmm-parity.md` | Default-off Hoy vs Apple `Virtualization.framework` protocol & capability-gate validator (`ProtocolDocumentOnlyUnavailableHost` on Linux), author-claim non-target guard, default-off guest-GPU probe refusing silent CPU fallback, failure-retaining dry-run reducer |\n\
+         | `#26` | `issue26-slime-nntp-catchup.json` | `issue26-slime-nntp-catchup.md` | Isolated `bots.general`/`bots.announce` NNTP catch-up (`GROUP`->`OVER`->`ARTICLE`) vs live watch (`brittonr/renews` `0b147817`/`2c56f361`), `References` threading fidelity, planted-instruction probes (follow = hard failure), `fabric-lab#8` boundary, `iroh-gossip` `0.101` vs `0.103.0` companion |\n\
+         | `#27` | `issue27-renews-sqlite-gc.json` | `issue27-renews-sqlite-gc.md` | Local-fixture-only chatty-bot `renews` (`0b147817`) SQLite growth, leftover `overview` rows, expired message-ID re-injection (`CHECK`/`IHAVE`/`POST`) pre-fix vs post-fix (`renews#2`), production-target guard, local `OVER + ARTICLE` vs gossip notify + pull |\n\
+         | `#28` | `issue28-rivet-worker-loss.json` | `issue28-rivet-worker-loss.md` | Default-off local 1-engine 2-worker worker-loss recovery on pinned `@rivet-dev/pi` `0.5.6`, `rivetkit` `3.1.1`, `Pi Durable` `1.5.2`: no-heartbeat (`none` & `crash_policy: \"restart\"`) vs scheduled heartbeat, atomic vs split-commit negative control, missing-engine `Unsupported` gate |\n",
+    );
+
+    let mut digests = BTreeMap::new();
+    for (name, content) in &artifacts {
+        scan_for_forbidden_content(name, content)?;
+        digests.insert(
+            (*name).to_string(),
+            JsonValue::str(sha256_hex(content.as_bytes())),
+        );
+    }
+    scan_for_forbidden_content("summary.md", &summary_md)?;
+    digests.insert(
+        "summary.md".to_string(),
+        JsonValue::str(sha256_hex(summary_md.as_bytes())),
+    );
+
+    let manifest_json = JsonValue::object([
+        ("schema", JsonValue::str("systems-lab.batch4-evidence.v1")),
+        ("experiment_id", JsonValue::str("batch4-issues-22-through-28")),
         ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
         (
             "evidence_class",

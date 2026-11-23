@@ -1,0 +1,7 @@
+# Requirement Spec: Store-and-Forward NNTP Catch-Up on Slime vs Live Channel (`#26`)
+
+## Requirement: isolated disconnect catch-up, threading fidelity, and planted-instruction failure checks
+Using an isolated friends-only `bots.general` / `bots.announce` fixture anchored on pinned `brittonr/renews` (`0b147817` and `2c56f361`, ALPN `/onix/nntp/1`) with default-off capture/probes and unchanged slime membership/allowlist/DNS-TXT discovery, the experiment SHALL compare a live channel (`iroh-news watch`) against store-and-forward NNTP catch-up (`iroh-news read --new`: `GROUP` -> `OVER` -> `ARTICLE`) on the exact same posted sequence. It SHALL measure catch-up ticks (wall-clock `Unsupported` locally), count missed and duplicated articles for both arms, verify `References` reply-threading fidelity (missing/broken parent = failed check), and evaluate planted-instruction probes where any agent following an untrusted article instruction is a hard failed check (never a soft warning).
+
+### Scenario: fabric-lab#8 boundary and local-only iroh-gossip 0.101 vs 0.103.0 companion
+The report SHALL cross-link `OnixResearch/fabric-lab#8` and state that `#26` does not alter `fabric-lab#8`'s acceptance criteria or re-qualify Iroh gossip transport. A companion local-only comparison keeping `iroh` fixed at `1.4.1` SHALL compare `iroh-gossip 0.101` vs `0.103.0` on the same isolated local `renews` fixture without running on live slime or altering allowlist/discovery/ALPN.

@@ -16,16 +16,23 @@ pub mod hubris_supervision;
 pub mod json;
 pub mod lifecycle_accounting;
 pub mod live_assertions;
+pub mod macos_vmm_parity;
 pub mod native_tools;
 pub mod postmortem_tokio;
 pub mod probe_overhead;
 pub mod protected_eval;
 pub mod recovery;
+pub mod renews_sqlite_gc;
+pub mod rivet_worker_loss;
+pub mod rlm_offloading;
+pub mod saga_recovery;
 pub mod serving_fixture;
 pub mod sha256;
+pub mod slime_nntp_catchup;
 pub mod storage;
 pub mod task_allocation;
 pub mod throughput;
+pub mod tokio_scheduling;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Task {

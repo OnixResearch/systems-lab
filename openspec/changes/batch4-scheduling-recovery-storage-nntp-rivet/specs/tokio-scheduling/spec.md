@@ -1,0 +1,7 @@
+# Requirement Spec: Tokio LIFO and Driver Handoff Policies (`#22`)
+
+## Requirement: matched four-cell Tokio scheduling comparison with unavailable-treatment preservation
+The experiment SHALL compare pinned `tokio_default`, `disabled_lifo_only`, `eager_handoff_only`, and `combined_treatment` under identical worker count, CPU allocation, request stream, task work, timeouts, and independent accepted-result oracle, referencing `oxidecomputer/oxide-tokio-rt` (`8469d0e7`, MPL-2.0) as candidate treatments without importing the wrapper or adopting defaults. If a selected Tokio build cannot expose a treatment (e.g., missing `tokio_unstable`), that cell SHALL be recorded as `Unavailable` rather than silently altering the baseline.
+
+### Scenario: contention, blocking negative control, observer cost, and no-drop-win decision
+The workload SHALL include timer-sensitive requests competing with ready bursts, I/O readiness, cooperative CPU quanta with explicit yields, and a separately labeled non-yielding blocking negative control that no scheduler setting rescues. Exceeded deadlines SHALL be classified as failures and retained in all denominators and raw per-request records. Any faster cell that drops accepted work SHALL NOT win. Observer-off vs observer-on controls (`#19`) and consumer runtime callback preservation SHALL be recorded across repeated seeds, ending with an explicit `Supported`, `Rejected`, or `Inconclusive` workload decision while keeping live Linux/NixOS wall-clock claims `UnavailableExternalRuntime`.

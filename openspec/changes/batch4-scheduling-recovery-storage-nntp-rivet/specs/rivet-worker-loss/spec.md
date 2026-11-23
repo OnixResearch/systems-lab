@@ -1,0 +1,7 @@
+# Requirement Spec: Default-Off Worker-Loss Recovery on Pinned Rivet and Pi Durable (`#28`)
+
+## Requirement: pinned local one-engine two-worker fault protocol with unsupported-gap gate
+The protocol SHALL pin `@rivet-dev/pi` `0.5.6` (`88392beec41fafe0673b3f797bae92a2c1313754`), `rivetkit` `3.1.1` (`319e4d2940089bc6db42d2f99c6d83dcd33aaa3a`), and `Pi Durable` `1.5.2` (`b4afdddf44e059c67ccf5097e5317d913521b470`) in a default-off local one-engine two-worker scripted-model topology with atomic `(tick_record, progress)` storage commits, documented fault schedule, observation windows, and tick-counting rules. Any missing local engine, missing pinned package, or reconstructed-spike gap SHALL be classified as `Unsupported` — never as a pass or confirmation of unverified blog claims.
+
+### Scenario: no-heartbeat vs crash_policy restart vs durable heartbeat and split-commit negative control
+After forced worker kill, the suite SHALL record without heartbeat (both without and with `crash_policy: "restart"`) whether work on the dead worker continues on its own, stays at its last committed tick, or resumes only after an explicit call; then with a scheduled durable heartbeat verify whether unfinished work resumes on the surviving worker with zero missing or repeated ticks. A split non-atomic commit negative control SHALL expose missing or repeated ticks. Reports SHALL disclaim power-loss durability, network partitions, Rivet Cloud, and general exactly-once/fencing guarantees, and preserve `#11`, `aspen#20`, and `lattice#12` boundaries.

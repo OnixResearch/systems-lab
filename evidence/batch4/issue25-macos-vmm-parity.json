@@ -1,0 +1,112 @@
+{
+  "contract_dry_run_reducer_check": [
+    {
+      "arm": "apple_virtualization_framework",
+      "completed_valid": 2,
+      "failed_install": 0,
+      "failed_other": 0,
+      "failed_start": 1,
+      "median_synthetic_boot_ticks": 62,
+      "median_synthetic_pause_ticks": 22,
+      "median_synthetic_restore_ticks": 26,
+      "planned_runs": 3,
+      "population_conserved": true
+    },
+    {
+      "arm": "hoy_hypervisor_framework",
+      "completed_valid": 2,
+      "failed_install": 1,
+      "failed_other": 0,
+      "failed_start": 0,
+      "median_synthetic_boot_ticks": 47,
+      "median_synthetic_pause_ticks": 11,
+      "median_synthetic_restore_ticks": 15,
+      "planned_runs": 3,
+      "population_conserved": true
+    }
+  ],
+  "evidence_class": "bounded_contract_harness",
+  "execution_default_off": true,
+  "external_runtime_status": "unavailable_external_runtime",
+  "gpu_probe_controls": [
+    {
+      "control": "default_off_gpu_arm",
+      "outcome": "disabled_default_off",
+      "reason": "optional guest-GPU arm is default-off"
+    },
+    {
+      "control": "unavailable_or_experimental_gpu_recorded_as_skip",
+      "outcome": "skipped_unsupported_gpu",
+      "reason": "unavailable or experimental guest GPU path recorded as skip, never silent CPU fallback"
+    },
+    {
+      "control": "negative_control_silent_cpu_fallback_rejected",
+      "outcome": "rejected_silent_cpu_fallback",
+      "reason": "silent CPU fallback when Metal/GPU probe fails is forbidden; must record SkippedUnsupportedGpu"
+    },
+    {
+      "control": "negative_control_llama_cpp_version_mismatch_rejected",
+      "outcome": "rejected_pinned_asset_mismatch",
+      "reason": "host and guest must pin identical non-empty llama.cpp revision and model SHA-256"
+    }
+  ],
+  "guest_gpu_default_off": true,
+  "live_measurements": {
+    "boot_to_ssh_ms": {
+      "reason": "requires named Apple silicon host and licensed macOS guest image",
+      "status": "unsupported",
+      "value": null
+    },
+    "gpu_gen_tok_per_s": {
+      "reason": "guest-GPU arm is default-off and requires Apple silicon host capability probe",
+      "status": "unsupported",
+      "value": null
+    },
+    "gpu_prompt_tok_per_s": {
+      "reason": "guest-GPU arm is default-off and requires Apple silicon host capability probe",
+      "status": "unsupported",
+      "value": null
+    },
+    "snapshot_restore_ms": {
+      "reason": "requires named Apple silicon host and licensed macOS guest image",
+      "status": "unsupported",
+      "value": null
+    },
+    "snapshot_save_pause_ms": {
+      "reason": "requires named Apple silicon host and licensed macOS guest image",
+      "status": "unsupported",
+      "value": null
+    }
+  },
+  "non_goals": [
+    "does_not_replace_chaoscontrol_issue_5",
+    "does_not_replace_hubris_emulator_issue_21",
+    "no_vmm_security_escape_testing",
+    "no_cloud_or_linux_guest_generalization",
+    "not_a_production_admission_path_for_kiln_or_lattice"
+  ],
+  "protocol_definitions": {
+    "boot_to_ssh": "elapsed time from VMM start request until guest ssh answers authenticated probe",
+    "same_guest_image_required": true,
+    "sample_count_planned_per_arm": 5,
+    "snapshot_restore": "elapsed time from restore request until the guest is running and responsive again",
+    "snapshot_save_pause": "guest pause interval while saving a snapshot"
+  },
+  "schema": "systems-lab.macos-vmm-parity.v1",
+  "unverified_external_claims_not_targets": {
+    "author_claim_target_guard_rejected_5300ms": true,
+    "hoy_docs_url": "https://hoy.cua.ai/",
+    "hoy_launch_url": "https://hoy.cua.ai/launch",
+    "public_cua_repo_note": "trycua/cua contains Lume (Virtualization.framework), not Hoy VMM source"
+  },
+  "vmm_or_guest_image_bundled_in_repo": false,
+  "workspace_gate": {
+    "reasons": [
+      "no named Apple silicon host attached",
+      "host platform x86_64/linux is not Apple silicon macOS (aarch64/macos)",
+      "host or guest macOS version is unrecorded",
+      "no licensed macOS guest image digest available"
+    ],
+    "status": "protocol_document_only_unavailable_host"
+  }
+}

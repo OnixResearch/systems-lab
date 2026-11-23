@@ -1,0 +1,525 @@
+{
+  "arms": [
+    {
+      "agents": [
+        {
+          "agent_id": "agent-1",
+          "committed_tick_after_idle_window": 2,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": true,
+          "resumed_without_explicit_call": false,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-2",
+          "committed_tick_after_idle_window": 2,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": true,
+          "resumed_without_explicit_call": false,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-3",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-4",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        }
+      ],
+      "all_agents_exact": true,
+      "arm": "no_heartbeat_crash_policy_none",
+      "atomic_tick_progress_commit": true,
+      "crash_policy": "none",
+      "heartbeat_enabled": false,
+      "idle_observation_window_ticks": 10,
+      "kill_at_tick": 2,
+      "killed_worker": "worker-a",
+      "killed_worker_behavior": "stayed_at_last_committed_tick_until_explicit_call",
+      "surviving_worker": "worker-b",
+      "total_missing_ticks": 0,
+      "total_repeated_ticks": 0,
+      "total_unexpected_ticks": 0,
+      "wall_clock_recovery_ms": {
+        "reason": "wall-clock recovery requires live local Rivet engine and Node workers",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "agents": [
+        {
+          "agent_id": "agent-1",
+          "committed_tick_after_idle_window": 2,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": true,
+          "resumed_without_explicit_call": false,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-2",
+          "committed_tick_after_idle_window": 2,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": true,
+          "resumed_without_explicit_call": false,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-3",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-4",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        }
+      ],
+      "all_agents_exact": true,
+      "arm": "no_heartbeat_crash_policy_restart",
+      "atomic_tick_progress_commit": true,
+      "crash_policy": "restart",
+      "heartbeat_enabled": false,
+      "idle_observation_window_ticks": 10,
+      "kill_at_tick": 2,
+      "killed_worker": "worker-a",
+      "killed_worker_behavior": "stayed_at_last_committed_tick_until_explicit_call",
+      "surviving_worker": "worker-b",
+      "total_missing_ticks": 0,
+      "total_repeated_ticks": 0,
+      "total_unexpected_ticks": 0,
+      "wall_clock_recovery_ms": {
+        "reason": "wall-clock recovery requires live local Rivet engine and Node workers",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "agents": [
+        {
+          "agent_id": "agent-1",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-2",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-3",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-4",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        }
+      ],
+      "all_agents_exact": true,
+      "arm": "scheduled_heartbeat_crash_policy_restart",
+      "atomic_tick_progress_commit": true,
+      "crash_policy": "restart",
+      "heartbeat_enabled": true,
+      "idle_observation_window_ticks": 10,
+      "kill_at_tick": 2,
+      "killed_worker": "worker-a",
+      "killed_worker_behavior": "resumed_via_durable_heartbeat_on_surviving_worker",
+      "surviving_worker": "worker-b",
+      "total_missing_ticks": 0,
+      "total_repeated_ticks": 0,
+      "total_unexpected_ticks": 0,
+      "wall_clock_recovery_ms": {
+        "reason": "wall-clock recovery requires live local Rivet engine and Node workers",
+        "status": "unsupported",
+        "value": null
+      }
+    },
+    {
+      "agents": [
+        {
+          "agent_id": "agent-1",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [
+            3
+          ],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": false,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-2",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-a",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [
+            3
+          ],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": false,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-3",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        },
+        {
+          "agent_id": "agent-4",
+          "committed_tick_after_idle_window": 6,
+          "committed_tick_at_kill": 2,
+          "final_committed_tick": 6,
+          "final_worker": "worker-b",
+          "initial_worker": "worker-b",
+          "missing_ticks": [],
+          "recorded_tick_trace": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "repeated_ticks": [],
+          "resumed_after_explicit_call": false,
+          "resumed_without_explicit_call": true,
+          "target_ticks": 6,
+          "trace_exact": true,
+          "unexpected_ticks": []
+        }
+      ],
+      "all_agents_exact": false,
+      "arm": "negative_control_split_non_atomic_commit",
+      "atomic_tick_progress_commit": false,
+      "crash_policy": "restart",
+      "heartbeat_enabled": true,
+      "idle_observation_window_ticks": 10,
+      "kill_at_tick": 2,
+      "killed_worker": "worker-a",
+      "killed_worker_behavior": "tick_anomaly_detected",
+      "surviving_worker": "worker-b",
+      "total_missing_ticks": 0,
+      "total_repeated_ticks": 2,
+      "total_unexpected_ticks": 0,
+      "wall_clock_recovery_ms": {
+        "reason": "wall-clock recovery requires live local Rivet engine and Node workers",
+        "status": "unsupported",
+        "value": null
+      }
+    }
+  ],
+  "boundaries_and_disclaimers": {
+    "adds_rivet_to_molten_lattice_or_animus": false,
+    "cross_host_fencing_owner": "brittonr/aspen#20",
+    "evidence_disclaimer": "A local two-process result is not evidence of power-loss durability, network partitions, Rivet Cloud behavior, or general exactly-once/fencing guarantees.",
+    "molten_golem_issue_11_unchanged": true,
+    "workload_checkpoint_hooks_owner": "OnixResearch/lattice#12"
+  },
+  "default_off": true,
+  "evidence_class": "bounded_contract_harness",
+  "external_runtime_status": "unavailable_external_runtime",
+  "fault_schedule": {
+    "agent_placement": "agent-1, agent-2 on worker-a; agent-3, agent-4 on worker-b",
+    "fault_kind": "forced_kill_sigkill_worker_a",
+    "kill_after_committed_tick": 2,
+    "target_ticks_per_agent": 6
+  },
+  "observation_windows": {
+    "explicit_call_or_heartbeat_window_ticks": 10,
+    "extended_idle_window_ticks": 10,
+    "immediate_post_kill_window_ticks": 2,
+    "tick_counting_rule": "Every recorded tick audited against 1..=target_ticks; missing, repeated, or unexpected out-of-range ticks fail trace_exact"
+  },
+  "pinned_revisions": {
+    "pi_durable": {
+      "repo": "earendil-works/pi",
+      "revision": "b4afdddf44e059c67ccf5097e5317d913521b470",
+      "version": "1.5.2"
+    },
+    "rivet_dev_pi": {
+      "repo": "rivet-dev/agents",
+      "revision": "88392beec41fafe0673b3f797bae92a2c1313754",
+      "version": "0.5.6"
+    },
+    "rivetkit": {
+      "repo": "rivet-dev/rivet",
+      "revision": "319e4d2940089bc6db42d2f99c6d83dcd33aaa3a",
+      "version": "3.1.1"
+    }
+  },
+  "protocol_commands": {
+    "contract_harness_command": "systems-lab rivet-worker-loss --out <NEW_DIR>",
+    "live_engine_command": "unavailable_external_runtime (default-off local Rivet engine + 2 worker processes)",
+    "tick_commit_contract": "single storage transaction committing (tick_record, agent_progress) atomically"
+  },
+  "runtime_prerequisites": {
+    "confirms_blog_article": false,
+    "local_rivet_engine_present": false,
+    "pinned_packages_present": false,
+    "reason": "treated as unsupported (never pass or article confirmation): local Rivet engine unavailable; pinned @rivet-dev/pi@0.5.6 / rivetkit@3.1.1 / Pi Durable@1.5.2 unavailable; author spike source unpublished (reconstructed-spike gap)",
+    "spike_source_available": false,
+    "status": "unsupported"
+  },
+  "schema": "systems-lab.rivet-worker-loss.v1",
+  "topology": {
+    "engines": 1,
+    "model_mode": "scripted_non_network_model",
+    "uses_rivet_cloud_or_paid_api": false,
+    "workers": 2
+  }
+}

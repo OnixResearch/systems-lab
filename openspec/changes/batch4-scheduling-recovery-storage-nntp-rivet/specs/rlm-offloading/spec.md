@@ -1,0 +1,7 @@
+# Requirement Spec: RLM Context Offloading and Programmatic Subcalls (`#24`)
+
+## Requirement: matched-budget long-context harness comparison with immutable independent checker
+The experiment SHALL compare `conventional_appended_context`, `context_offloading_only`, `offloading_plus_programmatic_subcalls`, and a `single_child_forward_control` (which succeeds on short inputs and fails to scale on long inputs) over a frozen short/medium/long task corpus, holding root/leaf model configuration, tools (`#13`), fanout backpressure (`#16`), cgroup placement (`#17`), evidence, aggregate budgets, and the immutable independent checker constant. Unavailable isolated `alexzhang13/rlm` execution or model-service admission SHALL produce an `UnsupportedCohort` / `UnavailableExternalRuntime` record rather than synthetic live-model claims, and scripted trace replay SHALL remain distinct from live task solving.
+
+### Scenario: DAG/cost retention, missing-usage Unknown, and six adversarial failure modes
+Each trial SHALL retain root-context peak/growth, actual subcall DAG depth/fanout, separate model/tool/checker logical costs (missing usage kept `Unknown`, never `0`), accepted/planned populations, repeated matched seeds, regressions, and inconclusive outcomes against a pre-declared practical decision threshold. Adversarial controls SHALL cover wrong child outputs, missing evidence, excessive recursion, timeout/cancellation, stale results, and attempted checker modification.

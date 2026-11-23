@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": {
+    "issue22-tokio-scheduling.json": "92c3a79d6f92230a19464cc64e500c588bba132cf694f087a9e8bab1880d88e5",
+    "issue22-tokio-scheduling.md": "c3381a303b52c15561171bdde7fab93d74fdb3a52e6bfb422312d93bc827a68c",
+    "issue23-saga-recovery.json": "4a6d5b6a452b6df5b8b22bcdc2fe6db93660753d0441b8966abff44346a33896",
+    "issue23-saga-recovery.md": "c2f9137732f76868dd429cfd2a9fb26fc0382827a2564e4dd9293a8232bba403",
+    "issue24-rlm-offloading.json": "ef283a02ded526c75c3d276a4662cca935c4e06c0ba22625b40cdfba67703983",
+    "issue24-rlm-offloading.md": "b42c6631fba876b59e7e08803bd92d2298fc45fe150947f863b8a19dbedd3a64",
+    "issue25-macos-vmm-parity.json": "61b6da939a1544eb7d54f322d1001606f4ba2783274aef1b82fe743bd035b2de",
+    "issue25-macos-vmm-parity.md": "a716dcaa062ba0d765f9d07964b15f0480e75ebd128077547c8c960a40e861ae",
+    "issue26-slime-nntp-catchup.json": "507977f94bda69373d543c44672f5236107307903a7f901de1f9d6603ac7f9d4",
+    "issue26-slime-nntp-catchup.md": "f71d0dd60c4913302b9058a38e4cbede3c6dcf73ca53991fef93170c979c97c7",
+    "issue27-renews-sqlite-gc.json": "b456f324ac199ffb8adbe44f9820699af28448d3631dbfc72d9275a2a2a95ce1",
+    "issue27-renews-sqlite-gc.md": "b0e20aa8eee8c916d95b8fecf6d137453aaac19a07a3191c7d147bd063953961",
+    "issue28-rivet-worker-loss.json": "156419b65924f16b868a88a68ffda10b110e62aaded0ec0fb8953767f7276dc5",
+    "issue28-rivet-worker-loss.md": "75db060d4a389c66aaed0d6dc1f61364c796915e30ffcd50141b8b7bbfdb7283",
+    "summary.md": "3b90586e6b860c014d2bd29e9cfd189bec10a8a47e2bdc957032eaca7f879c24"
+  },
+  "authority_disclaimer": "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+  "complete_marker_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence_class": "bounded_contract_harness",
+  "experiment_id": "batch4-issues-22-through-28",
+  "external_physical_runtime": "unavailable_external_runtime",
+  "package_version": "0.1.0",
+  "replay_qualification": "contract_harness_trace_replay_and_deterministic_rerun_only",
+  "schema": "systems-lab.batch4-evidence.v1",
+  "statistical_replication": "none_deterministic_fixture"
+}
