@@ -19,6 +19,9 @@ use systems_lab::evidence::{run_manifest_validation_suite, scan_for_forbidden_co
 use systems_lab::fairness::run_fairness_suite;
 use systems_lab::hubris_supervision::run_hubris_supervision_suite;
 use systems_lab::json::JsonValue;
+use systems_lab::latent_wire_custody::{
+    run_latent_wire_custody_disabled_receipt, run_latent_wire_custody_suite,
+};
 use systems_lab::lifecycle_accounting::run_lifecycle_accounting_suite;
 use systems_lab::live_assertions::run_live_assertions_suite;
 use systems_lab::macos_vmm_parity::run_macos_vmm_parity_suite;
@@ -40,7 +43,7 @@ use systems_lab::throughput::run_throughput_suite;
 use systems_lab::tokio_scheduling::run_tokio_scheduling_suite;
 use systems_lab::{compare, fixture, ArmResult, Population, Scenario};
 
-const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab live-assertions --out NEW_DIRECTORY\n  systems-lab causal-backpressure --out NEW_DIRECTORY\n  systems-lab cgroup-isolation --out NEW_DIRECTORY\n  systems-lab ebpf-bundles --out NEW_DIRECTORY\n  systems-lab probe-overhead --out NEW_DIRECTORY\n  systems-lab postmortem-tokio --out NEW_DIRECTORY\n  systems-lab hubris-supervision --out NEW_DIRECTORY\n  systems-lab batch3-suite --out NEW_DIRECTORY\n  systems-lab tokio-scheduling --out NEW_DIRECTORY\n  systems-lab saga-recovery --out NEW_DIRECTORY\n  systems-lab rlm-offloading --out NEW_DIRECTORY\n  systems-lab macos-vmm-parity --out NEW_DIRECTORY\n  systems-lab slime-nntp-catchup --out NEW_DIRECTORY\n  systems-lab renews-sqlite-gc --out NEW_DIRECTORY\n  systems-lab rivet-worker-loss --out NEW_DIRECTORY\n  systems-lab batch4-suite --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1, Batch 2, Batch 3, and Batch 4 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
+const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab live-assertions --out NEW_DIRECTORY\n  systems-lab causal-backpressure --out NEW_DIRECTORY\n  systems-lab cgroup-isolation --out NEW_DIRECTORY\n  systems-lab ebpf-bundles --out NEW_DIRECTORY\n  systems-lab probe-overhead --out NEW_DIRECTORY\n  systems-lab postmortem-tokio --out NEW_DIRECTORY\n  systems-lab hubris-supervision --out NEW_DIRECTORY\n  systems-lab batch3-suite --out NEW_DIRECTORY\n  systems-lab tokio-scheduling --out NEW_DIRECTORY\n  systems-lab saga-recovery --out NEW_DIRECTORY\n  systems-lab rlm-offloading --out NEW_DIRECTORY\n  systems-lab macos-vmm-parity --out NEW_DIRECTORY\n  systems-lab slime-nntp-catchup --out NEW_DIRECTORY\n  systems-lab renews-sqlite-gc --out NEW_DIRECTORY\n  systems-lab rivet-worker-loss --out NEW_DIRECTORY\n  systems-lab batch4-suite --out NEW_DIRECTORY\n  systems-lab latent-wire-custody [--enable-experiment] --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1, Batch 2, Batch 3, and Batch 4 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
 
 enum Command {
     Help,
@@ -77,6 +80,10 @@ enum Command {
     RenewsSqliteGc(PathBuf),
     RivetWorkerLoss(PathBuf),
     Batch4Suite(PathBuf),
+    LatentWireCustody {
+        out: PathBuf,
+        enable_experiment: bool,
+    },
 }
 
 fn parse(args: &[String]) -> Result<Command, String> {
@@ -120,11 +127,39 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 "renews-sqlite-gc" => Ok(Command::RenewsSqliteGc(out)),
                 "rivet-worker-loss" => Ok(Command::RivetWorkerLoss(out)),
                 "batch4-suite" => Ok(Command::Batch4Suite(out)),
+                "latent-wire-custody" => Ok(Command::LatentWireCustody {
+                    out,
+                    enable_experiment: false,
+                }),
                 _ => Err(format!("unknown command `{command}`")),
             }
         }
+        [command, flag1, flag2, path]
+            if command == "latent-wire-custody"
+                && flag1 == "--enable-experiment"
+                && flag2 == "--out"
+                && !path.is_empty()
+                && !path.starts_with('-') =>
+        {
+            Ok(Command::LatentWireCustody {
+                out: PathBuf::from(path),
+                enable_experiment: true,
+            })
+        }
+        [command, flag1, path, flag2]
+            if command == "latent-wire-custody"
+                && flag1 == "--out"
+                && !path.is_empty()
+                && !path.starts_with('-')
+                && flag2 == "--enable-experiment" =>
+        {
+            Ok(Command::LatentWireCustody {
+                out: PathBuf::from(path),
+                enable_experiment: true,
+            })
+        }
         _ => Err(
-            "expected `<subcommand> --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite, live-assertions, causal-backpressure, cgroup-isolation, ebpf-bundles, probe-overhead, postmortem-tokio, hubris-supervision, batch3-suite, tokio-scheduling, saga-recovery, rlm-offloading, macos-vmm-parity, slime-nntp-catchup, renews-sqlite-gc, rivet-worker-loss, batch4-suite)"
+            "expected `<subcommand> [--enable-experiment] --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite, live-assertions, causal-backpressure, cgroup-isolation, ebpf-bundles, probe-overhead, postmortem-tokio, hubris-supervision, batch3-suite, tokio-scheduling, saga-recovery, rlm-offloading, macos-vmm-parity, slime-nntp-catchup, renews-sqlite-gc, rivet-worker-loss, batch4-suite, latent-wire-custody)"
                 .into(),
         ),
     }
@@ -309,6 +344,23 @@ fn main() -> ExitCode {
             })
         }
         Command::Batch4Suite(path) => publish_batch4_suite(&path),
+        Command::LatentWireCustody {
+            out,
+            enable_experiment,
+        } => {
+            if enable_experiment {
+                publish_single_experiment(&out, "latent-wire-custody", || {
+                    let r = run_latent_wire_custody_suite()?;
+                    Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+                })
+            } else {
+                publish_single_experiment(
+                    &out,
+                    "latent-wire-custody-disabled",
+                    run_latent_wire_custody_disabled_receipt,
+                )
+            }
+        }
     };
     match result {
         Ok(summary) => {

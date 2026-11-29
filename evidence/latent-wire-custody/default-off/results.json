@@ -1,0 +1,8 @@
+{
+  "default_off": true,
+  "episodes_verified": 0,
+  "experiment_enabled": false,
+  "schema": "systems-lab.latent-wire-custody.v1",
+  "scope": "Default-off Wave Z5/Z8 latent wire & 3-Spark custody experiment; pass --enable-experiment to execute.",
+  "status": "experiment_disabled"
+}

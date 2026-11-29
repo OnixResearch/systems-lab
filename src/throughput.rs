@@ -981,7 +981,7 @@ pub fn run_throughput_suite() -> Result<ThroughputSuiteReport, String> {
     )?;
 
     // Multi-request agent trace replay suite (TensorRT-LLM blog27 profile)
-    let jobs = vec![
+    let jobs = [
         AgentTraceJob {
             job_id: "job-accepted-3req".into(),
             task_id: "wt-0".into(),

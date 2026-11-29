@@ -14,6 +14,7 @@ pub mod fairness;
 pub mod fixture;
 pub mod hubris_supervision;
 pub mod json;
+pub mod latent_wire_custody;
 pub mod lifecycle_accounting;
 pub mod live_assertions;
 pub mod macos_vmm_parity;

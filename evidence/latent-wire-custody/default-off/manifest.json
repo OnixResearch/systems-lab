@@ -1,0 +1,13 @@
+{
+  "artifact_sha256": {
+    "results.json": "c4a81d22e115388e0be946b9aaac6c71d9900e9fe18efd153248da80878677be",
+    "summary.md": "3f686c18aee03c3a58f6ae65ada4cbc341b3e614dda82b3b3b05a3fbce843882"
+  },
+  "authority_disclaimer": "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+  "complete_marker_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence_class": "bounded_contract_harness",
+  "experiment_id": "latent-wire-custody-disabled",
+  "external_physical_runtime": "unavailable_external_runtime",
+  "package_version": "0.1.0",
+  "schema": "systems-lab.evidence-bundle.v1"
+}
