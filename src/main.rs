@@ -11,6 +11,16 @@ use std::process::ExitCode;
 use systems_lab::artifact_readiness::run_artifact_readiness_suite;
 use systems_lab::causal_backpressure::run_causal_backpressure_suite;
 use systems_lab::cgroup_isolation::run_cgroup_isolation_suite;
+use systems_lab::checkpoint_custody::{
+    run_checkpoint_custody_suite, AuditVerdict, HealthProbePhase, HealthProbePolicy,
+    ObservedTargetState, DEFAULT_LINK_BANDWIDTH_MBPS, DEFAULT_MAX_TRANSFER_BYTES,
+    DEFAULT_TRANSFER_TIMEOUT_SECS,
+};
+use systems_lab::checkpoint_custody_shell::{
+    execute_audit_checkpoint_custody, execute_plan_health_probe, execute_snapshot_checkpoint,
+    AuditCommandConfig, HashMode, HealthProbeCommandConfig, ProtectedHardlinksFlag,
+    SnapshotCommandConfig,
+};
 use systems_lab::composition::run_composition_pilot;
 use systems_lab::distributed_serving::run_distributed_serving_suite;
 use systems_lab::durable_benchmark::run_durable_benchmark_suite;
@@ -43,7 +53,7 @@ use systems_lab::throughput::run_throughput_suite;
 use systems_lab::tokio_scheduling::run_tokio_scheduling_suite;
 use systems_lab::{compare, fixture, ArmResult, Population, Scenario};
 
-const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab live-assertions --out NEW_DIRECTORY\n  systems-lab causal-backpressure --out NEW_DIRECTORY\n  systems-lab cgroup-isolation --out NEW_DIRECTORY\n  systems-lab ebpf-bundles --out NEW_DIRECTORY\n  systems-lab probe-overhead --out NEW_DIRECTORY\n  systems-lab postmortem-tokio --out NEW_DIRECTORY\n  systems-lab hubris-supervision --out NEW_DIRECTORY\n  systems-lab batch3-suite --out NEW_DIRECTORY\n  systems-lab tokio-scheduling --out NEW_DIRECTORY\n  systems-lab saga-recovery --out NEW_DIRECTORY\n  systems-lab rlm-offloading --out NEW_DIRECTORY\n  systems-lab macos-vmm-parity --out NEW_DIRECTORY\n  systems-lab slime-nntp-catchup --out NEW_DIRECTORY\n  systems-lab renews-sqlite-gc --out NEW_DIRECTORY\n  systems-lab rivet-worker-loss --out NEW_DIRECTORY\n  systems-lab batch4-suite --out NEW_DIRECTORY\n  systems-lab latent-wire-custody [--enable-experiment] --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1, Batch 2, Batch 3, and Batch 4 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
+const HELP: &str = "Systems Lab: reproducible composition experiments\n\nUsage:\n  systems-lab benchmark --out NEW_DIRECTORY\n  systems-lab serving-fixture --out NEW_DIRECTORY\n  systems-lab composition --out NEW_DIRECTORY\n  systems-lab throughput --out NEW_DIRECTORY\n  systems-lab fairness --out NEW_DIRECTORY\n  systems-lab recovery --out NEW_DIRECTORY\n  systems-lab storage --out NEW_DIRECTORY\n  systems-lab manifest-check --out NEW_DIRECTORY\n  systems-lab batch1-suite --out NEW_DIRECTORY\n  systems-lab distributed-serving --out NEW_DIRECTORY\n  systems-lab protected-eval --out NEW_DIRECTORY\n  systems-lab lifecycle-accounting --out NEW_DIRECTORY\n  systems-lab durable-benchmark --out NEW_DIRECTORY\n  systems-lab artifact-readiness --out NEW_DIRECTORY\n  systems-lab native-tools --out NEW_DIRECTORY\n  systems-lab task-allocation --out NEW_DIRECTORY\n  systems-lab batch2-suite --out NEW_DIRECTORY\n  systems-lab live-assertions --out NEW_DIRECTORY\n  systems-lab causal-backpressure --out NEW_DIRECTORY\n  systems-lab cgroup-isolation --out NEW_DIRECTORY\n  systems-lab ebpf-bundles --out NEW_DIRECTORY\n  systems-lab probe-overhead --out NEW_DIRECTORY\n  systems-lab postmortem-tokio --out NEW_DIRECTORY\n  systems-lab hubris-supervision --out NEW_DIRECTORY\n  systems-lab batch3-suite --out NEW_DIRECTORY\n  systems-lab tokio-scheduling --out NEW_DIRECTORY\n  systems-lab saga-recovery --out NEW_DIRECTORY\n  systems-lab rlm-offloading --out NEW_DIRECTORY\n  systems-lab macos-vmm-parity --out NEW_DIRECTORY\n  systems-lab slime-nntp-catchup --out NEW_DIRECTORY\n  systems-lab renews-sqlite-gc --out NEW_DIRECTORY\n  systems-lab rivet-worker-loss --out NEW_DIRECTORY\n  systems-lab batch4-suite --out NEW_DIRECTORY\n  systems-lab latent-wire-custody [--enable-experiment] --out NEW_DIRECTORY\n  systems-lab checkpoint-custody-suite --out NEW_DIRECTORY\n  systems-lab snapshot-checkpoint --dir DIR [--label LABEL] [--hash-mode full|manifests-only] --out NEW_DIRECTORY\n  systems-lab audit-checkpoint-custody --base-dir DIR --clone-dir DIR [options...] --out NEW_DIRECTORY\n  systems-lab plan-health-probe --phase pre-restart|post-restart --requested-model LABEL --observed STATE [options...] --out NEW_DIRECTORY\n  systems-lab --help\n\nThe output directory must not exist; its parent must exist.\n`benchmark` writes inputs.json, results.json, summary.md, then COMPLETE.\nBatch 1, Batch 2, Batch 3, and Batch 4 commands write bounded JSON/Markdown artifacts, manifest.json (SHA-256), then COMPLETE.\nAll local timings are simulated logical ticks or bounded contract harnesses, not live physical latency.\n";
 
 enum Command {
     Help,
@@ -84,9 +94,410 @@ enum Command {
         out: PathBuf,
         enable_experiment: bool,
     },
+    CheckpointCustodySuite(PathBuf),
+    SnapshotCheckpoint(SnapshotCommandConfig),
+    AuditCheckpointCustody(Box<AuditCommandConfig>),
+    PlanHealthProbe(HealthProbeCommandConfig),
+}
+
+fn next_flag_value<'a>(args: &'a [String], idx: &mut usize, flag: &str) -> Result<&'a str, String> {
+    let next_idx = *idx + 1;
+    let Some(val) = args.get(next_idx) else {
+        return Err(format!("missing value for `{flag}`"));
+    };
+    if val.is_empty() || val.starts_with('-') {
+        return Err(format!("invalid value `{val}` for `{flag}`"));
+    }
+    *idx = next_idx + 1;
+    Ok(val.as_str())
+}
+
+fn parse_bool_flag(raw: &str, flag: &str) -> Result<bool, String> {
+    match raw {
+        "true" | "1" => Ok(true),
+        "false" | "0" => Ok(false),
+        _ => Err(format!(
+            "invalid boolean `{raw}` for `{flag}` (use true|false)"
+        )),
+    }
+}
+
+fn parse_hash_mode_flag(raw: &str) -> Result<HashMode, String> {
+    match raw {
+        "full" => Ok(HashMode::Full),
+        "manifests-only" => Ok(HashMode::ManifestsOnly),
+        _ => Err(format!(
+            "invalid --hash-mode `{raw}` (expected `full` or `manifests-only`)"
+        )),
+    }
+}
+
+fn parse_protected_hardlinks_flag(raw: &str) -> Result<ProtectedHardlinksFlag, String> {
+    match raw {
+        "auto" => Ok(ProtectedHardlinksFlag::Auto),
+        "enforced" => Ok(ProtectedHardlinksFlag::Enforced),
+        "disabled" => Ok(ProtectedHardlinksFlag::Disabled),
+        _ => Err(format!(
+            "invalid --protected-hardlinks `{raw}` (expected `auto`, `enforced`, or `disabled`)"
+        )),
+    }
+}
+
+fn parse_snapshot_checkpoint(args: &[String]) -> Result<Command, String> {
+    let mut dir: Option<PathBuf> = None;
+    let mut label = String::from("checkpoint");
+    let mut hash_mode = HashMode::Full;
+    let mut out: Option<PathBuf> = None;
+
+    let mut i = 0usize;
+    while i < args.len() {
+        let flag = args[i].as_str();
+        match flag {
+            "--dir" => dir = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
+            "--label" => label = next_flag_value(args, &mut i, flag)?.to_string(),
+            "--hash-mode" => {
+                hash_mode = parse_hash_mode_flag(next_flag_value(args, &mut i, flag)?)?
+            }
+            "--out" => out = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
+            other => return Err(format!("unknown flag `{other}` for `snapshot-checkpoint`")),
+        }
+    }
+
+    let dir = dir.ok_or_else(|| "snapshot-checkpoint requires `--dir DIR`".to_string())?;
+    let out =
+        out.ok_or_else(|| "snapshot-checkpoint requires `--out NEW_DIRECTORY`".to_string())?;
+    Ok(Command::SnapshotCheckpoint(SnapshotCommandConfig {
+        dir,
+        label,
+        hash_mode,
+        out,
+    }))
+}
+
+fn parse_audit_checkpoint_custody(args: &[String]) -> Result<Command, String> {
+    let mut base_dir: Option<PathBuf> = None;
+    let mut clone_dir: Option<PathBuf> = None;
+    let mut base_label = String::from("base");
+    let mut clone_label = String::from("clone");
+    let mut parent_before_manifest: Option<PathBuf> = None;
+    let mut parent_after_dir: Option<PathBuf> = None;
+    let mut clone_manifest_override: Option<PathBuf> = None;
+    let mut caller_uid: Option<u32> = None;
+    let mut protected_hardlinks = ProtectedHardlinksFlag::Auto;
+    let mut hash_mode = HashMode::Full;
+    let mut required_clone_files: Vec<String> = Vec::new();
+    let mut no_default_required = false;
+    let mut max_transfer_bytes = DEFAULT_MAX_TRANSFER_BYTES;
+    let mut link_bandwidth_mbps = DEFAULT_LINK_BANDWIDTH_MBPS;
+    let mut transfer_timeout_secs = DEFAULT_TRANSFER_TIMEOUT_SECS;
+
+    let default_hp = HealthProbePolicy::dual_spark_vllm_default();
+    let mut connect_timeout_secs = default_hp.connect_timeout_secs();
+    let mut request_timeout_secs = default_hp.request_timeout_secs();
+    let mut subprocess_guard_slack_secs = default_hp.subprocess_guard_slack_secs();
+    let mut poll_interval_secs = default_hp.poll_interval_secs();
+    let mut overall_deadline_secs = default_hp.overall_deadline_secs();
+    let mut reuse_hot_target = default_hp.reuse_hot_target();
+    let mut out: Option<PathBuf> = None;
+
+    let mut i = 0usize;
+    while i < args.len() {
+        let flag = args[i].as_str();
+        match flag {
+            "--base-dir" => base_dir = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
+            "--clone-dir" => clone_dir = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
+            "--base-label" => base_label = next_flag_value(args, &mut i, flag)?.to_string(),
+            "--clone-label" => clone_label = next_flag_value(args, &mut i, flag)?.to_string(),
+            "--parent-before-manifest" => {
+                parent_before_manifest = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?));
+            }
+            "--parent-after-dir" => {
+                parent_after_dir = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?));
+            }
+            "--clone-manifest" => {
+                clone_manifest_override = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?));
+            }
+            "--caller-uid" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                caller_uid = Some(
+                    raw.parse::<u32>()
+                        .map_err(|_| format!("invalid --caller-uid `{raw}`"))?,
+                );
+            }
+            "--protected-hardlinks" => {
+                protected_hardlinks =
+                    parse_protected_hardlinks_flag(next_flag_value(args, &mut i, flag)?)?;
+            }
+            "--hash-mode" => {
+                hash_mode = parse_hash_mode_flag(next_flag_value(args, &mut i, flag)?)?;
+            }
+            "--require-file" => {
+                required_clone_files.push(next_flag_value(args, &mut i, flag)?.to_string());
+            }
+            "--no-default-required-files" => {
+                no_default_required = true;
+                i += 1;
+            }
+            "--max-transfer-bytes" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                max_transfer_bytes = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --max-transfer-bytes `{raw}`"))?;
+            }
+            "--link-bandwidth-mbps" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                link_bandwidth_mbps = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --link-bandwidth-mbps `{raw}`"))?;
+            }
+            "--transfer-timeout-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                transfer_timeout_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --transfer-timeout-secs `{raw}`"))?;
+            }
+            "--connect-timeout-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                connect_timeout_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --connect-timeout-secs `{raw}`"))?;
+            }
+            "--request-timeout-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                request_timeout_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --request-timeout-secs `{raw}`"))?;
+            }
+            "--subprocess-guard-slack-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                subprocess_guard_slack_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --subprocess-guard-slack-secs `{raw}`"))?;
+            }
+            "--poll-interval-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                poll_interval_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --poll-interval-secs `{raw}`"))?;
+            }
+            "--overall-deadline-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                overall_deadline_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --overall-deadline-secs `{raw}`"))?;
+            }
+            "--reuse-hot-target" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                reuse_hot_target = parse_bool_flag(raw, flag)?;
+            }
+            "--out" => out = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
+            other => {
+                return Err(format!(
+                    "unknown flag `{other}` for `audit-checkpoint-custody`"
+                ))
+            }
+        }
+    }
+
+    let base_dir =
+        base_dir.ok_or_else(|| "audit-checkpoint-custody requires `--base-dir DIR`".to_string())?;
+    let clone_dir = clone_dir
+        .ok_or_else(|| "audit-checkpoint-custody requires `--clone-dir DIR`".to_string())?;
+    let out =
+        out.ok_or_else(|| "audit-checkpoint-custody requires `--out NEW_DIRECTORY`".to_string())?;
+    if required_clone_files.is_empty() && !no_default_required {
+        required_clone_files.push("model.safetensors.index.json".to_string());
+    }
+    let health_policy = HealthProbePolicy::new(
+        connect_timeout_secs,
+        request_timeout_secs,
+        subprocess_guard_slack_secs,
+        poll_interval_secs,
+        overall_deadline_secs,
+        reuse_hot_target,
+    )
+    .map_err(|e| format!("{}: {}", e.code(), e.detail()))?;
+
+    Ok(Command::AuditCheckpointCustody(Box::new(
+        AuditCommandConfig {
+            base_dir,
+            clone_dir,
+            base_label,
+            clone_label,
+            parent_before_manifest,
+            parent_after_dir,
+            clone_manifest_override,
+            caller_uid,
+            protected_hardlinks,
+            hash_mode,
+            required_clone_files,
+            max_transfer_bytes,
+            link_bandwidth_mbps,
+            transfer_timeout_secs,
+            health_policy,
+            out,
+        },
+    )))
+}
+
+fn parse_plan_health_probe(args: &[String]) -> Result<Command, String> {
+    let default_hp = HealthProbePolicy::dual_spark_vllm_default();
+    let mut connect_timeout_secs = default_hp.connect_timeout_secs();
+    let mut request_timeout_secs = default_hp.request_timeout_secs();
+    let mut subprocess_guard_slack_secs = default_hp.subprocess_guard_slack_secs();
+    let mut poll_interval_secs = default_hp.poll_interval_secs();
+    let mut overall_deadline_secs = default_hp.overall_deadline_secs();
+    let mut reuse_hot_target = default_hp.reuse_hot_target();
+
+    let mut phase: Option<HealthProbePhase> = None;
+    let mut requested_model_label: Option<String> = None;
+    let mut elapsed_secs: u64 = 0;
+    let mut observed_kind: Option<String> = None;
+    let mut served_model_label: Option<String> = None;
+    let mut container_pid: u32 = 0;
+    let mut http_status: u16 = 500;
+    let mut out: Option<PathBuf> = None;
+
+    let mut i = 0usize;
+    while i < args.len() {
+        let flag = args[i].as_str();
+        match flag {
+            "--phase" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                phase = Some(match raw {
+                    "pre-restart" => HealthProbePhase::PreRestartHotCheck,
+                    "post-restart" => HealthProbePhase::PostRestartWait,
+                    _ => {
+                        return Err(format!(
+                            "invalid --phase `{raw}` (expected `pre-restart` or `post-restart`)"
+                        ))
+                    }
+                });
+            }
+            "--requested-model" => {
+                requested_model_label = Some(next_flag_value(args, &mut i, flag)?.to_string());
+            }
+            "--elapsed-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                elapsed_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --elapsed-secs `{raw}`"))?;
+            }
+            "--observed" => {
+                observed_kind = Some(next_flag_value(args, &mut i, flag)?.to_string());
+            }
+            "--served-model" => {
+                served_model_label = Some(next_flag_value(args, &mut i, flag)?.to_string());
+            }
+            "--container-pid" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                container_pid = raw
+                    .parse::<u32>()
+                    .map_err(|_| format!("invalid --container-pid `{raw}`"))?;
+            }
+            "--http-status" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                http_status = raw
+                    .parse::<u16>()
+                    .map_err(|_| format!("invalid --http-status `{raw}`"))?;
+            }
+            "--connect-timeout-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                connect_timeout_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --connect-timeout-secs `{raw}`"))?;
+            }
+            "--request-timeout-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                request_timeout_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --request-timeout-secs `{raw}`"))?;
+            }
+            "--subprocess-guard-slack-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                subprocess_guard_slack_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --subprocess-guard-slack-secs `{raw}`"))?;
+            }
+            "--poll-interval-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                poll_interval_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --poll-interval-secs `{raw}`"))?;
+            }
+            "--overall-deadline-secs" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                overall_deadline_secs = raw
+                    .parse::<u64>()
+                    .map_err(|_| format!("invalid --overall-deadline-secs `{raw}`"))?;
+            }
+            "--reuse-hot-target" => {
+                let raw = next_flag_value(args, &mut i, flag)?;
+                reuse_hot_target = parse_bool_flag(raw, flag)?;
+            }
+            "--out" => out = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
+            other => return Err(format!("unknown flag `{other}` for `plan-health-probe`")),
+        }
+    }
+
+    let phase = phase.ok_or_else(|| {
+        "plan-health-probe requires `--phase pre-restart|post-restart`".to_string()
+    })?;
+    let requested_model_label = requested_model_label
+        .ok_or_else(|| "plan-health-probe requires `--requested-model LABEL`".to_string())?;
+    let observed_str =
+        observed_kind.ok_or_else(|| "plan-health-probe requires `--observed STATE`".to_string())?;
+    let out = out.ok_or_else(|| "plan-health-probe requires `--out NEW_DIRECTORY`".to_string())?;
+
+    let observed = match observed_str.as_str() {
+        "healthy" => ObservedTargetState::Healthy {
+            served_model_label: served_model_label.ok_or_else(|| {
+                "plan-health-probe `--observed healthy` requires `--served-model LABEL`".to_string()
+            })?,
+            container_pid,
+        },
+        "http-error" => ObservedTargetState::HttpError {
+            status_code: http_status,
+        },
+        "connection-refused" => ObservedTargetState::ConnectionRefused,
+        "timed-out" => ObservedTargetState::TimedOut,
+        "malformed" => ObservedTargetState::MalformedPayload,
+        other => {
+            return Err(format!(
+                "invalid --observed `{other}` (expected healthy|http-error|connection-refused|timed-out|malformed)"
+            ))
+        }
+    };
+
+    let policy = HealthProbePolicy::new(
+        connect_timeout_secs,
+        request_timeout_secs,
+        subprocess_guard_slack_secs,
+        poll_interval_secs,
+        overall_deadline_secs,
+        reuse_hot_target,
+    )
+    .map_err(|e| format!("{}: {}", e.code(), e.detail()))?;
+
+    Ok(Command::PlanHealthProbe(HealthProbeCommandConfig {
+        policy,
+        phase,
+        requested_model_label,
+        elapsed_secs,
+        observed,
+        out,
+    }))
 }
 
 fn parse(args: &[String]) -> Result<Command, String> {
+    if let Some((first, rest)) = args.split_first() {
+        match first.as_str() {
+            "snapshot-checkpoint" => return parse_snapshot_checkpoint(rest),
+            "audit-checkpoint-custody" => return parse_audit_checkpoint_custody(rest),
+            "plan-health-probe" => return parse_plan_health_probe(rest),
+            _ => {}
+        }
+    }
     match args {
         [arg] if arg == "--help" || arg == "-h" => Ok(Command::Help),
         [command, flag, path]
@@ -131,6 +542,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     out,
                     enable_experiment: false,
                 }),
+                "checkpoint-custody-suite" => Ok(Command::CheckpointCustodySuite(out)),
                 _ => Err(format!("unknown command `{command}`")),
             }
         }
@@ -159,7 +571,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
             })
         }
         _ => Err(
-            "expected `<subcommand> [--enable-experiment] --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite, live-assertions, causal-backpressure, cgroup-isolation, ebpf-bundles, probe-overhead, postmortem-tokio, hubris-supervision, batch3-suite, tokio-scheduling, saga-recovery, rlm-offloading, macos-vmm-parity, slime-nntp-catchup, renews-sqlite-gc, rivet-worker-loss, batch4-suite, latent-wire-custody)"
+            "expected `<subcommand> [options...] --out NEW_DIRECTORY` or `--help` (subcommands: benchmark, serving-fixture, composition, throughput, fairness, recovery, storage, manifest-check, batch1-suite, distributed-serving, protected-eval, lifecycle-accounting, durable-benchmark, artifact-readiness, native-tools, task-allocation, batch2-suite, live-assertions, causal-backpressure, cgroup-isolation, ebpf-bundles, probe-overhead, postmortem-tokio, hubris-supervision, batch3-suite, tokio-scheduling, saga-recovery, rlm-offloading, macos-vmm-parity, slime-nntp-catchup, renews-sqlite-gc, rivet-worker-loss, batch4-suite, latent-wire-custody, checkpoint-custody-suite, snapshot-checkpoint, audit-checkpoint-custody, plan-health-probe)"
                 .into(),
         ),
     }
@@ -361,6 +773,40 @@ fn main() -> ExitCode {
                 )
             }
         }
+        Command::CheckpointCustodySuite(out) => {
+            publish_single_experiment(&out, "checkpoint-custody-suite", || {
+                let r = run_checkpoint_custody_suite()?;
+                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+            })
+        }
+        Command::SnapshotCheckpoint(cfg) => execute_snapshot_checkpoint(&cfg),
+        Command::AuditCheckpointCustody(cfg) => match execute_audit_checkpoint_custody(&cfg) {
+            Ok(outcome) => {
+                print!("{}", outcome.summary_md);
+                return match outcome.verdict {
+                    AuditVerdict::Pass => ExitCode::SUCCESS,
+                    AuditVerdict::FailClosed => ExitCode::FAILURE,
+                };
+            }
+            Err(error) => {
+                eprintln!("systems-lab: {error}");
+                return ExitCode::FAILURE;
+            }
+        },
+        Command::PlanHealthProbe(cfg) => match execute_plan_health_probe(&cfg) {
+            Ok(outcome) => {
+                print!("{}", outcome.summary_md);
+                return if outcome.decision.is_fail_closed() {
+                    ExitCode::FAILURE
+                } else {
+                    ExitCode::SUCCESS
+                };
+            }
+            Err(error) => {
+                eprintln!("systems-lab: {error}");
+                return ExitCode::FAILURE;
+            }
+        },
     };
     match result {
         Ok(summary) => {

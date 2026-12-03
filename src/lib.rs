@@ -5,6 +5,8 @@ use std::collections::{BTreeSet, VecDeque};
 pub mod artifact_readiness;
 pub mod causal_backpressure;
 pub mod cgroup_isolation;
+pub mod checkpoint_custody;
+pub mod checkpoint_custody_shell;
 pub mod composition;
 pub mod distributed_serving;
 pub mod durable_benchmark;
