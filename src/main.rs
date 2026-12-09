@@ -3,8 +3,7 @@
 use std::collections::BTreeMap;
 use std::env;
 use std::fmt::Write as FmtWrite;
-use std::fs::{self, OpenOptions};
-use std::io::Write as IoWrite;
+use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -18,7 +17,7 @@ use systems_lab::checkpoint_custody::{
 };
 use systems_lab::checkpoint_custody_shell::{
     execute_audit_checkpoint_custody, execute_plan_health_probe, execute_snapshot_checkpoint,
-    AuditCommandConfig, HashMode, HealthProbeCommandConfig, ProtectedHardlinksFlag,
+    write_new_file, AuditCommandConfig, HashMode, HealthProbeCommandConfig, ProtectedHardlinksFlag,
     SnapshotCommandConfig,
 };
 use systems_lab::composition::run_composition_pilot;
@@ -112,6 +111,79 @@ fn next_flag_value<'a>(args: &'a [String], idx: &mut usize, flag: &str) -> Resul
     Ok(val.as_str())
 }
 
+fn parse_int_flag<T>(args: &[String], idx: &mut usize, flag: &str) -> Result<T, String>
+where
+    T: std::str::FromStr,
+{
+    let raw = next_flag_value(args, idx, flag)?;
+    raw.parse::<T>()
+        .map_err(|_| format!("invalid {flag} `{raw}`"))
+}
+
+struct HealthProbePolicyArgs {
+    connect_timeout_secs: u64,
+    request_timeout_secs: u64,
+    subprocess_guard_slack_secs: u64,
+    poll_interval_secs: u64,
+    overall_deadline_secs: u64,
+    reuse_hot_target: bool,
+}
+
+impl HealthProbePolicyArgs {
+    fn from_default() -> Self {
+        let default_hp = HealthProbePolicy::dual_spark_vllm_default();
+        Self {
+            connect_timeout_secs: default_hp.connect_timeout_secs(),
+            request_timeout_secs: default_hp.request_timeout_secs(),
+            subprocess_guard_slack_secs: default_hp.subprocess_guard_slack_secs(),
+            poll_interval_secs: default_hp.poll_interval_secs(),
+            overall_deadline_secs: default_hp.overall_deadline_secs(),
+            reuse_hot_target: default_hp.reuse_hot_target(),
+        }
+    }
+
+    fn try_parse_flag(
+        &mut self,
+        flag: &str,
+        args: &[String],
+        idx: &mut usize,
+    ) -> Result<bool, String> {
+        match flag {
+            "--connect-timeout-secs" => {
+                self.connect_timeout_secs = parse_int_flag(args, idx, flag)?
+            }
+            "--request-timeout-secs" => {
+                self.request_timeout_secs = parse_int_flag(args, idx, flag)?
+            }
+            "--subprocess-guard-slack-secs" => {
+                self.subprocess_guard_slack_secs = parse_int_flag(args, idx, flag)?;
+            }
+            "--poll-interval-secs" => self.poll_interval_secs = parse_int_flag(args, idx, flag)?,
+            "--overall-deadline-secs" => {
+                self.overall_deadline_secs = parse_int_flag(args, idx, flag)?;
+            }
+            "--reuse-hot-target" => {
+                let raw = next_flag_value(args, idx, flag)?;
+                self.reuse_hot_target = parse_bool_flag(raw, flag)?;
+            }
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+
+    fn build(self) -> Result<HealthProbePolicy, String> {
+        HealthProbePolicy::new(
+            self.connect_timeout_secs,
+            self.request_timeout_secs,
+            self.subprocess_guard_slack_secs,
+            self.poll_interval_secs,
+            self.overall_deadline_secs,
+            self.reuse_hot_target,
+        )
+        .map_err(|e| format!("{}: {}", e.code(), e.detail()))
+    }
+}
+
 fn parse_bool_flag(raw: &str, flag: &str) -> Result<bool, String> {
     match raw {
         "true" | "1" => Ok(true),
@@ -191,18 +263,15 @@ fn parse_audit_checkpoint_custody(args: &[String]) -> Result<Command, String> {
     let mut link_bandwidth_mbps = DEFAULT_LINK_BANDWIDTH_MBPS;
     let mut transfer_timeout_secs = DEFAULT_TRANSFER_TIMEOUT_SECS;
 
-    let default_hp = HealthProbePolicy::dual_spark_vllm_default();
-    let mut connect_timeout_secs = default_hp.connect_timeout_secs();
-    let mut request_timeout_secs = default_hp.request_timeout_secs();
-    let mut subprocess_guard_slack_secs = default_hp.subprocess_guard_slack_secs();
-    let mut poll_interval_secs = default_hp.poll_interval_secs();
-    let mut overall_deadline_secs = default_hp.overall_deadline_secs();
-    let mut reuse_hot_target = default_hp.reuse_hot_target();
+    let mut hp_args = HealthProbePolicyArgs::from_default();
     let mut out: Option<PathBuf> = None;
 
     let mut i = 0usize;
     while i < args.len() {
         let flag = args[i].as_str();
+        if hp_args.try_parse_flag(flag, args, &mut i)? {
+            continue;
+        }
         match flag {
             "--base-dir" => base_dir = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
             "--clone-dir" => clone_dir = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
@@ -217,13 +286,7 @@ fn parse_audit_checkpoint_custody(args: &[String]) -> Result<Command, String> {
             "--clone-manifest" => {
                 clone_manifest_override = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?));
             }
-            "--caller-uid" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                caller_uid = Some(
-                    raw.parse::<u32>()
-                        .map_err(|_| format!("invalid --caller-uid `{raw}`"))?,
-                );
-            }
+            "--caller-uid" => caller_uid = Some(parse_int_flag(args, &mut i, flag)?),
             "--protected-hardlinks" => {
                 protected_hardlinks =
                     parse_protected_hardlinks_flag(next_flag_value(args, &mut i, flag)?)?;
@@ -238,57 +301,10 @@ fn parse_audit_checkpoint_custody(args: &[String]) -> Result<Command, String> {
                 no_default_required = true;
                 i += 1;
             }
-            "--max-transfer-bytes" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                max_transfer_bytes = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --max-transfer-bytes `{raw}`"))?;
-            }
-            "--link-bandwidth-mbps" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                link_bandwidth_mbps = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --link-bandwidth-mbps `{raw}`"))?;
-            }
+            "--max-transfer-bytes" => max_transfer_bytes = parse_int_flag(args, &mut i, flag)?,
+            "--link-bandwidth-mbps" => link_bandwidth_mbps = parse_int_flag(args, &mut i, flag)?,
             "--transfer-timeout-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                transfer_timeout_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --transfer-timeout-secs `{raw}`"))?;
-            }
-            "--connect-timeout-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                connect_timeout_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --connect-timeout-secs `{raw}`"))?;
-            }
-            "--request-timeout-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                request_timeout_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --request-timeout-secs `{raw}`"))?;
-            }
-            "--subprocess-guard-slack-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                subprocess_guard_slack_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --subprocess-guard-slack-secs `{raw}`"))?;
-            }
-            "--poll-interval-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                poll_interval_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --poll-interval-secs `{raw}`"))?;
-            }
-            "--overall-deadline-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                overall_deadline_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --overall-deadline-secs `{raw}`"))?;
-            }
-            "--reuse-hot-target" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                reuse_hot_target = parse_bool_flag(raw, flag)?;
+                transfer_timeout_secs = parse_int_flag(args, &mut i, flag)?;
             }
             "--out" => out = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
             other => {
@@ -308,15 +324,7 @@ fn parse_audit_checkpoint_custody(args: &[String]) -> Result<Command, String> {
     if required_clone_files.is_empty() && !no_default_required {
         required_clone_files.push("model.safetensors.index.json".to_string());
     }
-    let health_policy = HealthProbePolicy::new(
-        connect_timeout_secs,
-        request_timeout_secs,
-        subprocess_guard_slack_secs,
-        poll_interval_secs,
-        overall_deadline_secs,
-        reuse_hot_target,
-    )
-    .map_err(|e| format!("{}: {}", e.code(), e.detail()))?;
+    let health_policy = hp_args.build()?;
 
     Ok(Command::AuditCheckpointCustody(Box::new(
         AuditCommandConfig {
@@ -341,13 +349,7 @@ fn parse_audit_checkpoint_custody(args: &[String]) -> Result<Command, String> {
 }
 
 fn parse_plan_health_probe(args: &[String]) -> Result<Command, String> {
-    let default_hp = HealthProbePolicy::dual_spark_vllm_default();
-    let mut connect_timeout_secs = default_hp.connect_timeout_secs();
-    let mut request_timeout_secs = default_hp.request_timeout_secs();
-    let mut subprocess_guard_slack_secs = default_hp.subprocess_guard_slack_secs();
-    let mut poll_interval_secs = default_hp.poll_interval_secs();
-    let mut overall_deadline_secs = default_hp.overall_deadline_secs();
-    let mut reuse_hot_target = default_hp.reuse_hot_target();
+    let mut hp_args = HealthProbePolicyArgs::from_default();
 
     let mut phase: Option<HealthProbePhase> = None;
     let mut requested_model_label: Option<String> = None;
@@ -361,6 +363,9 @@ fn parse_plan_health_probe(args: &[String]) -> Result<Command, String> {
     let mut i = 0usize;
     while i < args.len() {
         let flag = args[i].as_str();
+        if hp_args.try_parse_flag(flag, args, &mut i)? {
+            continue;
+        }
         match flag {
             "--phase" => {
                 let raw = next_flag_value(args, &mut i, flag)?;
@@ -377,64 +382,15 @@ fn parse_plan_health_probe(args: &[String]) -> Result<Command, String> {
             "--requested-model" => {
                 requested_model_label = Some(next_flag_value(args, &mut i, flag)?.to_string());
             }
-            "--elapsed-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                elapsed_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --elapsed-secs `{raw}`"))?;
-            }
+            "--elapsed-secs" => elapsed_secs = parse_int_flag(args, &mut i, flag)?,
             "--observed" => {
                 observed_kind = Some(next_flag_value(args, &mut i, flag)?.to_string());
             }
             "--served-model" => {
                 served_model_label = Some(next_flag_value(args, &mut i, flag)?.to_string());
             }
-            "--container-pid" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                container_pid = raw
-                    .parse::<u32>()
-                    .map_err(|_| format!("invalid --container-pid `{raw}`"))?;
-            }
-            "--http-status" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                http_status = raw
-                    .parse::<u16>()
-                    .map_err(|_| format!("invalid --http-status `{raw}`"))?;
-            }
-            "--connect-timeout-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                connect_timeout_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --connect-timeout-secs `{raw}`"))?;
-            }
-            "--request-timeout-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                request_timeout_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --request-timeout-secs `{raw}`"))?;
-            }
-            "--subprocess-guard-slack-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                subprocess_guard_slack_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --subprocess-guard-slack-secs `{raw}`"))?;
-            }
-            "--poll-interval-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                poll_interval_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --poll-interval-secs `{raw}`"))?;
-            }
-            "--overall-deadline-secs" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                overall_deadline_secs = raw
-                    .parse::<u64>()
-                    .map_err(|_| format!("invalid --overall-deadline-secs `{raw}`"))?;
-            }
-            "--reuse-hot-target" => {
-                let raw = next_flag_value(args, &mut i, flag)?;
-                reuse_hot_target = parse_bool_flag(raw, flag)?;
-            }
+            "--container-pid" => container_pid = parse_int_flag(args, &mut i, flag)?,
+            "--http-status" => http_status = parse_int_flag(args, &mut i, flag)?,
             "--out" => out = Some(PathBuf::from(next_flag_value(args, &mut i, flag)?)),
             other => return Err(format!("unknown flag `{other}` for `plan-health-probe`")),
         }
@@ -469,15 +425,7 @@ fn parse_plan_health_probe(args: &[String]) -> Result<Command, String> {
         }
     };
 
-    let policy = HealthProbePolicy::new(
-        connect_timeout_secs,
-        request_timeout_secs,
-        subprocess_guard_slack_secs,
-        poll_interval_secs,
-        overall_deadline_secs,
-        reuse_hot_target,
-    )
-    .map_err(|e| format!("{}: {}", e.code(), e.detail()))?;
+    let policy = hp_args.build()?;
 
     Ok(Command::PlanHealthProbe(HealthProbeCommandConfig {
         policy,
@@ -577,6 +525,15 @@ fn parse(args: &[String]) -> Result<Command, String> {
     }
 }
 
+macro_rules! publish_report_experiment {
+    ($path:expr, $id:expr, $runner:path) => {
+        publish_single_experiment($path, $id, || {
+            let r = $runner()?;
+            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
+        })
+    };
+}
+
 fn main() -> ExitCode {
     let args: Vec<_> = env::args().skip(1).collect();
     let command = match parse(&args) {
@@ -593,167 +550,147 @@ fn main() -> ExitCode {
         }
         Command::Benchmark(path) => benchmark(&path),
         Command::ServingFixture(path) => {
-            publish_single_experiment(&path, "issue1-serving-fixture", || {
-                let r = run_serving_fixture_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue1-serving-fixture", run_serving_fixture_suite)
         }
         Command::Composition(path) => {
-            publish_single_experiment(&path, "issue2-composition", || {
-                let r = run_composition_pilot()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue2-composition", run_composition_pilot)
         }
-        Command::Throughput(path) => publish_single_experiment(&path, "issue3-throughput", || {
-            let r = run_throughput_suite()?;
-            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-        }),
-        Command::Fairness(path) => publish_single_experiment(&path, "issue4-fairness", || {
-            let r = run_fairness_suite()?;
-            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-        }),
-        Command::Recovery(path) => publish_single_experiment(&path, "issue5-recovery", || {
-            let r = run_recovery_suite()?;
-            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-        }),
-        Command::Storage(path) => publish_single_experiment(&path, "issue6-storage", || {
-            let r = run_storage_suite()?;
-            Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-        }),
+        Command::Throughput(path) => {
+            publish_report_experiment!(&path, "issue3-throughput", run_throughput_suite)
+        }
+        Command::Fairness(path) => {
+            publish_report_experiment!(&path, "issue4-fairness", run_fairness_suite)
+        }
+        Command::Recovery(path) => {
+            publish_report_experiment!(&path, "issue5-recovery", run_recovery_suite)
+        }
+        Command::Storage(path) => {
+            publish_report_experiment!(&path, "issue6-storage", run_storage_suite)
+        }
         Command::ManifestCheck(path) => {
-            publish_single_experiment(&path, "issue7-manifest-check", || {
-                let r = run_manifest_validation_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue7-manifest-check",
+                run_manifest_validation_suite
+            )
         }
         Command::Batch1Suite(path) => publish_batch1_suite(&path),
         Command::DistributedServing(path) => {
-            publish_single_experiment(&path, "issue8-distributed-serving", || {
-                let r = run_distributed_serving_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue8-distributed-serving",
+                run_distributed_serving_suite
+            )
         }
         Command::ProtectedEval(path) => {
-            publish_single_experiment(&path, "issue9-protected-eval", || {
-                let r = run_protected_eval_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue9-protected-eval", run_protected_eval_suite)
         }
         Command::LifecycleAccounting(path) => {
-            publish_single_experiment(&path, "issue10-lifecycle-accounting", || {
-                let r = run_lifecycle_accounting_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue10-lifecycle-accounting",
+                run_lifecycle_accounting_suite
+            )
         }
         Command::DurableBenchmark(path) => {
-            publish_single_experiment(&path, "issue11-durable-benchmark", || {
-                let r = run_durable_benchmark_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue11-durable-benchmark",
+                run_durable_benchmark_suite
+            )
         }
         Command::ArtifactReadiness(path) => {
-            publish_single_experiment(&path, "issue12-artifact-readiness", || {
-                let r = run_artifact_readiness_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue12-artifact-readiness",
+                run_artifact_readiness_suite
+            )
         }
         Command::NativeTools(path) => {
-            publish_single_experiment(&path, "issue13-native-tools", || {
-                let r = run_native_tools_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue13-native-tools", run_native_tools_suite)
         }
         Command::TaskAllocation(path) => {
-            publish_single_experiment(&path, "issue14-task-allocation", || {
-                let r = run_task_allocation_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue14-task-allocation", run_task_allocation_suite)
         }
         Command::Batch2Suite(path) => publish_batch2_suite(&path),
         Command::LiveAssertions(path) => {
-            publish_single_experiment(&path, "issue15-live-assertions", || {
-                let r = run_live_assertions_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue15-live-assertions", run_live_assertions_suite)
         }
         Command::CausalBackpressure(path) => {
-            publish_single_experiment(&path, "issue16-causal-backpressure", || {
-                let r = run_causal_backpressure_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue16-causal-backpressure",
+                run_causal_backpressure_suite
+            )
         }
         Command::CgroupIsolation(path) => {
-            publish_single_experiment(&path, "issue17-cgroup-isolation", || {
-                let r = run_cgroup_isolation_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue17-cgroup-isolation",
+                run_cgroup_isolation_suite
+            )
         }
         Command::EbpfBundles(path) => {
-            publish_single_experiment(&path, "issue18-ebpf-bundles", || {
-                let r = run_ebpf_bundles_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue18-ebpf-bundles", run_ebpf_bundles_suite)
         }
         Command::ProbeOverhead(path) => {
-            publish_single_experiment(&path, "issue19-probe-overhead", || {
-                let r = run_probe_overhead_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue19-probe-overhead", run_probe_overhead_suite)
         }
         Command::PostmortemTokio(path) => {
-            publish_single_experiment(&path, "issue20-postmortem-tokio", || {
-                let r = run_postmortem_tokio_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue20-postmortem-tokio",
+                run_postmortem_tokio_suite
+            )
         }
         Command::HubrisSupervision(path) => {
-            publish_single_experiment(&path, "issue21-hubris-supervision", || {
-                let r = run_hubris_supervision_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue21-hubris-supervision",
+                run_hubris_supervision_suite
+            )
         }
         Command::Batch3Suite(path) => publish_batch3_suite(&path),
         Command::TokioScheduling(path) => {
-            publish_single_experiment(&path, "issue22-tokio-scheduling", || {
-                let r = run_tokio_scheduling_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue22-tokio-scheduling",
+                run_tokio_scheduling_suite
+            )
         }
         Command::SagaRecovery(path) => {
-            publish_single_experiment(&path, "issue23-saga-recovery", || {
-                let r = run_saga_recovery_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue23-saga-recovery", run_saga_recovery_suite)
         }
         Command::RlmOffloading(path) => {
-            publish_single_experiment(&path, "issue24-rlm-offloading", || {
-                let r = run_rlm_offloading_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(&path, "issue24-rlm-offloading", run_rlm_offloading_suite)
         }
         Command::MacosVmmParity(path) => {
-            publish_single_experiment(&path, "issue25-macos-vmm-parity", || {
-                let r = run_macos_vmm_parity_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue25-macos-vmm-parity",
+                run_macos_vmm_parity_suite
+            )
         }
         Command::SlimeNntpCatchup(path) => {
-            publish_single_experiment(&path, "issue26-slime-nntp-catchup", || {
-                let r = run_slime_nntp_catchup_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue26-slime-nntp-catchup",
+                run_slime_nntp_catchup_suite
+            )
         }
         Command::RenewsSqliteGc(path) => {
-            publish_single_experiment(&path, "issue27-renews-sqlite-gc", || {
-                let r = run_renews_sqlite_gc_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue27-renews-sqlite-gc",
+                run_renews_sqlite_gc_suite
+            )
         }
         Command::RivetWorkerLoss(path) => {
-            publish_single_experiment(&path, "issue28-rivet-worker-loss", || {
-                let r = run_rivet_worker_loss_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &path,
+                "issue28-rivet-worker-loss",
+                run_rivet_worker_loss_suite
+            )
         }
         Command::Batch4Suite(path) => publish_batch4_suite(&path),
         Command::LatentWireCustody {
@@ -761,10 +698,11 @@ fn main() -> ExitCode {
             enable_experiment,
         } => {
             if enable_experiment {
-                publish_single_experiment(&out, "latent-wire-custody", || {
-                    let r = run_latent_wire_custody_suite()?;
-                    Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-                })
+                publish_report_experiment!(
+                    &out,
+                    "latent-wire-custody",
+                    run_latent_wire_custody_suite
+                )
             } else {
                 publish_single_experiment(
                     &out,
@@ -774,10 +712,11 @@ fn main() -> ExitCode {
             }
         }
         Command::CheckpointCustodySuite(out) => {
-            publish_single_experiment(&out, "checkpoint-custody-suite", || {
-                let r = run_checkpoint_custody_suite()?;
-                Ok((r.to_json().to_pretty_string(), r.to_markdown()))
-            })
+            publish_report_experiment!(
+                &out,
+                "checkpoint-custody-suite",
+                run_checkpoint_custody_suite
+            )
         }
         Command::SnapshotCheckpoint(cfg) => execute_snapshot_checkpoint(&cfg),
         Command::AuditCheckpointCustody(cfg) => match execute_audit_checkpoint_custody(&cfg) {
@@ -843,15 +782,75 @@ fn benchmark(path: &Path) -> Result<String, String> {
     Ok(summary)
 }
 
-fn write_new_file(target: &Path, bytes: &[u8], dir: &Path) -> Result<(), String> {
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(target)
-        .map_err(|error| format!("incomplete output at {}: {error}", dir.display()))?;
-    file.write_all(bytes)
-        .map_err(|error| format!("incomplete output at {}: {error}", dir.display()))?;
-    Ok(())
+fn publish_batch_suite(
+    path: &Path,
+    schema: &str,
+    experiment_id: &str,
+    artifacts: &[(&str, String)],
+    summary_md: String,
+) -> Result<String, String> {
+    let mut digests = BTreeMap::new();
+    for (name, content) in artifacts {
+        scan_for_forbidden_content(name, content)?;
+        digests.insert(
+            (*name).to_string(),
+            JsonValue::str(sha256_hex(content.as_bytes())),
+        );
+    }
+    scan_for_forbidden_content("summary.md", &summary_md)?;
+    digests.insert(
+        "summary.md".to_string(),
+        JsonValue::str(sha256_hex(summary_md.as_bytes())),
+    );
+
+    let manifest_json = JsonValue::object([
+        ("schema", JsonValue::str(schema)),
+        ("experiment_id", JsonValue::str(experiment_id)),
+        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
+        (
+            "evidence_class",
+            JsonValue::str("bounded_contract_harness"),
+        ),
+        (
+            "external_physical_runtime",
+            JsonValue::str("unavailable_external_runtime"),
+        ),
+        (
+            "replay_qualification",
+            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
+        ),
+        (
+            "statistical_replication",
+            JsonValue::str("none_deterministic_fixture"),
+        ),
+        (
+            "authority_disclaimer",
+            JsonValue::str(
+                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
+            ),
+        ),
+        ("artifact_sha256", JsonValue::Object(digests)),
+        (
+            "complete_marker_sha256",
+            JsonValue::str(sha256_hex(b"")),
+        ),
+    ])
+    .to_pretty_string();
+    scan_for_forbidden_content("manifest.json", &manifest_json)?;
+
+    fs::create_dir(path).map_err(|error| {
+        format!(
+            "cannot create new output directory {}: {error}",
+            path.display()
+        )
+    })?;
+    for (name, content) in artifacts {
+        write_new_file(&path.join(name), content.as_bytes(), path)?;
+    }
+    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
+    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
+    write_new_file(&path.join("COMPLETE"), b"", path)?;
+    Ok(summary_md)
 }
 
 fn publish_single_experiment<F>(
@@ -966,68 +965,13 @@ fn publish_batch1_suite(path: &Path) -> Result<String, String> {
          | `#7` | `issue7-manifest-check.json` | `issue7-manifest-check.md` | `systems-lab.manifest.v2`, synthetic re-evaluation, SHA-256 tamper/incomplete/leak checks, cohort compatibility, domain-separated ECC fixtures |\n",
     );
 
-    let mut digests = BTreeMap::new();
-    for (name, content) in &artifacts {
-        scan_for_forbidden_content(name, content)?;
-        digests.insert(
-            (*name).to_string(),
-            JsonValue::str(sha256_hex(content.as_bytes())),
-        );
-    }
-    scan_for_forbidden_content("summary.md", &summary_md)?;
-    digests.insert(
-        "summary.md".to_string(),
-        JsonValue::str(sha256_hex(summary_md.as_bytes())),
-    );
-
-    let manifest_json = JsonValue::object([
-        ("schema", JsonValue::str("systems-lab.batch1-evidence.v1")),
-        ("experiment_id", JsonValue::str("batch1-issues-1-through-7")),
-        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
-        (
-            "evidence_class",
-            JsonValue::str("bounded_contract_harness"),
-        ),
-        (
-            "external_physical_runtime",
-            JsonValue::str("unavailable_external_runtime"),
-        ),
-        (
-            "replay_qualification",
-            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
-        ),
-        (
-            "statistical_replication",
-            JsonValue::str("none_deterministic_fixture"),
-        ),
-        (
-            "authority_disclaimer",
-            JsonValue::str(
-                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
-            ),
-        ),
-        ("artifact_sha256", JsonValue::Object(digests)),
-        (
-            "complete_marker_sha256",
-            JsonValue::str(sha256_hex(b"")),
-        ),
-    ])
-    .to_pretty_string();
-    scan_for_forbidden_content("manifest.json", &manifest_json)?;
-
-    fs::create_dir(path).map_err(|error| {
-        format!(
-            "cannot create new output directory {}: {error}",
-            path.display()
-        )
-    })?;
-    for (name, content) in &artifacts {
-        write_new_file(&path.join(name), content.as_bytes(), path)?;
-    }
-    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
-    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
-    write_new_file(&path.join("COMPLETE"), b"", path)?;
-    Ok(summary_md)
+    publish_batch_suite(
+        path,
+        "systems-lab.batch1-evidence.v1",
+        "batch1-issues-1-through-7",
+        &artifacts,
+        summary_md,
+    )
 }
 
 fn publish_batch2_suite(path: &Path) -> Result<String, String> {
@@ -1096,68 +1040,13 @@ fn publish_batch2_suite(path: &Path) -> Result<String, String> {
          | `#14` | `issue14-task-allocation.json` | `issue14-task-allocation.md` | `fifo_with_aging`, `priority_deadline_dep_with_aging`, `estimated_marginal_value_v1` (`wait_stop`) under non-fungible budgets charging allocator overhead, blinding, feedback & equal-cost controls, separated human-review & retrospective metrics, decision-log recomputation, promotion-gate failures |\n",
     );
 
-    let mut digests = BTreeMap::new();
-    for (name, content) in &artifacts {
-        scan_for_forbidden_content(name, content)?;
-        digests.insert(
-            (*name).to_string(),
-            JsonValue::str(sha256_hex(content.as_bytes())),
-        );
-    }
-    scan_for_forbidden_content("summary.md", &summary_md)?;
-    digests.insert(
-        "summary.md".to_string(),
-        JsonValue::str(sha256_hex(summary_md.as_bytes())),
-    );
-
-    let manifest_json = JsonValue::object([
-        ("schema", JsonValue::str("systems-lab.batch2-evidence.v1")),
-        ("experiment_id", JsonValue::str("batch2-issues-8-through-14")),
-        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
-        (
-            "evidence_class",
-            JsonValue::str("bounded_contract_harness"),
-        ),
-        (
-            "external_physical_runtime",
-            JsonValue::str("unavailable_external_runtime"),
-        ),
-        (
-            "replay_qualification",
-            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
-        ),
-        (
-            "statistical_replication",
-            JsonValue::str("none_deterministic_fixture"),
-        ),
-        (
-            "authority_disclaimer",
-            JsonValue::str(
-                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
-            ),
-        ),
-        ("artifact_sha256", JsonValue::Object(digests)),
-        (
-            "complete_marker_sha256",
-            JsonValue::str(sha256_hex(b"")),
-        ),
-    ])
-    .to_pretty_string();
-    scan_for_forbidden_content("manifest.json", &manifest_json)?;
-
-    fs::create_dir(path).map_err(|error| {
-        format!(
-            "cannot create new output directory {}: {error}",
-            path.display()
-        )
-    })?;
-    for (name, content) in &artifacts {
-        write_new_file(&path.join(name), content.as_bytes(), path)?;
-    }
-    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
-    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
-    write_new_file(&path.join("COMPLETE"), b"", path)?;
-    Ok(summary_md)
+    publish_batch_suite(
+        path,
+        "systems-lab.batch2-evidence.v1",
+        "batch2-issues-8-through-14",
+        &artifacts,
+        summary_md,
+    )
 }
 
 fn publish_batch3_suite(path: &Path) -> Result<String, String> {
@@ -1226,68 +1115,13 @@ fn publish_batch3_suite(path: &Path) -> Result<String, String> {
          | `#21` | `issue21-hubris-supervision.json` | `issue21-hubris-supervision.md` | Pinned `brittonr/hubris` (`7d5b2e62`) / `sp-emu` / Humility cohort with separated compile/boot, emulator-test, and physical-hardware stages, no-fault vs authored faults/restarts, 5 negative controls (stale gen, invalid lease, archive mismatch, incomplete dump, HIF op-budget) |\n",
     );
 
-    let mut digests = BTreeMap::new();
-    for (name, content) in &artifacts {
-        scan_for_forbidden_content(name, content)?;
-        digests.insert(
-            (*name).to_string(),
-            JsonValue::str(sha256_hex(content.as_bytes())),
-        );
-    }
-    scan_for_forbidden_content("summary.md", &summary_md)?;
-    digests.insert(
-        "summary.md".to_string(),
-        JsonValue::str(sha256_hex(summary_md.as_bytes())),
-    );
-
-    let manifest_json = JsonValue::object([
-        ("schema", JsonValue::str("systems-lab.batch3-evidence.v1")),
-        ("experiment_id", JsonValue::str("batch3-issues-15-through-21")),
-        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
-        (
-            "evidence_class",
-            JsonValue::str("bounded_contract_harness"),
-        ),
-        (
-            "external_physical_runtime",
-            JsonValue::str("unavailable_external_runtime"),
-        ),
-        (
-            "replay_qualification",
-            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
-        ),
-        (
-            "statistical_replication",
-            JsonValue::str("none_deterministic_fixture"),
-        ),
-        (
-            "authority_disclaimer",
-            JsonValue::str(
-                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
-            ),
-        ),
-        ("artifact_sha256", JsonValue::Object(digests)),
-        (
-            "complete_marker_sha256",
-            JsonValue::str(sha256_hex(b"")),
-        ),
-    ])
-    .to_pretty_string();
-    scan_for_forbidden_content("manifest.json", &manifest_json)?;
-
-    fs::create_dir(path).map_err(|error| {
-        format!(
-            "cannot create new output directory {}: {error}",
-            path.display()
-        )
-    })?;
-    for (name, content) in &artifacts {
-        write_new_file(&path.join(name), content.as_bytes(), path)?;
-    }
-    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
-    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
-    write_new_file(&path.join("COMPLETE"), b"", path)?;
-    Ok(summary_md)
+    publish_batch_suite(
+        path,
+        "systems-lab.batch3-evidence.v1",
+        "batch3-issues-15-through-21",
+        &artifacts,
+        summary_md,
+    )
 }
 
 fn publish_batch4_suite(path: &Path) -> Result<String, String> {
@@ -1356,68 +1190,13 @@ fn publish_batch4_suite(path: &Path) -> Result<String, String> {
          | `#28` | `issue28-rivet-worker-loss.json` | `issue28-rivet-worker-loss.md` | Default-off local 1-engine 2-worker worker-loss recovery on pinned `@rivet-dev/pi` `0.5.6`, `rivetkit` `3.1.1`, `Pi Durable` `1.5.2`: no-heartbeat (`none` & `crash_policy: \"restart\"`) vs scheduled heartbeat, atomic vs split-commit negative control, missing-engine `Unsupported` gate |\n",
     );
 
-    let mut digests = BTreeMap::new();
-    for (name, content) in &artifacts {
-        scan_for_forbidden_content(name, content)?;
-        digests.insert(
-            (*name).to_string(),
-            JsonValue::str(sha256_hex(content.as_bytes())),
-        );
-    }
-    scan_for_forbidden_content("summary.md", &summary_md)?;
-    digests.insert(
-        "summary.md".to_string(),
-        JsonValue::str(sha256_hex(summary_md.as_bytes())),
-    );
-
-    let manifest_json = JsonValue::object([
-        ("schema", JsonValue::str("systems-lab.batch4-evidence.v1")),
-        ("experiment_id", JsonValue::str("batch4-issues-22-through-28")),
-        ("package_version", JsonValue::str(env!("CARGO_PKG_VERSION"))),
-        (
-            "evidence_class",
-            JsonValue::str("bounded_contract_harness"),
-        ),
-        (
-            "external_physical_runtime",
-            JsonValue::str("unavailable_external_runtime"),
-        ),
-        (
-            "replay_qualification",
-            JsonValue::str("contract_harness_trace_replay_and_deterministic_rerun_only"),
-        ),
-        (
-            "statistical_replication",
-            JsonValue::str("none_deterministic_fixture"),
-        ),
-        (
-            "authority_disclaimer",
-            JsonValue::str(
-                "A valid evidence bundle does not grant execution, reservation, deletion, promotion, or release authority.",
-            ),
-        ),
-        ("artifact_sha256", JsonValue::Object(digests)),
-        (
-            "complete_marker_sha256",
-            JsonValue::str(sha256_hex(b"")),
-        ),
-    ])
-    .to_pretty_string();
-    scan_for_forbidden_content("manifest.json", &manifest_json)?;
-
-    fs::create_dir(path).map_err(|error| {
-        format!(
-            "cannot create new output directory {}: {error}",
-            path.display()
-        )
-    })?;
-    for (name, content) in &artifacts {
-        write_new_file(&path.join(name), content.as_bytes(), path)?;
-    }
-    write_new_file(&path.join("summary.md"), summary_md.as_bytes(), path)?;
-    write_new_file(&path.join("manifest.json"), manifest_json.as_bytes(), path)?;
-    write_new_file(&path.join("COMPLETE"), b"", path)?;
-    Ok(summary_md)
+    publish_batch_suite(
+        path,
+        "systems-lab.batch4-evidence.v1",
+        "batch4-issues-22-through-28",
+        &artifacts,
+        summary_md,
+    )
 }
 
 fn quoted(value: &str) -> String {

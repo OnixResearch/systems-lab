@@ -394,7 +394,7 @@ fn extract_json_string_array_key(raw: &str, key: &str) -> Result<Option<Vec<Stri
     Err(format!("unterminated array for `{key}` in clone manifest"))
 }
 
-fn write_new_file(target: &Path, bytes: &[u8], dir: &Path) -> Result<(), String> {
+pub fn write_new_file(target: &Path, bytes: &[u8], dir: &Path) -> Result<(), String> {
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
