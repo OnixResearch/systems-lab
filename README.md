@@ -63,3 +63,7 @@ A result can motivate an issue in an owner repository. It cannot grant dispatch 
 - [Executed bootstrap results and validation evidence](evidence/bootstrap/README.md)
 - [Contribution instructions](AGENTS.md)
 - [Seed OpenSpec change](openspec/changes/seed-shared-serving-benchmark/proposal.md)
+
+## License
+
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
